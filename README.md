@@ -67,11 +67,29 @@ ae2482573a264ac385427da0db4cef37223667e3f82d0d31c4b875dade9bc03c
 - T3 Quick Battle 核心未落地：本原型用固定场景 + `battle.Core` 适配接口（同种子 424242 确定性脚本），接入 T3 后实现 `Next(beat)` 即可。
 - 无 SDL/X11 上屏：输出为 PNG 帧 + GIF（headless）；窗口/输入层留待后续。
 
+## T5 双编译验证（clean-room C++ 子模块，本仓已落地）
+
+零第三方依赖的 C++17 子模块 `cpp/`：复刻 `internal/qb` 的 Quick Battle 伤害公式（11+11 因子）
+与 8/15 阵型规则（同场景同种子同结果，8 场景 × 4 种子 = 32/32 一致），并用
+`/home/nick/opt/ftlc/dual-compile.sh` 对每个 C++ 编译入口做 `g++ -std=c++XX -O0` vs
+`ftlc -std=c++XX -O0` 双编译+运行比较（c++17 / c++20 / c++23），台账在
+`devdoc/dual-compile-ledger.tsv`（24 行：21 MATCH，3 DIFF_RUN 为 FTLC 0.5.5 忽略 `-std=`
+的 `__cplusplus` 恒 202302 差异，属 ftlc 侧行为问题）。结论见 `devdoc/T5-dual-compile.md`。
+
+```bash
+./cpp/run.sh test     # 编译 + 25 条自测 + Go/C++ 32 组对照（快）
+./cpp/run.sh ledger   # 重跑双编译台账（需本机 /home/nick/opt/ftlc/dual-compile.sh）
+./cpp/run.sh          # 全部
+```
+
 ### 文档与任务
 - [devdoc/vc-plan.md](devdoc/vc-plan.md) — 立项规划与实测锚点
 - [devdoc/dependency-research.md](devdoc/dependency-research.md) — T1 依赖预研
 - [devdoc/quickbattle-spec.md](devdoc/quickbattle-spec.md) — T2 Quick Battle 规格
 - [devdoc/T4-decoders.md](devdoc/T4-decoders.md) — T4 解码器与统一视窗实测记录
+- [devdoc/T5-dual-compile.md](devdoc/T5-dual-compile.md) — T5 双编译结论与逐条处置
+- [devdoc/dual-compile-ledger.tsv](devdoc/dual-compile-ledger.tsv) — T5 dual-compile 台账（c++17/20/23）
+- [cpp/README.md](cpp/README.md) — clean-room C++ Quick Battle 子模块
 - [BACKLOG.md](BACKLOG.md) — 任务队列与验收判据
 
 ## Built with gopi

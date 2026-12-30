@@ -22,11 +22,11 @@
 - 目标：按 T1 预研方案读取原版资源并绘制最小 sprite/动画样本。
 - 验收：最小可运行样本 + 依赖清单，不引入 GPL 代码。
 
-## T5 — VC 双编译实战验证（GCC 主力 + FTLC 备用）
+## T5 — VC 双编译实战验证（GCC 主力 + FTLC 备用）✅ completed（2026-12-30）
 - 前置：VC 有可编译代码（T3 实现之后）；依赖 HP 在 sager 配好的 `/home/nick/opt/ftlc/dual-compile.sh`（g++ 先编+跑，再 ftlc 编+跑，比 rc/输出，写差异 TSV；FTLC_NOCACHE=1、独立 tmp、不改主编译链 PATH）。
 - 目标：用真实 VC 代码实战检验 FTLC，而不是空泛写例子；正常 GCC 编译后以 FTLC 复编同一份源码，逐条登记差异。
 - 验收口径：同源码 `gcc -std=c++XX -O0` 与 `ftlc -std=c++XX -O0` 的 rc/输出差异逐条登记；差异若指向标准行为，由 HP 按既有流程做 godbolt 短链 + 查重 → 提交 FTLC issue。
-- 现状：口径已定（2026-12-30），待 T3 落地后执行。
+- 现状：**completed（2026-12-30）**。交付 clean-room C++ 子模块 `cpp/`（零第三方依赖，Quick Battle 伤害公式 11+11 因子 + 8/15 阵型，对照 `internal/qb` 同场景同种子 32/32 一致），`./cpp/run.sh` 一键复跑；双编译台账 `devdoc/dual-compile-ledger.tsv` **24 行（c++17/20/23）**：21 MATCH、3 DIFF_RUN 全部集中在打印 `__cplusplus` 的驱动 —— FTLC 0.5.5 的 `-std=c++17/20/23` 不切换语言模式（恒 `202302`，且 `-std=c++17` 下接受 C++23 `if consteval`），属 ftlc 侧行为差异，按口径交由 HP 走 FTLC issue 流程；结论与逐条处置见 `devdoc/T5-dual-compile.md`。`go test ./...` 全绿。
 
 ## nick 2026-12-30 设计裁定 · 统一视窗（战略=战术）
 - **不再单独开战术视窗**：用战略地图的视窗统一做战略与战术，任意平滑滑动，大小即战术大小（战略窗口 = 战术窗口）。

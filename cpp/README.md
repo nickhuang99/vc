@@ -1,0 +1,68 @@
+# cpp/ — clean-room C++ Quick Battle 子模块（VC T5）
+
+零第三方依赖的 C++17 子模块：把 `internal/qb`（Go，T3 交付）的 **Quick Battle
+伤害公式（11+11 因子）** 与 **8/15 阵型规则** 逐条复刻，同场景同种子同结果。
+
+- **clean-room**：只用 C++ 标准库（`<string>` `<vector>` `<map>` `<optional>` `<cmath>` `<algorithm>`）。
+  不引 VCMI GPL、不引 gohe、不引任何第三方头文件。
+- **不改 T3/T4 Go 行为**：Go 侧 `internal/qb` 一行未动；生物表共用 `internal/qb/creatures.json`
+  （编译期 `-DVCQB_CREATURES_JSON=...` 指向它）。
+- **双编译（FTLC）**：每个 `.cpp` 用 `/home/nick/opt/ftlc/dual-compile.sh` 做
+  `g++ -std=c++XX -O0` vs `ftlc -std=c++XX -O0` 双编译 + 双运行比较，覆盖
+  c++17 / c++20 / c++23，结果存档到 `devdoc/dual-compile-ledger.tsv`。
+
+## 一键复跑
+
+```bash
+./cpp/run.sh            # 编译 + 自测 + Go/C++ 对照 + 双编译 ledger
+./cpp/run.sh test       # 只编译 + 自测 + 对照（快）
+./cpp/run.sh ledger     # 只重跑双编译 ledger（需要 /home/nick/opt/ftlc/dual-compile.sh）
+```
+
+`build output` 落在 `${TMPDIR:-/tmp}/vcqb-cpp-build/`（不污染工作树）。
+
+## 文件
+
+| 路径 | 内容 |
+|---|---|
+| `include/vcqb/json.hpp` | 手写 JSON 读取（零依赖；对象/数组/字符串转义/\uXXXX/数字原文） |
+| `include/vcqb/hex.hpp`, `src/hex.cpp` | 17×11 奇偶行六角格：邻居、距离、布局表、双格占地、边界修正、BFS 可达、近战判定 |
+| `include/vcqb/creature.hpp`, `src/creature.cpp` | 生物表解析、`BonusBag`、英雄/法术加成、技能百分比表 |
+| `include/vcqb/damage.hpp`, `src/damage.cpp` | 11 攻 + 11 防因子、`calculateDmgRange`、`actualDamage`（确定性/随机）、`SplitMix64` |
+| `include/vcqb/formation.hpp`, `src/formation.cpp` | 8/15 格阵型（英雄 1 格 + ≤7 栈）、行列行军队形、相邻 swap、战略格→战场 hex 映射 |
+| `include/vcqb/battle.hpp`, `src/battle.cpp` | 场景 Spec 解析（拒未知字段）、战场状态、greedy 策略、脚本化施法、回合循环、结算 |
+| `src/vcqb_cli.cpp` | 命令行入口：`vcqb_cli <scenario.json> [--json] [--seed N] [--events] [--table PATH]` |
+| `src/selftest_main.cpp` | 25 条断言（伤害公式两例、因子序、SplitMix64 可复现、8/15 阵型/swap/映射） |
+| `dual/*.cpp` | 每个模块一个 `main`（hex / creature / damage / formation / battle）+ `dual_compile_driver.cpp`，供 `dual-compile.sh` 直接编译运行 |
+| `run.sh` | 一键复跑脚本 |
+
+## 对照（与 Go `internal/qb` 同场景同种子）
+
+`./cpp/run.sh test` 会跑 8 个场景 × 4 个种子（0 / 1 / 42 / 424242）= 32 组，
+比较 `winner / rounds / aliveA / aliveB` 与逐栈 `(qty, hp, pos)`，全部逐项一致。
+
+```
+[cpp/run.sh] self-test (pinned formula + formation contracts)
+selftest: 25 checks, 0 failed
+[cpp/run.sh] Go-vs-C++ parity check across scenarios x seeds
+[cpp/run.sh] parity: 32/32 identical (scenarios: pike angel archer complex dragon halberd hero spell; seeds: 0 1 42 424242)
+```
+
+自测里固定了两个手算例（`devdoc/quickbattle-spec.md` §5.3）：
+Pikeman(100) vs Pikeman(100) → `97..292` avg `194`；Halberdier(100) vs Angel(10) → `129..194` avg `161`。
+
+## 用法示例
+
+```bash
+g++ -std=c++17 -O2 -Icpp/include \
+  -DVCQB_CREATURES_JSON="\"$PWD/internal/qb/creatures.json\"" \
+  cpp/src/hex.cpp cpp/src/creature.cpp cpp/src/damage.cpp cpp/src/formation.cpp cpp/src/battle.cpp \
+  cpp/src/vcqb_cli.cpp -o /tmp/vcqb_cli
+/tmp/vcqb_cli --json testdata/scenarios/scen_pike.json
+```
+
+## 范围与已知差异
+
+- 只支持 17×11 默认战场（非默认几何在 `specOptions` 里**显式报错**而不是静默近似）。
+- 无事件 JSONL 输出（`--events` 打印简化文本流；结果文档字段与 Go `--json` 一致）。
+- `gcc` 版本：`g++ (Ubuntu 12.3.0-1ubuntu1~22.04.5) 12.3.0`；`ftlc` 0.5.5（`/home/nick/opt/ftlc/current/ftlc`）。
