@@ -50,3 +50,6 @@
 
 ## C1 — Quick Battle 核心 C++ 化（2026-12-30 开工）
 - 现状：已提交 `01a2c692-46a0-71cb-9be8-70a1d61e2f62`（in_progress，worker pid 479765），PM 批准 C1–C4 后开工；验收=selftest 0 failed、parity ≥32 组 0 差异、go test ./... 全绿、每批 C++ 过 dual-compile.sh 追加台账，交付写 devdoc/C1-qb-cpp.md 并回报编译单元数 / MATCH-DIFF 行数 / parity 组数。
+
+## C2 — h3res LOD/DEF/PCX C++ 版 + makeBFS 寻路语义（2026-12-30 开工）
+- 现状：已提交 `01a2c6a5-32fe-76bb-8b2e-d269168ca07f`（in_progress，worker pid 594495）；验收=与 Go 解码逐样本哈希一致（DEF 2565/34324、PCX 4809）+ makeBFS 同输入 distances/predecessors 对照 0 差异 + dual-compile 台账追加 + go test 全绿 + 一个 commit + devdoc/C2-h3res-cpp.md；完成后给 C3 前一帧 C++ 真画面预览。
