@@ -723,3 +723,12 @@ git -C /home/nick/work/gohe rev-parse HEAD       # 886a655b44c6d5e13c70649f7b186
 - 证据（会话目录，不入仓）：`run_all.sh`、`repeats.sh`、`repeats_aslr.sh`；`t2-evidence/{scen_*.json, go_*.jsonl, go_*.out.json, vcmi_*_trace.err, vcmi_*_trace.out.json, vcmi_*_plain.out.json, repeats.txt, repeats_noaslr.txt, tables.md}`。
 
 
+
+## 11. nick 2026-12-30 视窗与编队裁定（覆盖本规格的视窗/排布部分）
+
+> 本节为 nick 最新设计裁定，优先级高于前文任何视窗/排布假设；T3/T4 按此执行。
+
+1. **统一视窗**：不再单独开战术视窗。战略地图的视窗同时承担战略与战术显示，任意平滑滑动，窗口大小即战术大小（战略窗口 = 战术窗口）。
+2. **英雄与编队格数**：英雄占 1 格 + 7 兵；大单位占 2 格 → 极限 15 格；小单位占 1 格 → 极限 8 格。
+3. **位置与队形**：排布按战略地图空位；行军队形决定行进与战斗位置；相邻 / swap 对调作为后续能力（放得下为前提）。
+4. **交付节奏**：先做起来、先做出一个能够看得到的 Demo，再评估。T3 提供最小可复算战斗核心；T4 在统一视窗中给出可见 Demo，优先于全量功能。
