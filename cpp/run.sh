@@ -77,6 +77,70 @@ parity() {
   fi
 }
 
+VCRES_OUT="$OUT"
+# Original H3 data dir (read-only). Overridable; skipped when absent.
+VC_DATA_DIR="${VC_DATA_DIR:-/home/nick/.wine32-h3m-gate89/drive_c/GOG Games/HoMM 3 Complete/Data}"
+VCMI_HARNESS="${VCMI_HARNESS:-/home/nick/.gopi/sessions/01a2c6a5-32fe-76bb-8b2e-d269168ca07f/vcmi_harness/vcmi_harness}"
+VCMI_CASES="${VCMI_CASES:-1500}"
+
+vcres_build() {
+  log "g++ -std=c++17 build of the clean-room vcres decoders + makeBFS"
+  g++ -std=c++17 -O2 -Wall -Wextra -I"$INC" \
+    "$SRC/vcres_sha256.cpp" "$SRC/vcres_inflate.cpp" "$SRC/vcres_h3res.cpp" "$SRC/vcres_makebfs.cpp" \
+    "$SRC/vcres_selftest_main.cpp" -o "$OUT/vcres_selftest"
+  g++ -std=c++17 -O2 -Wall -Wextra -I"$INC" \
+    "$SRC/vcres_sha256.cpp" "$SRC/vcres_inflate.cpp" "$SRC/vcres_h3res.cpp" \
+    "$SRC/vcres_manifest.cpp" -o "$OUT/vcres_manifest"
+  g++ -std=c++17 -O2 -Wall -Wextra -I"$INC" \
+    "$SRC/vcres_makebfs.cpp" "$SRC/vcres_bfs.cpp" -o "$OUT/vcres_bfs"
+}
+
+vcres_selftest() {
+  log "vcres self-test (sha256/inflate/lod/pal/def/pcx/makebfs contracts)"
+  "$OUT/vcres_selftest"
+}
+
+vcres_parity() {
+  log "vcres Go-vs-C++ per-sample hash manifest diff"
+  if [ ! -d "$VC_DATA_DIR" ]; then
+    log "VC_DATA_DIR not found ($VC_DATA_DIR) — skipping h3res manifest diff"
+    return 0
+  fi
+  local go_out cpp_out
+  go_out="$OUT/go-manifest.txt"
+  cpp_out="$OUT/cpp-manifest.txt"
+  (cd "$ROOT" && go run ./cmd/vcres-manifest --lod "$VC_DATA_DIR") > "$go_out"
+  "$OUT/vcres_manifest" --lod "$VC_DATA_DIR" > "$cpp_out"
+  local go_sum cpp_sum
+  go_sum="$(head -1 "$go_out")"
+  cpp_sum="$(head -1 "$cpp_out")"
+  log "go : $go_sum"
+  log "cpp: $cpp_sum"
+  if ! diff -q "$go_out" "$cpp_out" >/dev/null; then
+    log "vcres manifest MISMATCH ($(diff "$go_out" "$cpp_out" | grep -c '^[<>]') differing lines)"
+    diff "$go_out" "$cpp_out" | head -10
+    exit 1
+  fi
+  log "vcres manifest: $(($(wc -l < "$cpp_out") - 1)) sample lines identical (sha256 $(sha256sum "$cpp_out" | cut -d' ' -f1))"
+}
+
+bfs_parity() {
+  log "makeBFS C++ vs VCMI 1.8.0 headless harness ($VCMI_CASES cases)"
+  if [ ! -x "$VCMI_HARNESS" ]; then
+    log "VCMI harness not found at $VCMI_HARNESS — skipping makeBFS parity"
+    return 0
+  fi
+  "$OUT/vcres_bfs" --gen "$VCMI_CASES" > "$OUT/bfs-cases.txt"
+  "$VCMI_HARNESS" < "$OUT/bfs-cases.txt" > "$OUT/bfs-vcmi.txt"
+  "$OUT/vcres_bfs" < "$OUT/bfs-cases.txt" > "$OUT/bfs-cpp.txt"
+  if ! cmp -s "$OUT/bfs-vcmi.txt" "$OUT/bfs-cpp.txt"; then
+    log "makeBFS MISMATCH on case(s): $(cmp -l "$OUT/bfs-vcmi.txt" "$OUT/bfs-cpp.txt" 2>/dev/null | wc -l) bytes differ"
+    diff "$OUT/bfs-vcmi.txt" "$OUT/bfs-cpp.txt" | head -4 | cut -c1-200
+    exit 1
+  fi
+  log "makeBFS parity: $VCMI_CASES/$VCMI_CASES cases identical distances+predecessors (sha256 $(sha256sum "$OUT/bfs-cpp.txt" | cut -d' ' -f1))"
+}
+
 ledger() {
   if [ ! -x "$DUAL" ]; then
     log "dual-compile.sh not found at $DUAL — skipping ledger"
@@ -90,6 +154,8 @@ ledger() {
   local drivers=("$CPP/dual/hex_main.cpp" "$CPP/dual/creature_main.cpp" "$CPP/dual/damage_main.cpp" \
                  "$CPP/dual/formation_main.cpp" "$CPP/dual/battle_main.cpp" "$CPP/dual/events_main.cpp" \
                  "$CPP/dual/dual_compile_driver.cpp")
+  local vcres_lib=("$SRC/vcres_sha256.cpp" "$SRC/vcres_inflate.cpp" "$SRC/vcres_h3res.cpp" "$SRC/vcres_makebfs.cpp")
+  local vcres_drivers=("$CPP/dual/vcres_crypto_main.cpp" "$CPP/dual/vcres_h3res_main.cpp" "$CPP/dual/vcres_makebfs_main.cpp")
   local failed=0
   local diverged_rows=""
   # per-module drivers, one row per std
@@ -131,6 +197,31 @@ ledger() {
       diverged_rows="$diverged_rows  selftest_main.cpp $std: $row\n"
     fi
   done
+  # vcres clean-room decoders + makeBFS: 3 dual drivers + selftest, one row per std
+  for std in "${STDS[@]}"; do
+    for drv in "${vcres_drivers[@]}"; do
+      local row rc
+      set +e
+      row="$(DUAL_QUIET=1 DUAL_LEDGER="$tmp_ledger" "$DUAL" "$drv" "$std" \
+        -I"$INC" "${vcres_lib[@]}")"
+      rc=$?
+      set -e
+      if [ "$rc" -ne 0 ]; then
+        failed=$((failed + 1))
+        diverged_rows="$diverged_rows  $(basename "$drv") $std: $row\n"
+      fi
+      printf '  %s %s %s\n' "$(basename "$drv")" "$std" "$row" >&2
+    done
+    local row rc
+    set +e
+    row="$(DUAL_QUIET=1 DUAL_LEDGER="$tmp_ledger" "$DUAL" "$SRC/vcres_selftest_main.cpp" "$std" -I"$INC" "${vcres_lib[@]}")"
+    rc=$?
+    set -e
+    if [ "$rc" -ne 0 ]; then
+      failed=$((failed + 1))
+      diverged_rows="$diverged_rows  vcres_selftest_main.cpp $std: $row\n"
+    fi
+  done
   # rewrite absolute paths as repo-relative for the committed ledger
   sed "s#$ROOT/##g" "$tmp_ledger" > "$LEDGER"
   rm -f "$tmp_ledger"
@@ -153,7 +244,8 @@ ledger() {
 
 case "$MODE" in
   ledger) ledger ;;
-  test) build; selftest; parity ;;
-  all) build; selftest; parity; ledger ;;
-  *) echo "usage: $0 [all|test|ledger]" >&2; exit 2 ;;
+  test) build; selftest; parity; vcres_build; vcres_selftest; vcres_parity; bfs_parity ;;
+  vcres) vcres_build; vcres_selftest; vcres_parity; bfs_parity ;;
+  all) build; selftest; parity; vcres_build; vcres_selftest; vcres_parity; bfs_parity; ledger ;;
+  *) echo "usage: $0 [all|test|vcres|ledger]" >&2; exit 2 ;;
 esac

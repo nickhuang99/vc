@@ -11,6 +11,19 @@
   `g++ -std=c++XX -O0` vs `ftlc -std=c++XX -O0` 双编译 + 双运行比较，覆盖
   c++17 / c++20 / c++23，结果存档到 `devdoc/dual-compile-ledger.tsv`。
 
+## vcres（C2）：h3res LOD/PAL/DEF/PCX + makeBFS clean-room C++
+
+`cpp/include/vcres/` + `cpp/src/vcres_*.cpp`：只标准库（自写 SHA-256、自写 RFC1950/1951 inflate）的
+h3res 解码器（与 Go `internal/h3res` 逐样本哈希一致）和 VCMI `makeBFS` 语义寻路。
+
+```bash
+./cpp/run.sh vcres   # 编译 vcres + selftest 84 checks + Go/C++ 43245 样本清单 diff + makeBFS 1500 case 对照
+./cpp/run.sh all     # 以上 + 既有 QB parity + dual-compile ledger
+```
+
+- 环境变量：`VC_DATA_DIR`（原版 Data 目录，只读）、`VCMI_HARNESS`（VCMI 无头 makeBFS harness）、`VCMI_CASES`（默认 1500）。
+- 详见 `devdoc/C2-h3res-cpp.md`。
+
 ## 一键复跑
 
 ```bash
