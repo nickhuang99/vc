@@ -41,3 +41,9 @@
 - 实测：DEF 2565 个 / 34324 帧（fmt0=665 fmt1=22459 fmt2=187 fmt3=11013）解码 0 失败；PCX 4809（8bpp 4651 / 24bpp 158）解码 0 失败。
 - 复现：`go run ./cmd/vcdemo demo --lod "<原版 Data 目录>" --scene scenes/unified-viewport-424242.json --out demo --frames 45` → manifest 总 sha256 `ae2482573a264ac385427da0db4cef37223667e3f82d0d31c4b875dade9bc03c`（两次重跑逐字节一致）。
 - 统一视窗 20×12 格（32px/格 = 640×384 px）；英雄 1 格 + 7 兵（4 大 2 格 + 3 小 1 格 = 12 格，上限 15）；镜头 smoothstep 平滑滑窗，窗口尺寸恒定即战术大小。
+
+## nick 2026-12-30 路线修订 · 主语言改为 C++（clean-room）
+- VC = VCMI C++ 中间模块独立化的 backup plan，主语言改为 **C++ clean-room、零第三方依赖**（gcc/clang 主力 + ftlc 双编译对标）；Go 路线 A 回撤，Go 代码仅保留为对照/工具与 32/32 parity 基准。
+- GH/gohe 才是纯 Go 重构线（HEAD 886a655，10 包测试绿），与 VC 分层并行互不改动。
+- 以 `cpp/`（T5 种子）扩 Quick Battle 核心 C++ 化 + h3res LOD/DEF/PCX 解码器 C++ 版 + C++ 统一视窗 Demo；每批 C++ 均过 `/home/nick/opt/ftlc/dual-compile.sh` 并追加 `devdoc/dual-compile-ledger.tsv`。
+- 修订路线全文见 artifacts/vc-cpp-route-revision-20261230.md（PM 核后入 devdoc/）。
