@@ -47,3 +47,6 @@
 - GH/gohe 才是纯 Go 重构线（HEAD 886a655，10 包测试绿），与 VC 分层并行互不改动。
 - 以 `cpp/`（T5 种子）扩 Quick Battle 核心 C++ 化 + h3res LOD/DEF/PCX 解码器 C++ 版 + C++ 统一视窗 Demo；每批 C++ 均过 `/home/nick/opt/ftlc/dual-compile.sh` 并追加 `devdoc/dual-compile-ledger.tsv`。
 - 修订路线全文见 artifacts/vc-cpp-route-revision-20261230.md（PM 核后入 devdoc/）。
+
+## C1 — Quick Battle 核心 C++ 化（2026-12-30 开工）
+- 现状：已提交 `01a2c692-46a0-71cb-9be8-70a1d61e2f62`（in_progress，worker pid 479765），PM 批准 C1–C4 后开工；验收=selftest 0 failed、parity ≥32 组 0 差异、go test ./... 全绿、每批 C++ 过 dual-compile.sh 追加台账，交付写 devdoc/C1-qb-cpp.md 并回报编译单元数 / MATCH-DIFF 行数 / parity 组数。
