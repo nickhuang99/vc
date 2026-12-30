@@ -52,4 +52,7 @@
 - 现状：已提交 `01a2c692-46a0-71cb-9be8-70a1d61e2f62`（in_progress，worker pid 479765），PM 批准 C1–C4 后开工；验收=selftest 0 failed、parity ≥32 组 0 差异、go test ./... 全绿、每批 C++ 过 dual-compile.sh 追加台账，交付写 devdoc/C1-qb-cpp.md 并回报编译单元数 / MATCH-DIFF 行数 / parity 组数。
 
 ## C2 — h3res LOD/DEF/PCX C++ 版 + makeBFS 寻路语义（2026-12-30 开工）
-- 现状：已提交 `01a2c6a5-32fe-76bb-8b2e-d269168ca07f`（in_progress，worker pid 594495）；验收=与 Go 解码逐样本哈希一致（DEF 2565/34324、PCX 4809）+ makeBFS 同输入 distances/predecessors 对照 0 差异 + dual-compile 台账追加 + go test 全绿 + 一个 commit + devdoc/C2-h3res-cpp.md；完成后给 C3 前一帧 C++ 真画面预览。
+- 现状：**completed**（01a2c6a5-32fe-76bb-8b2e-d269168ca07f，commit bd1df12；manifest 43245 行逐样本哈希一致、makeBFS 1500/1500 与 VCMI 1.8.0 逐字节相同、selftest 84/0、ledger 39 行 36 MATCH/3 DIFF_RUN、go test 8 包 ok）；验收=与 Go 解码逐样本哈希一致（DEF 2565/34324、PCX 4809）+ makeBFS 同输入 distances/predecessors 对照 0 差异 + dual-compile 台账追加 + go test 全绿 + 一个 commit + devdoc/C2-h3res-cpp.md；完成后给 C3 前一帧 C++ 真画面预览。
+
+## C3 — C++ 统一视窗可视化 Demo（2026-12-30 立项，12-31 晚~01-01 开工）
+- 现状：已提交 `01a2c6c6-dba1-7a18-94de-554c6f8b29ed`（pending，payload 3192B）；硬断言=兵按 frame 框 (Left,Top,W,H) 落格、英雄 ≥格高 80%、每兵/英雄 sprite 中心落自己格内断言测试不通过不验收；交付 PNG 帧 + 新 manifest sha256（两次重跑一致）+ vision 复核截图 + 一行命令 + dual-compile 台账追加 + go test 全绿。
