@@ -80,6 +80,9 @@ parity() {
 VCRES_OUT="$OUT"
 # Original H3 data dir (read-only). Overridable; skipped when absent.
 VC_DATA_DIR="${VC_DATA_DIR:-/home/nick/.wine32-h3m-gate89/drive_c/GOG Games/HoMM 3 Complete/Data}"
+VC_DEMO_SCENE="${VC_DEMO_SCENE:-$ROOT/scenes/unified-viewport-cpp-c3-424242.json}"
+VC_DEMO_OUT="${VC_DEMO_OUT:-${TMPDIR:-/tmp}/vc-c3-demo}"
+VC_DEMO_FRAMES="${VC_DEMO_FRAMES:-45}"
 VCMI_HARNESS="${VCMI_HARNESS:-/home/nick/.gopi/sessions/01a2c6a5-32fe-76bb-8b2e-d269168ca07f/vcmi_harness/vcmi_harness}"
 VCMI_CASES="${VCMI_CASES:-1500}"
 
@@ -139,6 +142,34 @@ bfs_parity() {
     exit 1
   fi
   log "makeBFS parity: $VCMI_CASES/$VCMI_CASES cases identical distances+predecessors (sha256 $(sha256sum "$OUT/bfs-cpp.txt" | cut -d' ' -f1))"
+}
+
+viewport_build() {
+  log "g++ -std=c++17 build of the C++ unified-viewport renderer (C3)"
+  g++ -std=c++17 -O2 -Wall -Wextra -I"$INC" \
+    "$SRC/vcres_sha256.cpp" "$SRC/vcres_inflate.cpp" "$SRC/vcres_h3res.cpp" "$SRC/vcres_viewport.cpp" \
+    "$SRC/vcres_viewport_main.cpp" -o "$OUT/vcres_viewport"
+}
+
+viewport_demo() {
+  if [ ! -d "$VC_DATA_DIR" ]; then
+    log "VC_DATA_DIR not found ($VC_DATA_DIR) — skipping C++ viewport demo"
+    return 0
+  fi
+  mkdir -p "$VC_DEMO_OUT"
+  log "C++ unified-viewport demo (C3): scene $(basename "$VC_DEMO_SCENE"), $VC_DEMO_FRAMES frames"
+  "$OUT/vcres_viewport" --lod "$VC_DATA_DIR" --scene "$VC_DEMO_SCENE" --out "$VC_DEMO_OUT" \
+    --frames "$VC_DEMO_FRAMES" --gif "$VC_DEMO_OUT/demo.gif" --assert-report "$VC_DEMO_OUT/assert.txt"
+  local out2="$OUT/viewport-run2"
+  rm -rf "$out2"; mkdir -p "$out2"
+  "$OUT/vcres_viewport" --lod "$VC_DATA_DIR" --scene "$VC_DEMO_SCENE" --out "$out2" \
+    --frames "$VC_DEMO_FRAMES" --assert-report "$out2/assert.txt" >/dev/null
+  if ! cmp -s "$VC_DEMO_OUT/manifest.json" "$out2/manifest.json"; then
+    log "viewport demo: manifest differs between two runs"
+    exit 1
+  fi
+  log "viewport demo: manifest byte-identical across two runs ($(sha256sum "$VC_DEMO_OUT/manifest.json" | cut -d' ' -f1))"
+  log "viewport demo: $(ls "$VC_DEMO_OUT"/frame-*.png | wc -l) PNG frames, hero+7 stacks centre_in asserted"
 }
 
 ledger() {
@@ -222,6 +253,23 @@ ledger() {
       diverged_rows="$diverged_rows  vcres_selftest_main.cpp $std: $row\n"
     fi
   done
+  # C3 C++ unified-viewport renderer: dual driver + CLI main, one row per std
+  local vp_lib=("$SRC/vcres_viewport.cpp" "$SRC/vcres_h3res.cpp" "$SRC/vcres_inflate.cpp" "$SRC/vcres_sha256.cpp")
+  local vp_units=("$CPP/dual/vcres_viewport_main.cpp" "$SRC/vcres_viewport_main.cpp")
+  for std in "${STDS[@]}"; do
+    for drv in "${vp_units[@]}"; do
+      local row rc
+      set +e
+      row="$(DUAL_QUIET=1 DUAL_LEDGER="$tmp_ledger" "$DUAL" "$drv" "$std" -I"$INC" "${vp_lib[@]}")"
+      rc=$?
+      set -e
+      if [ "$rc" -ne 0 ]; then
+        failed=$((failed + 1))
+        diverged_rows="$diverged_rows  $(basename "$drv") $std: $row\n"
+      fi
+      printf '  %s %s %s\n' "$(basename "$drv")" "$std" "$row" >&2
+    done
+  done
   # rewrite absolute paths as repo-relative for the committed ledger
   sed "s#$ROOT/##g" "$tmp_ledger" > "$LEDGER"
   rm -f "$tmp_ledger"
@@ -244,8 +292,9 @@ ledger() {
 
 case "$MODE" in
   ledger) ledger ;;
-  test) build; selftest; parity; vcres_build; vcres_selftest; vcres_parity; bfs_parity ;;
+  test) build; selftest; parity; vcres_build; vcres_selftest; vcres_parity; bfs_parity; viewport_build; viewport_demo ;;
+  viewport) viewport_build; viewport_demo ;;
   vcres) vcres_build; vcres_selftest; vcres_parity; bfs_parity ;;
-  all) build; selftest; parity; vcres_build; vcres_selftest; vcres_parity; bfs_parity; ledger ;;
-  *) echo "usage: $0 [all|test|vcres|ledger]" >&2; exit 2 ;;
+  all) build; selftest; parity; vcres_build; vcres_selftest; vcres_parity; bfs_parity; viewport_build; viewport_demo; ledger ;;
+  *) echo "usage: $0 [all|test|vcres|viewport|ledger]" >&2; exit 2 ;;
 esac

@@ -38,3 +38,9 @@ cpp/dual/vcres_crypto_main.cpp	c++23	0	0	0	0	MATCH
 cpp/dual/vcres_h3res_main.cpp	c++23	0	0	0	0	MATCH	
 cpp/dual/vcres_makebfs_main.cpp	c++23	0	0	0	0	MATCH	
 cpp/src/vcres_selftest_main.cpp	c++23	0	0	0	0	MATCH	
+cpp/dual/vcres_viewport_main.cpp	c++17	0	0	0	0	MATCH	
+cpp/src/vcres_viewport_main.cpp	c++17	0	2	0	2	MATCH	
+cpp/dual/vcres_viewport_main.cpp	c++20	0	0	0	0	MATCH	
+cpp/src/vcres_viewport_main.cpp	c++20	0	2	0	2	MATCH	
+cpp/dual/vcres_viewport_main.cpp	c++23	0	0	0	0	MATCH	
+cpp/src/vcres_viewport_main.cpp	c++23	0	2	0	2	MATCH	

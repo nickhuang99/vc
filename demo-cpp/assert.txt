@@ -1,0 +1,56 @@
+placement assertion report (C++ viewport, scene unified-viewport-cpp-c3-seed-424242)
+frames=45 placements=360 centre_in=360 frame_failures=0 expected_per_frame=8
+frame0_placements:
+<hero hero=1 big=0 cell=[320,192..351,223] eff=[331,195..339,220] effH=26 srcEff=23x58 scale=26/58 centre2=(671,416) centreIn=1>
+<Cavaliers hero=0 big=1 cell=[352,128..415,159] eff=[361,120..405,167] effH=48 srcEff=98x103 scale=48/103 centre2=(767,288) centreIn=1>
+<Pikemen hero=0 big=0 cell=[320,160..351,191] eff=[320,163..350,188] effH=26 srcEff=88x73 scale=26/73 centre2=(671,352) centreIn=1>
+<Pegasi hero=0 big=0 cell=[384,160..415,191] eff=[384,160..414,191] effH=32 srcEff=88x90 scale=32/90 centre2=(799,352) centreIn=1>
+<Crusaders hero=0 big=1 cell=[352,192..415,223] eff=[360,184..404,231] effH=48 srcEff=92x93 scale=48/93 centre2=(765,416) centreIn=1>
+<Mages hero=0 big=1 cell=[256,192..319,223] eff=[277,184..297,231] effH=48 srcEff=44x103 scale=48/103 centre2=(575,416) centreIn=1>
+<Archers hero=0 big=0 cell=[320,224..351,255] eff=[327,224..342,255] effH=32 srcEff=40x78 scale=32/78 centre2=(670,480) centreIn=1>
+<Griffins hero=0 big=1 cell=[352,224..415,255] eff=[363,216..403,263] effH=48 srcEff=78x91 scale=48/91 centre2=(767,480) centreIn=1>
+frame-0000.png beat=0 kind=attack actor=0 view=(5.0000,4.0000) centre_in=8/8
+frame-0001.png beat=1 kind=attack actor=0 view=(4.9687,3.9687) centre_in=8/8
+frame-0002.png beat=2 kind=attack actor=0 view=(4.9375,3.9687) centre_in=8/8
+frame-0003.png beat=3 kind=attack actor=0 view=(4.9062,3.9375) centre_in=8/8
+frame-0004.png beat=4 kind=attack actor=0 view=(4.8750,3.8750) centre_in=8/8
+frame-0005.png beat=5 kind=attack actor=0 view=(4.8125,3.8437) centre_in=8/8
+frame-0006.png beat=6 kind=standing actor=-1 view=(4.7187,3.7812) centre_in=8/8
+frame-0007.png beat=7 kind=hit actor=1 view=(4.6250,3.6875) centre_in=8/8
+frame-0008.png beat=8 kind=hit actor=1 view=(4.5312,3.6250) centre_in=8/8
+frame-0009.png beat=9 kind=hit actor=1 view=(4.4062,3.5312) centre_in=8/8
+frame-0010.png beat=10 kind=hit actor=1 view=(4.3125,3.4375) centre_in=8/8
+frame-0011.png beat=11 kind=standing actor=-1 view=(4.1562,3.3437) centre_in=8/8
+frame-0012.png beat=12 kind=attack actor=1 view=(4.0312,3.2187) centre_in=8/8
+frame-0013.png beat=13 kind=attack actor=1 view=(3.8750,3.0937) centre_in=8/8
+frame-0014.png beat=14 kind=attack actor=1 view=(3.7500,3.0000) centre_in=8/8
+frame-0015.png beat=15 kind=attack actor=1 view=(3.5937,2.8750) centre_in=8/8
+frame-0016.png beat=16 kind=attack actor=1 view=(3.4375,2.7500) centre_in=8/8
+frame-0017.png beat=17 kind=attack actor=1 view=(3.2500,2.5937) centre_in=8/8
+frame-0018.png beat=18 kind=standing actor=-1 view=(3.0937,2.4687) centre_in=8/8
+frame-0019.png beat=19 kind=hit actor=2 view=(2.9062,2.3437) centre_in=8/8
+frame-0020.png beat=20 kind=hit actor=2 view=(2.7500,2.1875) centre_in=8/8
+frame-0021.png beat=21 kind=hit actor=2 view=(2.5625,2.0625) centre_in=8/8
+frame-0022.png beat=22 kind=hit actor=2 view=(2.4062,1.9062) centre_in=8/8
+frame-0023.png beat=23 kind=standing actor=-1 view=(2.2187,1.7812) centre_in=8/8
+frame-0024.png beat=24 kind=attack actor=2 view=(2.0625,1.6250) centre_in=8/8
+frame-0025.png beat=25 kind=attack actor=2 view=(1.8750,1.5000) centre_in=8/8
+frame-0026.png beat=26 kind=attack actor=2 view=(1.7187,1.3750) centre_in=8/8
+frame-0027.png beat=27 kind=attack actor=2 view=(1.5312,1.2187) centre_in=8/8
+frame-0028.png beat=28 kind=attack actor=2 view=(1.3750,1.0937) centre_in=8/8
+frame-0029.png beat=29 kind=attack actor=2 view=(1.2187,0.9687) centre_in=8/8
+frame-0030.png beat=30 kind=standing actor=-1 view=(1.0937,0.8750) centre_in=8/8
+frame-0031.png beat=31 kind=hit actor=3 view=(0.9375,0.7500) centre_in=8/8
+frame-0032.png beat=32 kind=hit actor=3 view=(0.8125,0.6250) centre_in=8/8
+frame-0033.png beat=33 kind=hit actor=3 view=(0.6562,0.5312) centre_in=8/8
+frame-0034.png beat=34 kind=hit actor=3 view=(0.5625,0.4375) centre_in=8/8
+frame-0035.png beat=35 kind=standing actor=-1 view=(0.4375,0.3437) centre_in=8/8
+frame-0036.png beat=36 kind=attack actor=3 view=(0.3437,0.2812) centre_in=8/8
+frame-0037.png beat=37 kind=attack actor=3 view=(0.2500,0.1875) centre_in=8/8
+frame-0038.png beat=38 kind=attack actor=3 view=(0.1562,0.1250) centre_in=8/8
+frame-0039.png beat=39 kind=attack actor=3 view=(0.0937,0.0937) centre_in=8/8
+frame-0040.png beat=40 kind=attack actor=3 view=(0.0625,0.0312) centre_in=8/8
+frame-0041.png beat=41 kind=attack actor=3 view=(0.0312,0.0000) centre_in=8/8
+frame-0042.png beat=42 kind=standing actor=-1 view=(0.0000,0.0000) centre_in=8/8
+frame-0043.png beat=43 kind=hit actor=4 view=(0.0000,0.0000) centre_in=8/8
+frame-0044.png beat=44 kind=hit actor=4 view=(0.0000,0.0000) centre_in=8/8

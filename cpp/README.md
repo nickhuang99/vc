@@ -82,3 +82,20 @@ g++ -std=c++17 -O2 -Icpp/include \
 - `--events` 输出与 Go `cmd/vcqb --events` 同字段同顺序的完整 JSONL 事件流（`battle_start` / `snapshot` / `round_start` / `turn` / `move` / `wait` / `defend` / `melee` / `shot` / `retaliation` / `cast` / `round_end` / `result`，含 11+11 `factors` 明细）；parity 同时比结果文档与整条事件流。
 - Go 侧人类可读逐步战报文本未复刻（`--json` / `--events` / `--report` 已有）。
 - `gcc` 版本：`g++ (Ubuntu 12.3.0-1ubuntu1~22.04.5) 12.3.0`；`ftlc` 0.5.5（`/home/nick/opt/ftlc/current/ftlc`）。
+
+## viewport（C3）：C++ 统一视窗渲染器
+
+`cpp/include/vcres/viewport.hpp` + `cpp/src/vcres_viewport.cpp` + `cpp/src/vcres_viewport_main.cpp`：
+用 C2 的 C++ h3res 解码器读 LOD/DEF，渲染统一视窗（战略=战术同窗口 20×12 格 × 32px），
+整型 smoothstep 平滑 pan，英雄 1 格 + 7 兵（4 大 2 格 + 3 小 1 格 = 12/15 格）；
+兵 sprite 按 frame 框有效像素中心对齐自己高亮格中心（禁 full-canvas bottom-centre），
+英雄按原生比例缩放到有效高 26px（格高 32 → 81.25%）；写出 PNG 帧 + manifest + GIF；
+落格断言（每帧每兵 + 英雄 centreIn=true）不通过 exit 1。
+
+```bash
+./cpp/run.sh viewport   # 编译 + 45 帧 + GIF + manifest 两次重跑比对 + 落格断言
+```
+
+- 环境变量：`VC_DATA_DIR`（原版 Data 目录，只读）、`VC_DEMO_SCENE`（默认 `scenes/unified-viewport-cpp-c3-424242.json`）、
+  `VC_DEMO_FRAMES`（默认 45）、`VC_DEMO_OUT`（默认 `/tmp/vc-c3-demo`）。
+- 交付：`devdoc/C3-demo-cpp.md`、`demo-cpp/`（4 关键帧 + GIF + manifest + assert.txt）。
