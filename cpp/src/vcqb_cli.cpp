@@ -77,6 +77,7 @@ int main(int argc, char** argv) {
   std::string tablePath, seedStr;
   bool jsonOut = false;
   bool traceEvents = false;
+  std::string reportPath;
   for (int i = 1; i < argc; i++) {
     std::string a = argv[i];
     if (a == "--table" && i + 1 < argc) {
@@ -87,6 +88,8 @@ int main(int argc, char** argv) {
       jsonOut = true;
     } else if (a == "--events") {
       traceEvents = true;
+    } else if (a == "--report" && i + 1 < argc) {
+      reportPath = argv[++i];
     } else if (scenario.empty() && !a.empty() && a[0] != '-') {
       scenario = a;
     }
@@ -106,10 +109,13 @@ int main(int argc, char** argv) {
     Options opts = specOptions(spec);
     std::string err;
     TraceSink sink;
-    auto battle = newBattle(opts, table, traceEvents ? &sink : nullptr, &err);
+    auto battle = newBattle(opts, table, nullptr, &err);
     if (!battle) throw std::runtime_error(err);
     Result res = battle->run();
-    if (traceEvents) return 0;
+    if (traceEvents) {
+      std::cout << battle->eventsJsonl();
+      return 0;
+    }
     if (jsonOut) {
       std::string out = "{\"winner\": ";
       printJsonString(out, res.winner);
@@ -120,9 +126,14 @@ int main(int argc, char** argv) {
       printStacks(out, res.stacksB);
       out += "}\n";
       std::cout << out;
+      if (!reportPath.empty()) {
+        std::ofstream rf(reportPath, std::ios::binary);
+        rf << out;
+      }
     } else {
-      std::printf("winner=%s%s rounds=%d aliveA=%d aliveB=%d\n", res.winner.c_str(),
-                  res.reason.empty() ? "" : (" (" + res.reason + ")").c_str(), res.rounds, res.aliveA, res.aliveB);
+      std::string reasonSuffix = res.reason.empty() ? "" : (" (" + res.reason + ")");
+      std::printf("winner=%s%s rounds=%d aliveA=%d aliveB=%d\n", res.winner.c_str(), reasonSuffix.c_str(),
+                  res.rounds, res.aliveA, res.aliveB);
     }
   } catch (const std::exception& ex) {
     std::fprintf(stderr, "vcqb_cli: error: %s\n", ex.what());

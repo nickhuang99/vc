@@ -3,6 +3,8 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <cstdlib>
 #include <limits>
 #include <set>
 
@@ -163,7 +165,195 @@ std::string readStr(const Json& doc, const char* key, const char* key2) {
   return std::string();
 }
 
+
+// ---- event stream (JSONL, same shape as Go internal/qb Event) ----
+
+std::string jsonEsc(const std::string& s) {
+  std::string out;
+  out.reserve(s.size() + 2);
+  for (unsigned char c : s) {
+    switch (c) {
+      case '"': out += "\\\""; break;
+      case '\\': out += "\\\\"; break;
+      case '\n': out += "\\n"; break;
+      case '\r': out += "\\r"; break;
+      case '\t': out += "\\t"; break;
+      default:
+        if (c < 0x20) {
+          char buf[8];
+          std::snprintf(buf, sizeof(buf), "\\u%04x", c);
+          out += buf;
+        } else {
+          out.push_back(static_cast<char>(c));
+        }
+    }
+  }
+  return out;
+}
+
+// shortest round-trip decimal, matching Go's encoding/json float64 output.
+std::string goFloat(double v) {
+  char buf[64];
+  for (int prec = 15; prec <= 17; prec++) {
+    std::snprintf(buf, sizeof(buf), "%.*g", prec, v);
+    double back = std::strtod(buf, nullptr);
+    if (back == v) break;
+  }
+  return buf;
+}
+
+double eventRound6(double v) { return std::round(v * 1e6) / 1e6; }
+
+
+void setFactors(Event& ev, const AttackInfo& info, const Config& cfg) {
+  int bmin = 0, bmax = 0;
+  baseDamageStack(info, bmin, bmax);
+  std::vector<double> atk = attackFactors(info, cfg);
+  std::vector<double> def = defenseFactors(info, cfg);
+  double at = 1.0;
+  ev.attackFactors.clear();
+  for (size_t k = 0; k < atk.size(); k++) {
+    at += atk[k];
+    ev.attackFactors.push_back({attackFactorNames()[k], eventRound6(atk[k])});
+  }
+  double dt = 1.0;
+  ev.defenseFactors.clear();
+  for (size_t k = 0; k < def.size(); k++) {
+    dt *= 1 - std::min(1.0, def[k]);
+    ev.defenseFactors.push_back({defenseFactorNames()[k], eventRound6(def[k])});
+  }
+  ev.hasFactors = true;
+  ev.attackTotal = eventRound6(at);
+  ev.defenseTotal = eventRound6(dt);
+  ev.baseMin = bmin;
+  ev.baseMax = bmax;
+}
 }  // namespace
+
+// ---- event stream ----
+
+void Battle::emit(const Event& evIn) {
+  Event ev = evIn;
+  ev.seq = static_cast<int>(events.size());
+  events.push_back(ev);
+  if (!log) return;
+  if (ev.type == "move" || (ev.type == "melee" && ev.hasFrom)) {
+    log->onMove(ev.round, ev.unit, ev.side, ev.slot, ev.from, ev.to, ev.distance);
+  } else if (ev.type == "turn") {
+    log->onTurn(ev.round, ev.unit, ev.side, ev.slot, ev.action, ev.target);
+  } else if (ev.type == "defend") {
+    log->onDefend(ev.round, ev.unit, ev.side, ev.slot);
+  } else if (ev.type == "wait") {
+    log->onWait(ev.round, ev.unit, ev.side, ev.slot);
+  } else if (ev.type == "melee" || ev.type == "shot" || ev.type == "retaliation") {
+    log->onDamage(ev.round, ev.type, ev.attacker, ev.attackerSide, ev.defender, ev.defenderSide, ev.damageMin,
+                  ev.damageMax, ev.damage, ev.defenderLeft, ev.defenderHPLeft, ev.killed);
+  } else if (ev.type == "cast") {
+    log->onCast(ev.round, ev.side, ev.spell, ev.mastery, ev.manaCost, ev.manaLeft);
+  } else if (ev.type == "result") {
+    log->onResult(ev.round, ev.winner, ev.resAliveA, ev.resAliveB);
+  }
+}
+
+std::string Battle::eventsJsonl() const {
+  std::string out;
+  for (const Event& ev : events) {
+    std::string l = "{\"seq\":" + std::to_string(ev.seq) + ",\"round\":" + std::to_string(ev.round) +
+                    ",\"type\":\"" + jsonEsc(ev.type) + "\"";
+    auto addStr = [&](const char* k, const std::string& v) {
+      if (!v.empty()) l += std::string(",\"") + k + "\":\"" + jsonEsc(v) + "\"";
+    };
+    auto addInt = [&](const char* k, int v) { l += std::string(",\"") + k + "\":" + std::to_string(v); };
+    if (ev.hasAttackerSide) {
+      addStr("attacker", ev.attacker);
+      addInt("attacker_side", ev.attackerSide);
+    }
+    if (ev.hasDefenderSide) {
+      addStr("defender", ev.defender);
+      addInt("defender_side", ev.defenderSide);
+    }
+    if (ev.strike != 0) addInt("strike", ev.strike);
+    if (ev.hasDamage) {
+      addInt("damage_min", ev.damageMin);
+      addInt("damage_max", ev.damageMax);
+      addInt("damage", ev.damage);
+      addInt("defender_left", ev.defenderLeft);
+      addInt("defender_hp_left", ev.defenderHPLeft);
+      addInt("killed", ev.killed);
+    }
+    if (ev.hasFactors) {
+      l += ",\"factors\":{\"attack_total\":" + goFloat(ev.attackTotal) + ",\"defense_total\":" +
+           goFloat(ev.defenseTotal) + ",\"base_min\":" + std::to_string(ev.baseMin) +
+           ",\"base_max\":" + std::to_string(ev.baseMax) + ",\"attack\":[";
+      for (size_t i = 0; i < ev.attackFactors.size(); i++) {
+        if (i) l += ",";
+        l += "{\"name\":\"" + jsonEsc(ev.attackFactors[i].first) + "\",\"value\":" +
+             goFloat(ev.attackFactors[i].second) + "}";
+      }
+      l += "],\"defense\":[";
+      for (size_t i = 0; i < ev.defenseFactors.size(); i++) {
+        if (i) l += ",";
+        l += "{\"name\":\"" + jsonEsc(ev.defenseFactors[i].first) + "\",\"value\":" +
+             goFloat(ev.defenseFactors[i].second) + "}";
+      }
+      l += "]}";
+    }
+    addStr("unit", ev.unit);
+    if (ev.hasSide) addInt("side", ev.side);
+    if (ev.hasSlot) addInt("slot", ev.slot);
+    addStr("action", ev.action);
+    if (ev.hasFrom) addInt("from", ev.from);
+    if (ev.hasTo) addInt("to", ev.to);
+    if (ev.hasDistance) addInt("distance", ev.distance);
+    addStr("target", ev.target);
+    addStr("spell", ev.spell);
+    addStr("mastery", ev.mastery);
+    if (ev.hasManaCost) addInt("mana_cost", ev.manaCost);
+    if (ev.hasManaLeft) addInt("mana_left", ev.manaLeft);
+    addStr("target_stack", ev.targetStack);
+    if (ev.hasTargetHex) addInt("target_hex", ev.targetHex);
+    addStr("effects_applied", ev.effectsApplied);
+    addStr("phase", ev.phase);
+    if (ev.hasSnap) {
+      addInt("snap_alive_a", ev.snapAliveA);
+      addInt("snap_alive_b", ev.snapAliveB);
+      addInt("total_hp_a", ev.totalHPA);
+      addInt("total_hp_b", ev.totalHPB);
+      l += ",\"stacks\":[";
+      for (size_t i = 0; i < ev.snapStacks.size(); i++) {
+        const auto& st = ev.snapStacks[i];
+        if (i) l += ",";
+        l += "{\"side\":\"" + jsonEsc(st.side) + "\",\"slot\":" + std::to_string(st.slot) + ",\"name\":\"" +
+             jsonEsc(st.name) + "\",\"qty\":" + std::to_string(st.qty) + ",\"hp\":" + std::to_string(st.hp) +
+             ",\"max_hp\":" + std::to_string(st.maxHP) + ",\"pos\":" + std::to_string(st.pos) +
+             ",\"first_hp\":" + std::to_string(st.firstHP) + "}";
+      }
+      l += "]";
+    }
+    if (ev.hasResult) {
+      addStr("winner", ev.winner);
+      addInt("rounds", ev.resRounds);
+      addInt("aliveA", ev.resAliveA);
+      addInt("aliveB", ev.resAliveB);
+      auto sum = [&](const char* k, const std::vector<StackSummary>& v) {
+        if (v.empty()) return;
+        l += std::string(",\"") + k + "\":[";
+        for (size_t i = 0; i < v.size(); i++) {
+          if (i) l += ",";
+          l += "{\"id\":" + std::to_string(v[i].id) + ",\"name\":\"" + jsonEsc(v[i].name) + "\",\"qty\":" +
+               std::to_string(v[i].qty) + ",\"hp\":" + std::to_string(v[i].hp) + ",\"pos\":" +
+               std::to_string(v[i].pos) + "}";
+        }
+        l += "]";
+      };
+      sum("stacksA", ev.resStacksA);
+      sum("stacksB", ev.resStacksB);
+    }
+    l += "}\n";
+    out += l;
+  }
+  return out;
+}
 
 // ---- stack helpers ----
 
@@ -264,7 +454,9 @@ Options specOptions(const Spec& s) {
   Options o;
   o.sideA = s.sideA;
   o.sideB = s.sideB;
-  if (o.sideA.empty() || o.sideB.empty()) throw std::runtime_error("input JSON must contain non-empty sideA and sideB");
+  if (!s.hasSideA || !s.hasSideB || o.sideA.empty() || o.sideB.empty()) {
+    throw std::runtime_error("input JSON must contain non-empty sideA and sideB");
+  }
   if (o.sideA.size() > 7 || o.sideB.size() > 7) throw std::runtime_error("each side holds at most 7 stacks");
   int w = s.width, h = s.height;
   if (w != 0 || h != 0) {
@@ -539,11 +731,26 @@ void Battle::resolveAttack(Stack* attacker, Stack* defender, bool shooting, int 
     if (dealt <= 0) break;
     int before = defender->combatant.count();
     int applied = defender->combatant.damage(dealt);
-    if (log) {
-      log->onDamage(roundNo, shooting ? "shot" : "melee", attacker->combatant.creature->name,
-                    attacker->combatant.side, defender->combatant.creature->name, defender->combatant.side,
-                    rng.min, rng.max, applied, defender->combatant.count(),
-                    defender->combatant.availableHealth(), before - defender->combatant.count());
+    {
+      Event ev;
+      ev.round = roundNo;
+      ev.type = shooting ? "shot" : "melee";
+      ev.attacker = attacker->combatant.creature->name;
+      ev.hasAttackerSide = true;
+      ev.attackerSide = attacker->combatant.side;
+      ev.defender = defender->combatant.creature->name;
+      ev.hasDefenderSide = true;
+      ev.defenderSide = defender->combatant.side;
+      ev.strike = i + 1;
+      ev.hasDamage = true;
+      ev.damageMin = rng.min;
+      ev.damageMax = rng.max;
+      ev.damage = applied;
+      ev.defenderLeft = defender->combatant.count();
+      ev.defenderHPLeft = defender->combatant.availableHealth();
+      ev.killed = before - defender->combatant.count();
+      setFactors(ev, info, cfg);
+      emit(ev);
     }
     if (!shooting && i == 0 && defender->alive() && defender->combatant.ableToRetaliate() &&
         !attacker->combatant.bonuses->blocksRetaliation) {
@@ -559,11 +766,25 @@ void Battle::resolveAttack(Stack* attacker, Stack* defender, bool shooting, int 
       if (rdealt > 0 && attacker->alive()) {
         int abefore = attacker->combatant.count();
         int rapplied = attacker->combatant.damage(rdealt);
-        if (log) {
-          log->onDamage(roundNo, "retaliation", defender->combatant.creature->name,
-                        defender->combatant.side, attacker->combatant.creature->name, attacker->combatant.side,
-                        rr.min, rr.max, rapplied, attacker->combatant.count(),
-                        attacker->combatant.availableHealth(), abefore - attacker->combatant.count());
+        {
+          Event ev;
+          ev.round = roundNo;
+          ev.type = "retaliation";
+          ev.attacker = defender->combatant.creature->name;
+          ev.hasAttackerSide = true;
+          ev.attackerSide = defender->combatant.side;
+          ev.defender = attacker->combatant.creature->name;
+          ev.hasDefenderSide = true;
+          ev.defenderSide = attacker->combatant.side;
+          ev.hasDamage = true;
+          ev.damageMin = rr.min;
+          ev.damageMax = rr.max;
+          ev.damage = rapplied;
+          ev.defenderLeft = attacker->combatant.count();
+          ev.defenderHPLeft = attacker->combatant.availableHealth();
+          ev.killed = abefore - attacker->combatant.count();
+          setFactors(ev, rinfo, cfg);
+          emit(ev);
         }
       }
     }
@@ -636,7 +857,27 @@ bool Battle::cast(Side side, const std::string& spell, const std::string& master
       b->slayerLevel = val;
     }
   }
-  if (log) log->onCast(round, side, spell, mastery, cost, mana[side]);
+  {
+    Event ev;
+    ev.round = round;
+    ev.type = "cast";
+    ev.hasSide = true;
+    ev.side = side;
+    ev.spell = spell;
+    ev.mastery = mastery;
+    ev.hasManaCost = true;
+    ev.manaCost = cost;
+    ev.hasManaLeft = true;
+    ev.manaLeft = mana[side];
+    ev.action = "cast";
+    ev.effectsApplied = spell;
+    if (target != nullptr) {
+      ev.targetStack = target->combatant.creature->name;
+      ev.hasTargetHex = true;
+      ev.targetHex = target->combatant.position;
+    }
+    emit(ev);
+  }
   return true;
 }
 
@@ -665,17 +906,41 @@ std::vector<Stack*> Battle::turnOrder() const {
 
 bool Battle::act(Stack* stack, const Action& a, int roundNo, std::string* err) {
   if (a.type == "shoot") {
-    if (log) log->onTurn(roundNo, stack->combatant.creature->name, stack->combatant.side, stack->slot, "shoot",
-                         a.target->combatant.creature->name);
+    {
+      Event ev;
+      ev.round = roundNo;
+      ev.type = "turn";
+      ev.unit = stack->combatant.creature->name;
+      ev.hasSide = true;
+      ev.side = stack->combatant.side;
+      ev.hasSlot = true;
+      ev.slot = stack->slot;
+      ev.action = "shoot";
+      ev.target = a.target->combatant.creature->name;
+      emit(ev);
+    }
     resolveAttack(stack, a.target, true, 0, nullptr, roundNo);
   } else if (a.type == "melee") {
     int oldPos = stack->combatant.position;
     int targetPos = a.pos;
-    if (log) {
-      log->onTurn(roundNo, stack->combatant.creature->name, stack->combatant.side, stack->slot, "melee",
-                  a.target->combatant.creature->name);
-      log->onMove(roundNo, stack->combatant.creature->name, stack->combatant.side, stack->slot, oldPos, targetPos,
-                  a.moveDistance);
+    {
+      Event ev;
+      ev.round = roundNo;
+      ev.type = "turn";
+      ev.unit = stack->combatant.creature->name;
+      ev.hasSide = true;
+      ev.side = stack->combatant.side;
+      ev.hasSlot = true;
+      ev.slot = stack->slot;
+      ev.action = "melee";
+      ev.target = a.target->combatant.creature->name;
+      ev.hasFrom = true;
+      ev.from = oldPos;
+      ev.hasTo = true;
+      ev.to = a.pos;
+      ev.hasDistance = true;
+      ev.distance = a.moveDistance;
+      emit(ev);
     }
     // Go's Act("melee") passes &a.Pos as fromPos (the attacker ends on the
     // chosen attack hex), while the log event's From is the old position.
@@ -683,13 +948,51 @@ bool Battle::act(Stack* stack, const Action& a, int roundNo, std::string* err) {
   } else if (a.type == "move") {
     int from = stack->combatant.position;
     stack->combatant.position = a.pos;
-    if (log) log->onMove(roundNo, stack->combatant.creature->name, stack->combatant.side, stack->slot, from, a.pos,
-                         a.distance);
+    {
+      Event ev;
+      ev.round = roundNo;
+      ev.type = "move";
+      ev.unit = stack->combatant.creature->name;
+      ev.hasSide = true;
+      ev.side = stack->combatant.side;
+      ev.hasSlot = true;
+      ev.slot = stack->slot;
+      ev.action = "move";
+      ev.hasFrom = true;
+      ev.from = from;
+      ev.hasTo = true;
+      ev.to = a.pos;
+      ev.hasDistance = true;
+      ev.distance = a.distance;
+      emit(ev);
+    }
   } else if (a.type == "defend") {
     stack->applyDefend();
-    if (log) log->onDefend(roundNo, stack->combatant.creature->name, stack->combatant.side, stack->slot);
+    {
+      Event ev;
+      ev.round = roundNo;
+      ev.type = "defend";
+      ev.unit = stack->combatant.creature->name;
+      ev.hasSide = true;
+      ev.side = stack->combatant.side;
+      ev.hasSlot = true;
+      ev.slot = stack->slot;
+      ev.action = "defend";
+      emit(ev);
+    }
   } else if (a.type == "wait") {
-    if (log) log->onWait(roundNo, stack->combatant.creature->name, stack->combatant.side, stack->slot);
+    {
+      Event ev;
+      ev.round = roundNo;
+      ev.type = "wait";
+      ev.unit = stack->combatant.creature->name;
+      ev.hasSide = true;
+      ev.side = stack->combatant.side;
+      ev.hasSlot = true;
+      ev.slot = stack->slot;
+      ev.action = "wait";
+      emit(ev);
+    }
   } else if (a.type == "cast") {
     return cast(a.side, a.spell, a.mastery, a.castTarget, err);
   } else if (a.type == "none") {
@@ -974,12 +1277,60 @@ Action Battle::choose(Stack* stack) {
   return a;
 }
 
+void Battle::snapshotEvent(const std::string& phase) {
+  Event ev;
+  ev.round = round;
+  ev.type = "snapshot";
+  ev.phase = phase;
+  ev.hasSnap = true;
+  int aliveA = 0, aliveB = 0, hpA = 0, hpB = 0;
+  for (Stack* s : stacks) {
+    if (!s->alive()) continue;
+    const std::string side = s->combatant.side == kSideB ? "B" : "A";
+    Event::SnapStack ss;
+    ss.side = side;
+    ss.slot = s->slot;
+    ss.name = s->combatant.creature->key;
+    ss.qty = s->combatant.count();
+    ss.hp = s->combatant.availableHealth();
+    ss.maxHP = s->combatant.maxHealth;
+    ss.pos = s->combatant.position;
+    ss.firstHP = s->combatant.firstHPLeft();
+    ev.snapStacks.push_back(ss);
+    if (side == "A") {
+      aliveA += s->combatant.count();
+      hpA += s->combatant.availableHealth();
+    } else {
+      aliveB += s->combatant.count();
+      hpB += s->combatant.availableHealth();
+    }
+  }
+  ev.snapAliveA = aliveA;
+  ev.snapAliveB = aliveB;
+  ev.totalHPA = hpA;
+  ev.totalHPB = hpB;
+  emit(ev);
+}
+
 Result Battle::run() {
   Side att = kSideA, def = kSideB;
   round = 0;
+  if (trace) {
+    Event ev;
+    ev.round = 0;
+    ev.type = "battle_start";
+    emit(ev);
+    snapshotEvent("start");
+  }
   for (;;) {
     if (!(round < maxRounds && !aliveStacks(&att).empty() && !aliveStacks(&def).empty())) break;
     round++;
+    {
+      Event ev;
+      ev.round = round;
+      ev.type = "round_start";
+      emit(ev);
+    }
     for (Stack* s : stacks) s->combatant.resetRound();
     casts[0] = casts[1] = 0;
     std::vector<Stack*> waiting;
@@ -994,7 +1345,6 @@ Result Battle::run() {
       Action a = choose(stack);
       for (int tries = 0; a.type == "cast" && tries < 8; tries++) {
         if (!act(stack, a, round, &err)) {
-          if (log) log->onResult(round, "", 0, 0);
           return finish();
         }
         a = choose(stack);
@@ -1004,7 +1354,6 @@ Result Battle::run() {
         a.type = "defend";
       }
       if (!act(stack, a, round, &err)) {
-        if (log) log->onResult(round, "", 0, 0);
         return finish();
       }
       if (a.type == "wait") {
@@ -1018,6 +1367,13 @@ Result Battle::run() {
         waiting.clear();
       }
     }
+    {
+      Event ev;
+      ev.round = round;
+      ev.type = "round_end";
+      emit(ev);
+    }
+    if (trace) snapshotEvent("round");
   }
   return finish();
 }
@@ -1043,7 +1399,19 @@ Result Battle::finish() {
   } else {
     res.winner = "draw";
   }
-  if (log) log->onResult(round, res.winner, a, bb);
+  {
+    Event ev;
+    ev.round = round;
+    ev.type = "result";
+    ev.hasResult = true;
+    ev.winner = res.winner;
+    ev.resRounds = round;
+    ev.resAliveA = a;
+    ev.resAliveB = bb;
+    ev.resStacksA = res.stacksA;
+    ev.resStacksB = res.stacksB;
+    emit(ev);
+  }
   return res;
 }
 

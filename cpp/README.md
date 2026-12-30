@@ -30,22 +30,24 @@
 | `include/vcqb/creature.hpp`, `src/creature.cpp` | 生物表解析、`BonusBag`、英雄/法术加成、技能百分比表 |
 | `include/vcqb/damage.hpp`, `src/damage.cpp` | 11 攻 + 11 防因子、`calculateDmgRange`、`actualDamage`（确定性/随机）、`SplitMix64` |
 | `include/vcqb/formation.hpp`, `src/formation.cpp` | 8/15 格阵型（英雄 1 格 + ≤7 栈）、行列行军队形、相邻 swap、战略格→战场 hex 映射 |
-| `include/vcqb/battle.hpp`, `src/battle.cpp` | 场景 Spec 解析（拒未知字段）、战场状态、greedy 策略、脚本化施法、回合循环、结算 |
-| `src/vcqb_cli.cpp` | 命令行入口：`vcqb_cli <scenario.json> [--json] [--seed N] [--events] [--table PATH]` |
-| `src/selftest_main.cpp` | 25 条断言（伤害公式两例、因子序、SplitMix64 可复现、8/15 阵型/swap/映射） |
-| `dual/*.cpp` | 每个模块一个 `main`（hex / creature / damage / formation / battle）+ `dual_compile_driver.cpp`，供 `dual-compile.sh` 直接编译运行 |
+| `include/vcqb/battle.hpp`, `src/battle.cpp` | 场景 Spec 解析（拒未知字段）、战场状态、greedy 策略、脚本化施法、回合循环、结算、完整 JSONL 事件流（`Event` / `eventsJsonl`） |
+| `src/vcqb_cli.cpp` | 命令行入口：`vcqb_cli <scenario.json> [--json] [--seed N] [--events] [--report PATH] [--table PATH]` |
+| `src/selftest_main.cpp` | 36 条断言（伤害公式两例、因子序、SplitMix64 可复现、8/15 阵型/swap/映射、spec 校验 11 条 + JSON 解码） |
+| `dual/*.cpp` | 每个模块一个 `main`（hex / creature / damage / formation / battle / events）+ `dual_compile_driver.cpp`，供 `dual-compile.sh` 直接编译运行 |
 | `run.sh` | 一键复跑脚本 |
 
 ## 对照（与 Go `internal/qb` 同场景同种子）
 
-`./cpp/run.sh test` 会跑 8 个场景 × 4 个种子（0 / 1 / 42 / 424242）= 32 组，
-比较 `winner / rounds / aliveA / aliveB` 与逐栈 `(qty, hp, pos)`，全部逐项一致。
+`./cpp/run.sh test` 会跑 12 个场景（8 个 T2 场景 + `xcast` 施法 / `xform` 满编 tight / `xtimeout` 超时 / `xedge` no_edge_fix+hero 复合）
+× 4 个种子（0 / 1 / 42 / 424242）= 48 组，比较 `winner / rounds / aliveA / aliveB` 与逐栈 `(qty, hp, pos)`，
+并且逐字节比较完整 JSONL 事件流（`--events`），全部一致。
 
 ```
 [cpp/run.sh] self-test (pinned formula + formation contracts)
-selftest: 25 checks, 0 failed
-[cpp/run.sh] Go-vs-C++ parity check across scenarios x seeds
-[cpp/run.sh] parity: 32/32 identical (scenarios: pike angel archer complex dragon halberd hero spell; seeds: 0 1 42 424242)
+selftest: 36 checks, 0 failed
+[cpp/run.sh] Go-vs-C++ parity check across scenarios x seeds (result doc + full JSONL event stream)
+[cpp/run.sh] parity: 48/48 identical (scenarios: pike angel archer complex dragon halberd hero spell xcast xform xtimeout xedge; seeds: 0 1 42 424242)
+[cpp/run.sh] events: 48/48 identical JSONL streams
 ```
 
 自测里固定了两个手算例（`devdoc/quickbattle-spec.md` §5.3）：
@@ -64,5 +66,6 @@ g++ -std=c++17 -O2 -Icpp/include \
 ## 范围与已知差异
 
 - 只支持 17×11 默认战场（非默认几何在 `specOptions` 里**显式报错**而不是静默近似）。
-- 无事件 JSONL 输出（`--events` 打印简化文本流；结果文档字段与 Go `--json` 一致）。
+- `--events` 输出与 Go `cmd/vcqb --events` 同字段同顺序的完整 JSONL 事件流（`battle_start` / `snapshot` / `round_start` / `turn` / `move` / `wait` / `defend` / `melee` / `shot` / `retaliation` / `cast` / `round_end` / `result`，含 11+11 `factors` 明细）；parity 同时比结果文档与整条事件流。
+- Go 侧人类可读逐步战报文本未复刻（`--json` / `--events` / `--report` 已有）。
 - `gcc` 版本：`g++ (Ubuntu 12.3.0-1ubuntu1~22.04.5) 12.3.0`；`ftlc` 0.5.5（`/home/nick/opt/ftlc/current/ftlc`）。

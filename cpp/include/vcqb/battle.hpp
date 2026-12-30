@@ -113,6 +113,57 @@ struct Action {
   Stack* castTarget = nullptr;
 };
 
+// Event is one JSONL record, same field order and omitempty semantics as the
+// Go internal/qb Event (VC spec §4 event log).
+struct Event {
+  int seq = 0;
+  int round = 0;
+  std::string type;
+  std::string attacker;
+  int attackerSide = 0;
+  bool hasAttackerSide = false;
+  std::string defender;
+  int defenderSide = 0;
+  bool hasDefenderSide = false;
+  int strike = 0;
+  int damageMin = 0, damageMax = 0, damage = 0;
+  int defenderLeft = 0, defenderHPLeft = 0, killed = 0;
+  bool hasDamage = false;  // damage_min..killed block
+  bool hasFactors = false;
+  double attackTotal = 0, defenseTotal = 0;
+  int baseMin = 0, baseMax = 0;
+  std::vector<std::pair<std::string, double>> attackFactors, defenseFactors;
+  std::string unit;
+  int side = 0;
+  int slot = 0;
+  bool hasSide = false, hasSlot = false;
+  std::string action;
+  int from = 0, to = 0, distance = 0;
+  bool hasFrom = false, hasTo = false, hasDistance = false;
+  std::string target;
+  std::string spell, mastery;
+  int manaCost = 0, manaLeft = 0;
+  bool hasManaCost = false, hasManaLeft = false;
+  std::string targetStack;
+  int targetHex = 0;
+  bool hasTargetHex = false;
+  std::string effectsApplied;
+  std::string phase;
+  int snapAliveA = 0, snapAliveB = 0, totalHPA = 0, totalHPB = 0;
+  bool hasSnap = false;
+  struct SnapStack {
+    std::string side;
+    int slot = 0;
+    std::string name;
+    int qty = 0, hp = 0, maxHP = 0, pos = 0, firstHP = 0;
+  };
+  std::vector<SnapStack> snapStacks;
+  std::string winner;
+  int resRounds = 0, resAliveA = 0, resAliveB = 0;
+  bool hasResult = false;
+  std::vector<StackSummary> resStacksA, resStacksB;
+};
+
 // EventSink receives the damage-relevant events (nil = discard).
 struct EventSink {
   virtual ~EventSink() = default;
@@ -160,6 +211,10 @@ class Battle {
   std::vector<std::unique_ptr<BonusBag>> ownedBonuses;
   std::shared_ptr<Table> table;
 
+  std::vector<Event> events;  // full JSONL event stream (Go internal/qb parity)
+  void emit(const Event& ev);
+  void snapshotEvent(const std::string& phase);
+  std::string eventsJsonl() const;
   std::vector<Stack*> aliveStacks(const Side* side = nullptr) const;
   std::vector<int> hexesOccupied(const Stack* exclude) const;
   std::vector<Stack*> adjacency(Stack* s) const;

@@ -40,11 +40,11 @@ selftest() {
 }
 
 parity() {
-  log "Go-vs-C++ parity check across scenarios x seeds"
+  log "Go-vs-C++ parity check across scenarios x seeds (result doc + full JSONL event stream)"
   local scen_dir="$ROOT/testdata/scenarios"
-  local scenarios=(pike angel archer complex dragon halberd hero spell)
+  local scenarios=(pike angel archer complex dragon halberd hero spell xcast xform xtimeout xedge)
   local seeds=(0 1 42 424242)
-  local fails=0 total=0
+  local fails=0 total=0 ev_fails=0
   for s in "${scenarios[@]}"; do
     for seed in "${seeds[@]}"; do
       total=$((total + 1))
@@ -59,10 +59,19 @@ parity() {
         log "  go : $go_line"
         log "  cpp: $cpp_line"
       fi
+      # full event stream byte-for-byte (events, factors, positions, casts)
+      local go_ev cpp_ev
+      go_ev="$(cd "$ROOT" && go run ./cmd/vcqb --events --seed "$seed" "$scen_dir/scen_$s.json" 2>/dev/null | md5sum | cut -d' ' -f1)"
+      cpp_ev="$("$OUT/vcqb_cli" --events --seed "$seed" "$scen_dir/scen_$s.json" | md5sum | cut -d' ' -f1)"
+      if [ "$go_ev" != "$cpp_ev" ]; then
+        ev_fails=$((ev_fails + 1))
+        log "EVENT-MISMATCH $s seed=$seed go=$go_ev cpp=$cpp_ev"
+      fi
     done
   done
   log "parity: $((total - fails))/$total identical (scenarios: ${scenarios[*]}; seeds: ${seeds[*]})"
-  if [ "$fails" -ne 0 ]; then
+  log "events: $((total - ev_fails))/$total identical JSONL streams"
+  if [ "$fails" -ne 0 ] || [ "$ev_fails" -ne 0 ]; then
     log "parity FAILED"
     exit 1
   fi
@@ -79,7 +88,8 @@ ledger() {
   printf 'file\tstd\tgcc_rc\tgcc_run_rc\tftlc_rc\tftlc_run_rc\tverdict\tnote\n' > "$tmp_ledger"
   local lib_srcs=("$SRC/hex.cpp" "$SRC/creature.cpp" "$SRC/damage.cpp" "$SRC/formation.cpp" "$SRC/battle.cpp")
   local drivers=("$CPP/dual/hex_main.cpp" "$CPP/dual/creature_main.cpp" "$CPP/dual/damage_main.cpp" \
-                 "$CPP/dual/formation_main.cpp" "$CPP/dual/battle_main.cpp" "$CPP/dual/dual_compile_driver.cpp")
+                 "$CPP/dual/formation_main.cpp" "$CPP/dual/battle_main.cpp" "$CPP/dual/events_main.cpp" \
+                 "$CPP/dual/dual_compile_driver.cpp")
   local failed=0
   local diverged_rows=""
   # per-module drivers, one row per std

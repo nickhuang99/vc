@@ -1,0 +1,14 @@
+{"sideA":[[0,100],[2,40],[4,30]],"sideB":[[0,100],[1,40]],"max_rounds":30,"trace":true,
+ "heroA":{"attack":0,"defense":0,"spellpower":4,"knowledge":20},
+ "heroB":{"attack":0,"defense":0,"spellpower":4,"knowledge":20},
+ "casts_per_round":1,
+ "cast_rules":[
+   {"Side":0,"Round":1,"Spell":"bless","Mastery":"expert","Target":-1},
+   {"Side":0,"Round":2,"Spell":"shield","Mastery":"advanced","Target":-1},
+   {"Side":0,"Round":3,"Spell":"airShield","Mastery":"expert","Target":-1},
+   {"Side":0,"Round":4,"Spell":"slayer","Mastery":"expert","Target":0},
+   {"Side":0,"Round":5,"Spell":"haste","Mastery":"basic","Target":-1},
+   {"Side":1,"Round":1,"Spell":"curse","Mastery":"expert","Target":0},
+   {"Side":1,"Round":2,"Spell":"slow","Mastery":"basic","Target":0},
+   {"Side":1,"Round":3,"Spell":"bless","Mastery":"basic","Target":-1}
+ ]}

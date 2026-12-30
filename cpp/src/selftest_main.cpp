@@ -5,6 +5,7 @@
 #include <vector>
 
 #include "vcqb/battle.hpp"
+#include "vcqb/json.hpp"
 #include "vcqb/creature.hpp"
 #include "vcqb/damage.hpp"
 #include "vcqb/formation.hpp"
@@ -156,9 +157,40 @@ static void testFormation() {
   check(ok && hB == 3 * kWidth + (kWidth - 2), "strategic B (3,0) -> 3*17+15");
 }
 
+
+static void testSpecAndJson() {
+  auto throwsSpec = [](const std::string& src) {
+    try {
+      Spec sp = parseSpec(src);
+      Options o = specOptions(sp);
+      (void)o;
+      return false;
+    } catch (const std::exception&) {
+      return true;
+    }
+  };
+  check(throwsSpec("{\"sideA\":[[0,1]],\"sideB\":[[0,1]],\"bogus\":1}"), "unknown scenario field refused");
+  check(throwsSpec("{\"sideA\":[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]],\"sideB\":[[0,1]]}"),
+        "8 stacks refused");
+  check(throwsSpec("{\"sideA\":[],\"sideB\":[[0,1]]}"), "empty sideA refused");
+  check(throwsSpec("{\"sideA\":[[0,1]],\"sideB\":[[0,1]],\"formationA\":\"wedge\"}"), "bad formation refused");
+  check(throwsSpec("{\"sideA\":[[0,1]],\"sideB\":[[0,1]],\"seed\":-3}"), "negative seed refused");
+  check(throwsSpec("{\"sideA\":[[0,1]],\"sideB\":[[0,1]],\"spellsA\":{\"fireball\":\"basic\"}}"),
+        "unknown spell refused");
+  check(!throwsSpec("{\"sideA\":[[0,1]],\"sideB\":[[0,1]],\"seed\":7}"), "valid scenario accepted");
+  check(!throwsSpec("{\"side_a\":[[\"pikeman\",1]],\"side_b\":[[1,2]],\"max_rounds\":5}"),
+        "snake_case aliases accepted");
+
+  Json j = parseJson("{\"a\":[1,2,{\"b\":\"x\\u00e9\"}],\"c\":true}");
+  check(j.isObject() && j.find("a") && j.find("a")->arr.size() == 3, "json nested array");
+  check(j.find("c") && j.find("c")->isBool() && j.find("c")->asBool(), "json bool");
+  check(j.find("a")->arr[2].find("b")->text == std::string("x\xc3\xa9"), "json \\u escape decoded to UTF-8");
+}
+
 int main() {
   testFormula();
   testFormation();
+  testSpecAndJson();
   std::printf("selftest: %d checks, %d failed\n", g_checks, g_fails);
   return g_fails == 0 ? 0 : 1;
 }

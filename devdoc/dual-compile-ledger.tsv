@@ -4,6 +4,7 @@ cpp/dual/creature_main.cpp	c++17	0	0	0	0	MATCH
 cpp/dual/damage_main.cpp	c++17	0	0	0	0	MATCH	
 cpp/dual/formation_main.cpp	c++17	0	0	0	0	MATCH	
 cpp/dual/battle_main.cpp	c++17	0	0	0	0	MATCH	
+cpp/dual/events_main.cpp	c++17	0	0	0	0	MATCH	
 cpp/dual/dual_compile_driver.cpp	c++17	0	0	0	0	DIFF_RUN	run_rc=0/0 out_md5=12896969/8f16b65d
 cpp/src/vcqb_cli.cpp	c++17	0	2	0	2	MATCH	
 cpp/dual/hex_main.cpp	c++20	0	0	0	0	MATCH	
@@ -11,6 +12,7 @@ cpp/dual/creature_main.cpp	c++20	0	0	0	0	MATCH
 cpp/dual/damage_main.cpp	c++20	0	0	0	0	MATCH	
 cpp/dual/formation_main.cpp	c++20	0	0	0	0	MATCH	
 cpp/dual/battle_main.cpp	c++20	0	0	0	0	MATCH	
+cpp/dual/events_main.cpp	c++20	0	0	0	0	MATCH	
 cpp/dual/dual_compile_driver.cpp	c++20	0	0	0	0	DIFF_RUN	run_rc=0/0 out_md5=1df60293/8f16b65d
 cpp/src/vcqb_cli.cpp	c++20	0	2	0	2	MATCH	
 cpp/dual/hex_main.cpp	c++23	0	0	0	0	MATCH	
@@ -18,6 +20,7 @@ cpp/dual/creature_main.cpp	c++23	0	0	0	0	MATCH
 cpp/dual/damage_main.cpp	c++23	0	0	0	0	MATCH	
 cpp/dual/formation_main.cpp	c++23	0	0	0	0	MATCH	
 cpp/dual/battle_main.cpp	c++23	0	0	0	0	MATCH	
+cpp/dual/events_main.cpp	c++23	0	0	0	0	MATCH	
 cpp/dual/dual_compile_driver.cpp	c++23	0	0	0	0	DIFF_RUN	run_rc=0/0 out_md5=0547021c/8f16b65d
 cpp/src/vcqb_cli.cpp	c++23	0	2	0	2	MATCH	
 cpp/src/selftest_main.cpp	c++17	0	0	0	0	MATCH	
