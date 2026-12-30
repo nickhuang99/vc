@@ -34,3 +34,10 @@
 - **排布**：按战略地图空位；行军队形决定行进与战斗位置；将来可做相邻 / swap 对调（以放得下为前提）。
 - **总方针**：「先做起来，先做出一个能够看得到的 Demo，然后再来评估」——交付优先可见 Demo（T4），而非先全量实现。
 - 影响：T3 核心数据结构须支持 8/15 格编队与行军队形映射；T4 最小原型须在统一战略视窗里呈现可见 Demo。
+
+## T4 交付记录（已落地，本仓）
+
+- 实际档案：`cmd/vcdemo`（decode / demo / hashes）、`internal/h3res/{lod,def,pcx,pal}`、`internal/scene`、`internal/battle`、`internal/render`、`scenes/unified-viewport-424242.json`、`demo/`（4 关键帧 + manifest + GIF）、`devdoc/T4-decoders.md`。
+- 实测：DEF 2565 个 / 34324 帧（fmt0=665 fmt1=22459 fmt2=187 fmt3=11013）解码 0 失败；PCX 4809（8bpp 4651 / 24bpp 158）解码 0 失败。
+- 复现：`go run ./cmd/vcdemo demo --lod "<原版 Data 目录>" --scene scenes/unified-viewport-424242.json --out demo --frames 45` → manifest 总 sha256 `ae2482573a264ac385427da0db4cef37223667e3f82d0d31c4b875dade9bc03c`（两次重跑逐字节一致）。
+- 统一视窗 20×12 格（32px/格 = 640×384 px）；英雄 1 格 + 7 兵（4 大 2 格 + 3 小 1 格 = 12 格，上限 15）；镜头 smoothstep 平滑滑窗，窗口尺寸恒定即战术大小。

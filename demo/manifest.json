@@ -1,0 +1,461 @@
+{
+  "cells": 12,
+  "frames": [
+    {
+      "file": "frame-0000.png",
+      "beat": 0,
+      "kind": "attack",
+      "actor": 0,
+      "frame": 0,
+      "view_x_tiles": "5.0000",
+      "view_y_tiles": "4.0000",
+      "sha256": "0e80114a75de5d87fc94818e21a714a97f12f1857b3f158d579602d68e69b992"
+    },
+    {
+      "file": "frame-0001.png",
+      "beat": 1,
+      "kind": "attack",
+      "actor": 0,
+      "frame": 1,
+      "view_x_tiles": "4.9920",
+      "view_y_tiles": "3.9936",
+      "sha256": "bdcd0ae62ac71894bda1f171464ddbc53827fc70ac0cce858d0d85db5653aa88"
+    },
+    {
+      "file": "frame-0002.png",
+      "beat": 2,
+      "kind": "attack",
+      "actor": 0,
+      "frame": 2,
+      "view_x_tiles": "4.9686",
+      "view_y_tiles": "3.9748",
+      "sha256": "75bf4c46978f2362e2b2f2032d5e098d9f293a8cf8a3fa38624185deff999c97"
+    },
+    {
+      "file": "frame-0003.png",
+      "beat": 3,
+      "kind": "attack",
+      "actor": 0,
+      "frame": 3,
+      "view_x_tiles": "4.9304",
+      "view_y_tiles": "3.9443",
+      "sha256": "b01ef2f44e43445e577bc0f0e80e3354cea3a9a8cbc1cb5438907d5fdbde64aa"
+    },
+    {
+      "file": "frame-0004.png",
+      "beat": 4,
+      "kind": "attack",
+      "actor": 0,
+      "frame": 4,
+      "view_x_tiles": "4.8782",
+      "view_y_tiles": "3.9026",
+      "sha256": "38679b93ca6c8923e74a0164dec3bc1cf79743fbb6fd9cfcf5cfae108269c9bd"
+    },
+    {
+      "file": "frame-0005.png",
+      "beat": 5,
+      "kind": "attack",
+      "actor": 0,
+      "frame": 5,
+      "view_x_tiles": "4.8129",
+      "view_y_tiles": "3.8503",
+      "sha256": "0dab14be1ddc7b40086c73c76320198eb1841ccdc0f639be5658f626ad85a45b"
+    },
+    {
+      "file": "frame-0006.png",
+      "beat": 6,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "4.7351",
+      "view_y_tiles": "3.7881",
+      "sha256": "696ef1ef0add59cd697cd3730ef212c78ed7fda1c588eb9c8f20d53b357d3f63"
+    },
+    {
+      "file": "frame-0007.png",
+      "beat": 7,
+      "kind": "hit",
+      "actor": 1,
+      "frame": 0,
+      "view_x_tiles": "4.6456",
+      "view_y_tiles": "3.7165",
+      "sha256": "4f600f5d3b6ef2cf91253226054d38b97866633fa9b935f49935d249f280e63c"
+    },
+    {
+      "file": "frame-0008.png",
+      "beat": 8,
+      "kind": "hit",
+      "actor": 1,
+      "frame": 1,
+      "view_x_tiles": "4.5452",
+      "view_y_tiles": "3.6362",
+      "sha256": "2b59fe5d2222879f0dd426ad794c82481a8dc383dd59d4c961de41704d99e6c5"
+    },
+    {
+      "file": "frame-0009.png",
+      "beat": 9,
+      "kind": "hit",
+      "actor": 1,
+      "frame": 2,
+      "view_x_tiles": "4.4346",
+      "view_y_tiles": "3.5477",
+      "sha256": "05a5bc6f4c705fd8a7b210a380419cd7e1e62e62929407999a3718cd13d280a9"
+    },
+    {
+      "file": "frame-0010.png",
+      "beat": 10,
+      "kind": "hit",
+      "actor": 1,
+      "frame": 3,
+      "view_x_tiles": "4.3145",
+      "view_y_tiles": "3.4516",
+      "sha256": "5c3ab2912c12fbaec5569769d8020358be0dc1b91a090f0cc7fc41ef547714fb"
+    },
+    {
+      "file": "frame-0011.png",
+      "beat": 11,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "4.1858",
+      "view_y_tiles": "3.3486",
+      "sha256": "306f1476ba57501a65fd04da1337c3d5f1439c6bcee41c9fc2050d94136e65ea"
+    },
+    {
+      "file": "frame-0012.png",
+      "beat": 12,
+      "kind": "attack",
+      "actor": 1,
+      "frame": 0,
+      "view_x_tiles": "4.0491",
+      "view_y_tiles": "3.2393",
+      "sha256": "7978d39485512df9b4c4667d81f2d13ec87511f3c6b71c95bad604b1a33cad65"
+    },
+    {
+      "file": "frame-0013.png",
+      "beat": 13,
+      "kind": "attack",
+      "actor": 1,
+      "frame": 1,
+      "view_x_tiles": "3.9053",
+      "view_y_tiles": "3.1243",
+      "sha256": "4f6fd4dcf906c4a5e6458a68f2e697b178c285b10b16877b4ab72d4a5fb1e993"
+    },
+    {
+      "file": "frame-0014.png",
+      "beat": 14,
+      "kind": "attack",
+      "actor": 1,
+      "frame": 2,
+      "view_x_tiles": "3.7551",
+      "view_y_tiles": "3.0041",
+      "sha256": "696d4dd6981aa7f93cd3032a32299bdb6a19ec7d8fb73e2122f965f541a9d900"
+    },
+    {
+      "file": "frame-0015.png",
+      "beat": 15,
+      "kind": "attack",
+      "actor": 1,
+      "frame": 3,
+      "view_x_tiles": "3.5992",
+      "view_y_tiles": "2.8793",
+      "sha256": "f02cd5ce4e905d1eb71f83bbf596d0a18c87132d48449b67c3cc5cdcb032bf9c"
+    },
+    {
+      "file": "frame-0016.png",
+      "beat": 16,
+      "kind": "attack",
+      "actor": 1,
+      "frame": 4,
+      "view_x_tiles": "3.4384",
+      "view_y_tiles": "2.7507",
+      "sha256": "3314ea4aec4aa7060ab4d59fd2c05d614e9ecc99cc754ba5d8435ab1d4ea85ff"
+    },
+    {
+      "file": "frame-0017.png",
+      "beat": 17,
+      "kind": "attack",
+      "actor": 1,
+      "frame": 5,
+      "view_x_tiles": "3.2734",
+      "view_y_tiles": "2.6187",
+      "sha256": "1e2bde3a5f7ac9da074aeb7ec6cb07b0cb0e9e6d1d7f5b2bd348bdb410dabaf6"
+    },
+    {
+      "file": "frame-0018.png",
+      "beat": 18,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "3.1051",
+      "view_y_tiles": "2.4841",
+      "sha256": "8bcf660b61ea37d70baaf556c55ea00d751701eaaf4149bfb64cdf72ff5a23d7"
+    },
+    {
+      "file": "frame-0019.png",
+      "beat": 19,
+      "kind": "hit",
+      "actor": 2,
+      "frame": 0,
+      "view_x_tiles": "2.9341",
+      "view_y_tiles": "2.3473",
+      "sha256": "d4453e1a21b118bb215bc488e72c8a87c4ef2b2dc6c2aa6770ffb3deff2729cd"
+    },
+    {
+      "file": "frame-0020.png",
+      "beat": 20,
+      "kind": "hit",
+      "actor": 2,
+      "frame": 1,
+      "view_x_tiles": "2.7612",
+      "view_y_tiles": "2.2090",
+      "sha256": "5c8a0d73abb89a4ff4aed752b9e154c05a23706bfa623650ffba0ab0ac39e1df"
+    },
+    {
+      "file": "frame-0021.png",
+      "beat": 21,
+      "kind": "hit",
+      "actor": 2,
+      "frame": 2,
+      "view_x_tiles": "2.5872",
+      "view_y_tiles": "2.0698",
+      "sha256": "3013728829339066b06f99259ca7223190f50c40b916ab2f98397804f5d3324e"
+    },
+    {
+      "file": "frame-0022.png",
+      "beat": 22,
+      "kind": "hit",
+      "actor": 2,
+      "frame": 3,
+      "view_x_tiles": "2.4128",
+      "view_y_tiles": "1.9302",
+      "sha256": "b1fbe3caa1fa1418d80de43d818cb8adc2021aa744d7a85eb607ddf5a323cd95"
+    },
+    {
+      "file": "frame-0023.png",
+      "beat": 23,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "2.2388",
+      "view_y_tiles": "1.7910",
+      "sha256": "096f3b413ba60e2f81a1f62f2e2a07a1debda0a21f8a6cb853083447f755efa9"
+    },
+    {
+      "file": "frame-0024.png",
+      "beat": 24,
+      "kind": "attack",
+      "actor": 2,
+      "frame": 0,
+      "view_x_tiles": "2.0659",
+      "view_y_tiles": "1.6527",
+      "sha256": "1b439d786ec0d2f7f049ad926c6b70c4ab78c05f34eb00520be8851778665fdf"
+    },
+    {
+      "file": "frame-0025.png",
+      "beat": 25,
+      "kind": "attack",
+      "actor": 2,
+      "frame": 1,
+      "view_x_tiles": "1.8949",
+      "view_y_tiles": "1.5159",
+      "sha256": "07321e7ae867f4e90a0a935f69f46e98bc92a4c231e348ff1b42d56089adaa99"
+    },
+    {
+      "file": "frame-0026.png",
+      "beat": 26,
+      "kind": "attack",
+      "actor": 2,
+      "frame": 2,
+      "view_x_tiles": "1.7266",
+      "view_y_tiles": "1.3813",
+      "sha256": "2aebe5fe19f7af71d57a1dcbcd957a9f1e8477a26c33bc50b68933a9312211d0"
+    },
+    {
+      "file": "frame-0027.png",
+      "beat": 27,
+      "kind": "attack",
+      "actor": 2,
+      "frame": 3,
+      "view_x_tiles": "1.5616",
+      "view_y_tiles": "1.2493",
+      "sha256": "6a249d1f1000a867020592142f7d6f753f6347ffd48a98f0ad7053c4c2ae72ae"
+    },
+    {
+      "file": "frame-0028.png",
+      "beat": 28,
+      "kind": "attack",
+      "actor": 2,
+      "frame": 4,
+      "view_x_tiles": "1.4008",
+      "view_y_tiles": "1.1207",
+      "sha256": "965c43a8d5cca6935a97024e4dec612c691f30051b9ee3955ee68515b2e1f9c1"
+    },
+    {
+      "file": "frame-0029.png",
+      "beat": 29,
+      "kind": "attack",
+      "actor": 2,
+      "frame": 5,
+      "view_x_tiles": "1.2449",
+      "view_y_tiles": "0.9959",
+      "sha256": "2340c5d586b8a40e0253d086e2011d4728a6c6aca5e7836e4c548fea9243f777"
+    },
+    {
+      "file": "frame-0030.png",
+      "beat": 30,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "1.0947",
+      "view_y_tiles": "0.8757",
+      "sha256": "021cc1b57a7642adc7ceadda121f0037947b710cfbc16edc9ed098faefb8c01f"
+    },
+    {
+      "file": "frame-0031.png",
+      "beat": 31,
+      "kind": "hit",
+      "actor": 3,
+      "frame": 0,
+      "view_x_tiles": "0.9509",
+      "view_y_tiles": "0.7607",
+      "sha256": "7fad12a5ceef5dbcb1635564c96e11146691ba606b0d4a7b7765ae69b78febbe"
+    },
+    {
+      "file": "frame-0032.png",
+      "beat": 32,
+      "kind": "hit",
+      "actor": 3,
+      "frame": 1,
+      "view_x_tiles": "0.8142",
+      "view_y_tiles": "0.6514",
+      "sha256": "ef1654211abb70db16f96fa813cf78f207b372a8d5568e0d6beb212e2645e431"
+    },
+    {
+      "file": "frame-0033.png",
+      "beat": 33,
+      "kind": "hit",
+      "actor": 3,
+      "frame": 2,
+      "view_x_tiles": "0.6855",
+      "view_y_tiles": "0.5484",
+      "sha256": "db070c7bd44494ac0bb5e19107b8c188a7d7031b981ebbf4d0630ee8b033b9e9"
+    },
+    {
+      "file": "frame-0034.png",
+      "beat": 34,
+      "kind": "hit",
+      "actor": 3,
+      "frame": 3,
+      "view_x_tiles": "0.5654",
+      "view_y_tiles": "0.4523",
+      "sha256": "f30df696266cb6b3d17109c0f126a22a1f0fa8e77e105ab990b3a946c1c9b17d"
+    },
+    {
+      "file": "frame-0035.png",
+      "beat": 35,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "0.4548",
+      "view_y_tiles": "0.3638",
+      "sha256": "b975ca188bfa7eb129e02be57990d6d4b8013d9d2ec2ffc4f80f466015d4423f"
+    },
+    {
+      "file": "frame-0036.png",
+      "beat": 36,
+      "kind": "attack",
+      "actor": 3,
+      "frame": 0,
+      "view_x_tiles": "0.3544",
+      "view_y_tiles": "0.2835",
+      "sha256": "6cf40b562eea37a5edae11c6d4e09b1d385119b80987e22c415ced1048054078"
+    },
+    {
+      "file": "frame-0037.png",
+      "beat": 37,
+      "kind": "attack",
+      "actor": 3,
+      "frame": 1,
+      "view_x_tiles": "0.2649",
+      "view_y_tiles": "0.2119",
+      "sha256": "ba10264e5a9168ffd47dcd66bdb701c52352efa1cfad73e2b852673e7c26ecf7"
+    },
+    {
+      "file": "frame-0038.png",
+      "beat": 38,
+      "kind": "attack",
+      "actor": 3,
+      "frame": 2,
+      "view_x_tiles": "0.1871",
+      "view_y_tiles": "0.1497",
+      "sha256": "f1deaaa66cea3a1619551c41854e1f6676cad22a54d0954939f54b5b07f60252"
+    },
+    {
+      "file": "frame-0039.png",
+      "beat": 39,
+      "kind": "attack",
+      "actor": 3,
+      "frame": 3,
+      "view_x_tiles": "0.1218",
+      "view_y_tiles": "0.0974",
+      "sha256": "89c32829db8d96535fc06f0cb76ae86fdb4c03b366381a369e165b8484382057"
+    },
+    {
+      "file": "frame-0040.png",
+      "beat": 40,
+      "kind": "attack",
+      "actor": 3,
+      "frame": 4,
+      "view_x_tiles": "0.0696",
+      "view_y_tiles": "0.0557",
+      "sha256": "de2e6d618f6312d9730cc91a22ba4c717d963148b5c19ebf81cb65bcafb19b9b"
+    },
+    {
+      "file": "frame-0041.png",
+      "beat": 41,
+      "kind": "attack",
+      "actor": 3,
+      "frame": 5,
+      "view_x_tiles": "0.0314",
+      "view_y_tiles": "0.0252",
+      "sha256": "f070ad58859393906074aef8dadfee7d4f9abd05adf92fd35dbcaa836faf8c6b"
+    },
+    {
+      "file": "frame-0042.png",
+      "beat": 42,
+      "kind": "standing",
+      "actor": -1,
+      "frame": 0,
+      "view_x_tiles": "0.0080",
+      "view_y_tiles": "0.0064",
+      "sha256": "1ff280944e1149562fcfcb8bd6f6162a788f73e2ff98226172769eb82ac2d6ea"
+    },
+    {
+      "file": "frame-0043.png",
+      "beat": 43,
+      "kind": "hit",
+      "actor": 4,
+      "frame": 0,
+      "view_x_tiles": "0.0000",
+      "view_y_tiles": "0.0000",
+      "sha256": "f8490b9ee8a625d2444c15294f9d1df9ad5339b18ce90ff46105d91429cf4eb0"
+    },
+    {
+      "file": "frame-0044.png",
+      "beat": 44,
+      "kind": "hit",
+      "actor": 4,
+      "frame": 1,
+      "view_x_tiles": "0.0082",
+      "view_y_tiles": "0.0066",
+      "sha256": "d2ef50603c0887c91bba014b2163a5060eec689b062681888398d929bc64854f"
+    }
+  ],
+  "scene": "unified-viewport-demo-seed-424242",
+  "seed": 424242,
+  "stacks": 7,
+  "tile_px": 32,
+  "viewport_til": "20x12",
+  "viewport_wh": "640x384"
+}
