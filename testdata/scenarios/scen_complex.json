@@ -1,0 +1,25 @@
+{
+  "sideA": [[35, 60], [3, 90], [1, 300], [6, 220], [11, 120]],
+  "sideB": [[9, 55], [137, 80], [0, 320], [7, 200], [67, 110]],
+  "heroA": {
+    "attack": 10, "defense": 9, "spellpower": 7, "knowledge": 6,
+    "skills": {"offence": "expert", "archery": "expert", "armorer": "advanced", "leadership": "expert",
+               "luck": "expert", "tactics": "advanced", "pathfinding": "expert", "earthMagic": "advanced"},
+    "artifacts": [{"name": "swordOfJudgement", "slot": "RIGHT_HAND"},
+                  {"name": "shieldOfTheDamned", "slot": "LEFT_HAND"},
+                  {"name": "helmOfHeavenlyEnlightenment", "slot": "HEAD"},
+                  {"name": "armorOfWonder", "slot": "TORSO"},
+                  {"name": "sandalsOfTheSaint", "slot": "FEET"}]
+  },
+  "heroB": {
+    "attack": 9, "defense": 10, "spellpower": 6, "knowledge": 6,
+    "skills": {"offence": "advanced", "archery": "expert", "armorer": "expert", "leadership": "expert",
+               "luck": "advanced", "tactics": "advanced", "logistics": "expert", "earthMagic": "expert"},
+    "artifacts": [{"name": "titansGladius", "slot": "RIGHT_HAND"},
+                  {"name": "sentinelsShield", "slot": "LEFT_HAND"},
+                  {"name": "thunderHelmet", "slot": "HEAD"},
+                  {"name": "titansCuirass", "slot": "TORSO"},
+                  {"name": "necklaceOfSwiftness", "slot": "NECK"}]
+  },
+  "formationA": "loose", "formationB": "loose", "max_rounds": 60, "trace": true
+}

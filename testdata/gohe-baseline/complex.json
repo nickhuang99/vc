@@ -1,0 +1,80 @@
+{
+ "winner": "A",
+ "rounds": 6,
+ "aliveA": 228,
+ "aliveB": 0,
+ "stacksA": [
+  {
+   "id": 35,
+   "name": "Arch Mage",
+   "qty": 0,
+   "hp": 0,
+   "pos": 1
+  },
+  {
+   "id": 3,
+   "name": "Marksman",
+   "qty": 0,
+   "hp": 0,
+   "pos": 124
+  },
+  {
+   "id": 1,
+   "name": "Halberdier",
+   "qty": 0,
+   "hp": 0,
+   "pos": 140
+  },
+  {
+   "id": 6,
+   "name": "Swordsman",
+   "qty": 150,
+   "hp": 5248,
+   "pos": 106
+  },
+  {
+   "id": 11,
+   "name": "Champion",
+   "qty": 78,
+   "hp": 7767,
+   "pos": 91
+  }
+ ],
+ "stacksB": [
+  {
+   "id": 9,
+   "name": "Zealot",
+   "qty": 0,
+   "hp": 0,
+   "pos": 15
+  },
+  {
+   "id": 137,
+   "name": "Sharpshooter",
+   "qty": 0,
+   "hp": 0,
+   "pos": 49
+  },
+  {
+   "id": 0,
+   "name": "Pikeman",
+   "qty": 0,
+   "hp": 0,
+   "pos": 107
+  },
+  {
+   "id": 7,
+   "name": "Crusader",
+   "qty": 0,
+   "hp": 0,
+   "pos": 141
+  },
+  {
+   "id": 67,
+   "name": "Dread Knight",
+   "qty": 0,
+   "hp": 0,
+   "pos": 122
+  }
+ ]
+}

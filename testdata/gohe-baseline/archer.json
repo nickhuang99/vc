@@ -1,0 +1,24 @@
+{
+ "winner": "A",
+ "rounds": 5,
+ "aliveA": 28,
+ "aliveB": 0,
+ "stacksA": [
+  {
+   "id": 2,
+   "name": "Archer",
+   "qty": 28,
+   "hp": 274,
+   "pos": 86
+  }
+ ],
+ "stacksB": [
+  {
+   "id": 1,
+   "name": "Halberdier",
+   "qty": 0,
+   "hp": 0,
+   "pos": 87
+  }
+ ]
+}

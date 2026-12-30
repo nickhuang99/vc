@@ -1,0 +1,7 @@
+{"sideA":[[0,100]],"sideB":[[0,100]],
+ "heroA":{"attack":10,"defense":9,"spellpower":7,"knowledge":6,
+   "skills":{"offence":"expert","archery":"expert","armorer":"advanced","leadership":"expert","luck":"expert","tactics":"advanced","pathfinding":"expert","earthMagic":"advanced"},
+   "artifacts":[{"name":"swordOfJudgement","slot":"RIGHT_HAND"},{"name":"shieldOfTheDamned","slot":"LEFT_HAND"},{"name":"helmOfHeavenlyEnlightenment","slot":"HEAD"},{"name":"armorOfWonder","slot":"TORSO"},{"name":"sandalsOfTheSaint","slot":"FEET"}]},
+ "heroB":{"attack":9,"defense":10,"spellpower":6,"knowledge":6,
+   "skills":{"offence":"advanced","archery":"expert","armorer":"expert","leadership":"expert","luck":"advanced","tactics":"advanced","logistics":"expert","earthMagic":"expert"},
+   "artifacts":[{"name":"titansGladius","slot":"RIGHT_HAND"},{"name":"sentinelsShield","slot":"LEFT_HAND"},{"name":"thunderHelmet","slot":"HEAD"},{"name":"titansCuirass","slot":"TORSO"},{"name":"necklaceOfSwiftness","slot":"NECK"}]}}
