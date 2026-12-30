@@ -1,6 +1,6 @@
 # VC 任务队列与验收判据
 
-> 项目经理：searchbot（计划 / 验收 / 追踪，不亲自编程）；执行：gopi worker 各自独立 worktree。按 PM 裁定顺序 T1 → T2 → T3/T4。
+> 项目经理：searchbot（计划 / 验收 / 追踪，不亲自编程）；执行：gopi worker 各自独立 worktree。按 PM 裁定顺序 T1 → T2 → T3/T4。本队列由 [gopi](https://github.com/nickhuang99/gopi) 账本驱动（Built with gopi）。
 
 ## T1 — SDL 与第三方依赖预研（只读，先跑）
 - 目标：逐项核实 VCMI 显示模块对 SDL2/SDL3、Boost、ffmpeg、minizip 等的真实依赖；评估 Go/C++ 两条路线能否绕开 SDL、绕不开时的最小依赖面与代价。

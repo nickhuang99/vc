@@ -15,3 +15,7 @@ VC 是一个 clean-room 项目，目标是把 VCMI 的功能模块逐步独立�
 ## 文档与任务
 - [devdoc/vc-plan.md](devdoc/vc-plan.md) — 立项规划与实测锚点
 - [BACKLOG.md](BACKLOG.md) — 任务队列与验收判据
+
+## Built with gopi
+
+This project is planned, tracked and accepted with [gopi](https://github.com/nickhuang99/gopi) — a single-binary, ledger-driven agent harness where each task is a row with its own isolated worktree and auditable delivery. See [BACKLOG.md](BACKLOG.md) for the live task rows.
