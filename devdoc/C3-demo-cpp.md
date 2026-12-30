@@ -159,3 +159,66 @@ ok  	vc/internal/scene	...
 ?   	vc/cmd/vcqb-compare	[no test files]
 ?   	vc/cmd/vcres-manifest	[no test files]
 ```
+
+## 9. C4 修正（commit 0bcef93 之后，2026-12-30）
+
+C3 交付后核对发现两处缺陷：scene 的 `big` 标志有 3 处与 VCMI doubleWide 真源不符；高亮格框 overlay 画在 sprite 之上，遮住了 sprite 边缘像素。本节修这两处并重跑全部断言。
+
+### 9.1 三处 big 修正（新旧值）
+
+真源：`internal/qb/creatures.json` 的 `double_wide` 字段（VCMI creatures 表，VC 与 gohe 共享同一份快照，sha256 `3a9a35236d45016b43ace701b6bac8170ba89e47f9f91420ea9903edb29839a9`）。交叉核对：本地英雄无敌维基 `https://www.staroceans.com/homm3-kb/pages/<Name>.md` 的 Size 字段（Size 1=格=小，Size 2=2 格=大；实测 Crusader.md Size=1、Pegasus.md Size=2、Mage.md Size=1、Cavalier.md Size=2、Griffin.md Size=2、Pikeman.md Size=1、Archer.md Size=1，与 VCMI 全部一致；两者不一致时以 VCMI doubleWide 为准并注明）。
+
+| stack | creature | double_wide 真源 | 维基 Size | C3 旧 big | C4 新 big |
+|---|---|---|---|---|---|
+| Crusaders | crusader | **false** | 1 | ~~true~~ | **false** |
+| Pegasi | pegasus | **true** | 2 | ~~false~~ | **true** |
+| Mages | mage | **false** | 1 | ~~true~~ | **false** |
+
+其余 4 栈不变：Pikemen false、Archers false、Cavaliers true、Griffins true。
+
+两个场景文件同步修正：`scenes/unified-viewport-cpp-c3-424242.json`（C++ 主场景）与 `scenes/unified-viewport-424242.json`（Go T4 场景）。
+Pegasi 变 2 格后占 (x,y)+(x+1,y)，故两场景里 Pegasi 的 x 一并右移 1 格以保持不重叠（C++ 场景 (17,9)→占 (17,9)(18,9)；Go 场景 (18,12)→(19,12)）；Crusaders/Mages 变小只释放格子。
+
+编队格数由 12 → **11**（英雄 1 + 大 2 格×3（Cavaliers/Griffins/Pegasi）+ 小 1 格×4（Crusaders/Pikemen/Archers/Mages）= 1+6+4 = 11）。
+
+### 9.2 big 与 doubleWide 真源一致性校验（拒绝渲染 + 回归测试）
+
+- Go 侧 `internal/scene/scene.go`：`Validate()` 末尾调用 `ValidateBigAgainstCreatures()` → `qb.LoadTable()`（嵌入的 creatures.json）→ 每个声明了 `creature` 的 stack `big` 必须等于 `DoubleWide`，不等即返回错误 `scene: stack N (Name): big=… but truth double_wide(key)=…`；未知 creature 亦报错。`TestRejectsBigMismatchAgainstTruth` / `TestRejectsUnknownCreature` / `TestCommittedScenesMatchTruth` 三个回归测试，另有 `TestCrusaderIsSmallPegasusIsBigMageIsSmall` 锁真源三值。
+- C++ 侧 `cpp/include/vcres/viewport.hpp` + `cpp/src/vcres_viewport.cpp`：新增 `VpBigTruth`（`vpBigTruthLoad/Parse` 读 creatures.json 的 key/name → double_wide）、`vpSceneCheckBig(sc, truth, &err)`、`vpSetBigTruth()` 钩子；`vpSceneParse` 在 truth 已设时执行该校验，不符返回 `scene: stack N (Name): big=… but truth doubleWide(creature)=…`。
+- CLI `cpp/src/vcres_viewport_main.cpp`：新增 `--creatures FILE`（或 `VC_CREATURES` 环境变量，默认由 `cpp/run.sh` 传 `internal/qb/creatures.json`）；truth 未提供且场景含 creature 则拒绝渲染（exit 1）；truth 不符 → `vpSceneLoad` 失败 → exit 1、**不建输出目录**（实测：把 Crusaders 改回 big=true 后运行输出 `vcres_viewport: scene: stack 0 (Crusaders): big=true but truth doubleWide(crusader)=false`，rc=1，输出目录未创建）。
+- dual-compile driver `cpp/dual/vcres_viewport_main.cpp`：内联 truth（crusader=false/pegasus=true/mage=false），断言「Crusaders big=true 拒绝、Pegasi big=true 通过、Pegasi big=false 拒绝」并把结果打印为 `truth=1`（g++ 与 ftlc 同输出）。
+
+### 9.3 overlay 新位置：1px 四角 bracket，画在 sprite 之下
+
+- 旧：`drawRect` 2px 完整矩形框，在 sprite 画完之后画（盖在 sprite 之上），实测首帧黄色像素 240 个（2 层 32×32 框：4×32-4 外 + 28 边框），会遮住 sprite 边缘。
+- 新：`drawBracket` 1px 四角 bracket（臂长 = 边长的 1/4，夹在 2..8 px），在**地形之后、英雄/兵 sprite 之前**绘制（sprite 覆盖其上的像素）——高亮仍在四角可读，sprite 像素不再被框线盖住。
+- 颜色不变：英雄黄 (255,230,0)，兵 青 (0,230,255)。
+- 实测（frame-0000.png，RGB 精确值计数）：黄色 **240 → 60** px（4 角 × 15 px，bbox (320,192)-(351,223) = 英雄格）；青色 **2192 → 384** px（7 兵 footprint 的 4 角 bracket，bbox (256,128)-(447,255)）。与 `--no-overlay` 帧逐像素 diff：仅 449 个像素不同（黄 60 + 青 384 + 5 个抗锯齿边界），证明 bracket 只在地形/透明处可见，sprite 像素未被覆盖。
+- 透明处理：`blitScaled` 按 `defAlpha(idx)` 判透明（index 0 → alpha 0 → `continue`，不写像素；index 1 → 64、index 4 → 128 为阴影，按比例压暗目标像素），地形按 `idx == 0` 跳过；两处都确认「palette index 0 = 透明」沿用 C2 的 DEF 规则，未改动。
+
+### 9.4 重跑结果（`./cpp/run.sh viewport` + 两次 manifest）
+
+```
+[cpp/run.sh] g++ -std=c++17 build of the C++ unified-viewport renderer (C3)
+[cpp/run.sh] C++ unified-viewport demo (C3): scene unified-viewport-cpp-c3-424242.json, 45 frames
+animated gif -> <out>/demo.gif (45 frames, sha256 288a0032d72bb4d6201cfcb862405c3e0dda807e9ed1059a8606c1caeb01e236)
+rendered 45 frames -> <out>
+manifest sha256: 37c85d74ce99bb4900ad6b1ad87f49a8ad8ccc180b4f4095b1a375f9a96dfbfb
+viewport: 640x384 px (20x12 tiles of 32 px), strategic cells=11 (hero 1 + stacks 7)
+placement assert: 360/360 centre_in, frames=45, per-frame expected=8, frame_failures=0
+[cpp/run.sh] viewport demo: manifest byte-identical across two runs (78fc7c90301166f29160d6062d534f15be46c808b60155c579c53f547f78be8e)
+[cpp/run.sh] viewport demo: 45 PNG frames, hero+7 stacks centre_in asserted
+```
+
+- 落格断言按新 cell 数报实际数：**strategic cells=11**（hero 1 + stacks 7；以前 12），45 帧 × 8 = **360/360 centre_in**、frame_failures=0。
+- manifest 两次运行逐字节一致，manifest.json sha256 = `78fc7c90301166f29160d6062d534f15be46c808b60155c579c53f547f78be8e`，内含总 digest = `37c85d74ce99bb4900ad6b1ad87f49a8ad8ccc180b4f4095b1a375f9a96dfbfb`。
+- 首帧 4 个被改兵的新落格行（assert.txt）：
+  - `<Pegasi hero=0 big=1 cell=[384,160..447,191] eff=[392,152..438,199] effH=48 srcEff=88x90 scale=48/90 centre2=(831,352) centreIn=1>`
+  - `<Crusaders hero=0 big=0 cell=[352,192..383,223] eff=[352,192..383,223] effH=32 srcEff=92x93 scale=32/93 centre2=(736,416) centreIn=1>`
+  - `<Mages hero=0 big=0 cell=[256,192..287,223] eff=[265,192..278,223] effH=32 srcEff=44x103 scale=32/103 centre2=(544,416) centreIn=1>`
+  - `<Cavaliers hero=0 big=1 cell=[352,128..415,159] eff=[361,120..405,167] effH=48 srcEff=98x103 scale=48/103 centre2=(767,288) centreIn=1>`
+  - `<Griffins hero=0 big=1 cell=[352,224..415,255] eff=[363,216..403,263] effH=48 srcEff=78x91 scale=48/91 centre2=(767,480) centreIn=1>`
+  - hero 不变：`<hero hero=1 big=0 cell=[320,192..351,223] eff=[331,195..339,220] effH=26 srcEff=23x58 scale=26/58 centre2=(671,416) centreIn=1>`
+- Go 侧 `go run ./cmd/vcdemo demo --scene scenes/unified-viewport-424242.json` 同步重出：strategic cells=11，manifest 总 digest `bfa468c0aa9c206e65ebb1cfbd687d207d4ad8b2b6a711ff89dded419116686d`（旧 ae248257…）。
+- dual-compile ledger 新增 C4 行（`cpp/dual/vcres_viewport_main.cpp`、`cpp/src/vcres_viewport_main.cpp` × c++17/20/23）全部 MATCH，见 `devdoc/dual-compile-ledger.tsv`。
+- 交付重传：`demo-cpp/`（4 关键帧 + demo.gif + manifest.json + assert.txt）、`demo/`（Go 侧 4 帧 + unified-viewport.gif + manifest.json）已更新；云端 `https://www.staroceans.com/host/2026-12-30/vc-c3-cpp/`（C++ 帧/GIF）与 `vc-demo/`（Go 帧/GIF）重传。

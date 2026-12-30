@@ -77,6 +77,30 @@ struct VpScene {
 bool vpSceneParse(const std::string& jsonText, VpScene& out, std::string* err);
 bool vpSceneLoad(const std::string& path, VpScene& out, std::string* err);
 
+// VpBigTruth maps a lowercase creature key or normalized name to the VCMI
+// doubleWide flag (internal/qb/creatures.json double_wide — the truth source).
+struct VpBigTruth {
+  std::vector<std::pair<std::string, bool>> rows;  // (key, doubleWide)
+  bool has(const std::string& creature, bool* out) const;
+};
+
+// vpBigTruthParse reads a creatures.json blob's key/name -> double_wide.
+bool vpBigTruthParse(const std::string& jsonText, VpBigTruth& out, std::string* err);
+bool vpBigTruthLoad(const std::string& path, VpBigTruth& out, std::string* err);
+
+// vpSceneCheckBig enforces that every stack that names a creature carries the
+// SAME big flag as the truth source (big == doubleWide). Called by
+// vpSceneParse when a truth is supplied via vpSetBigTruth; also callable
+// directly. A mismatch is a hard refusal: the renderer must not draw a scene
+// whose footprint disagrees with the creature's true size.
+bool vpSceneCheckBig(const VpScene& sc, const VpBigTruth& truth, std::string* err);
+
+// vpSetBigTruth installs the truth used by vpSceneParse/vpSceneLoad for the
+// big == doubleWide consistency check. Until one is set (or if the check is
+// disabled), parse does not run the check — the CLI always sets it and
+// refuses renders on mismatch.
+void vpSetBigTruth(const VpBigTruth* truth);
+
 // ------------------------------------------------------------------- image
 
 // RgbImage is a packed RGB (3 bytes per pixel) frame, row-major.

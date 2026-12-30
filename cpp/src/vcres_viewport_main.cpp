@@ -11,6 +11,7 @@
 // summary line for the one-command rerun.
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
@@ -59,7 +60,7 @@ std::string jsonEscape(const std::string& s) {
 }  // namespace
 
 int main(int argc, char** argv) {
-  std::string lodDir, scenePath, outDir, gifPath, manifestPath, assertPath;
+  std::string lodDir, scenePath, outDir, gifPath, manifestPath, assertPath, creaturesPath;
   int frames = 45;
   bool pan = true;
   bool overlay = true;
@@ -76,6 +77,7 @@ int main(int argc, char** argv) {
     else if (a == "--gif") gifPath = next();
     else if (a == "--manifest") manifestPath = next();
     else if (a == "--assert-report") assertPath = next();
+    else if (a == "--creatures") creaturesPath = next();
     else if (a == "--no-pan") pan = false;
     else if (a == "--no-overlay") overlay = false;
   }
@@ -89,10 +91,32 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "vcres_viewport: %s\n", err.c_str());
     return 1;
   }
+  // C4: the VCMI doubleWide truth source (internal/qb/creatures.json,
+  // double_wide) is required so a scene whose big flag disagrees with the
+  // creature's true size is REFUSED (no render). --creatures or VC_CREATURES.
+  if (creaturesPath.empty()) {
+    const char* env = std::getenv("VC_CREATURES");
+    if (env) creaturesPath = env;
+  }
+  VpBigTruth truth;
+  if (!creaturesPath.empty()) {
+    if (!vpBigTruthLoad(creaturesPath, truth, &err)) {
+      std::fprintf(stderr, "vcres_viewport: %s\n", err.c_str());
+      return 1;
+    }
+    vpSetBigTruth(&truth);
+  }
   VpScene sc;
   if (!vpSceneLoad(scenePath, sc, &err)) {
     std::fprintf(stderr, "vcres_viewport: %s\n", err.c_str());
     return 1;
+  }
+  if (creaturesPath.empty()) {
+    for (const auto& st : sc.stacks) {
+      if (st.creature.empty()) continue;
+      std::fprintf(stderr, "vcres_viewport: big truth unavailable (pass --creatures internal/qb/creatures.json or set VC_CREATURES)\n");
+      return 1;
+    }
   }
   if (!makeDir(outDir)) {
     std::fprintf(stderr, "vcres_viewport: cannot create %s\n", outDir.c_str());

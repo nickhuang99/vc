@@ -44,7 +44,7 @@ go test ./...
 逐字节相同的 PNG（`manifest.json` 完全一致），manifest 总哈希：
 
 ```
-ae2482573a264ac385427da0db4cef37223667e3f82d0d31c4b875dade9bc03c
+bfa468c0aa9c206e65ebb1cfbd687d207d4ad8b2b6a711ff89dded419116686d
 ```
 
 ### 统一视窗与编队（nick 2026-12-30 裁定）

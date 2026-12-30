@@ -18,11 +18,18 @@ namespace {
 const char* kSceneOk =
     "{\"name\":\"probe\",\"seed\":7,\"cols\":8,\"rows\":6,\"tile\":32,"
     "\"terrain\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,"
-    "1,1,1,1,1,1,1,11],"
+    "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"
     "\"hero_def\":\"AH00_.def\",\"hero\":{\"name\":\"h\",\"def\":\"AH00_.def\",\"x\":1,\"y\":1},"
     "\"stacks\":[{\"name\":\"a\",\"def\":\"D1.def\",\"big\":true,\"x\":2,\"y\":1,\"count\":2},"
     "{\"name\":\"b\",\"def\":\"D2.def\",\"big\":false,\"x\":1,\"y\":2,\"count\":3}],"
     "\"view_cols\":8,\"view_rows\":6}";
+
+// C4: the doubleWide truth (VCMI creatures.json double_wide) — a small
+// inline fragment with the three C4-corrected creatures.
+const char* kTruth =
+    "{\"0\":{\"key\":\"crusader\",\"name\":\"Crusader\",\"double_wide\":false},"
+    "\"1\":{\"key\":\"pegasus\",\"name\":\"Pegasus\",\"double_wide\":true},"
+    "\"2\":{\"key\":\"mage\",\"name\":\"Mage\",\"double_wide\":false}}";
 
 }  // namespace
 
@@ -37,6 +44,42 @@ int main() {
   VpScene bad;
   std::string err2;
   bool badOk = vpSceneParse(badScene, bad, &err2);
+
+  // C4: big == doubleWide truth check. A scene with Crusaders big=true must
+  // be REFUSED against the truth (crusader double_wide=false); the corrected
+  // scene (big=false) must pass; Pegasi big=false refused, big=true passes.
+  VpBigTruth truth;
+  std::string terr;
+  bool truthOk = vpBigTruthParse(kTruth, truth, &terr);
+  const char* kSceneBadBig =
+      "{\"name\":\"s\",\"seed\":7,\"cols\":8,\"rows\":6,\"tile\":32,"
+      "\"terrain\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,"
+      "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"
+      "\"hero_def\":\"AH00_.def\",\"hero\":{\"name\":\"h\",\"def\":\"AH00_.def\",\"x\":1,\"y\":1},"
+      "\"stacks\":[{\"name\":\"Crusaders\",\"creature\":\"crusader\",\"def\":\"CBKNIG.def\",\"big\":true,\"x\":2,\"y\":1,\"count\":1}],"
+      "\"view_cols\":8,\"view_rows\":6}";
+  const char* kSceneGoodBig =
+      "{\"name\":\"s\",\"seed\":7,\"cols\":8,\"rows\":6,\"tile\":32,"
+      "\"terrain\":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,"
+      "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"
+      "\"hero_def\":\"AH00_.def\",\"hero\":{\"name\":\"h\",\"def\":\"AH00_.def\",\"x\":1,\"y\":1},"
+      "\"stacks\":[{\"name\":\"Pegasi\",\"creature\":\"pegasus\",\"def\":\"CPEGAS.def\",\"big\":true,\"x\":2,\"y\":1,\"count\":1}],"
+      "\"view_cols\":8,\"view_rows\":6}";
+  vpSetBigTruth(&truth);
+  VpScene bigBad, bigGood;
+  std::string eb1, eb2, eb3, eb4;
+  bool bigBadOk = vpSceneParse(kSceneBadBig, bigBad, &eb1);     // must be refused
+  bool bigBadErr = eb1.find("doubleWide") != std::string::npos;
+  bool bigGoodOk = vpSceneParse(kSceneGoodBig, bigGood, &eb2);  // must pass
+  // Pegasi big=false -> refused
+  std::string pegBad = std::string(kSceneGoodBig);
+  size_t bp = pegBad.find("\"big\":true");
+  pegBad.replace(bp, 10, "\"big\":false");
+  VpScene pegS;
+  bool pegBadOk = vpSceneParse(pegBad, pegS, &eb3);
+  bool pegBadErr = eb3.find("doubleWide") != std::string::npos;
+  vpSetBigTruth(nullptr);
+  bool truthCheck = truthOk && !bigBadOk && bigBadErr && bigGoodOk && !pegBadOk && pegBadErr;
 
   // pan: integer smoothstep over 5 steps between (5,4) tiles and (0,0)
   int x0 = 5 * 32, y0 = 4 * 32;
@@ -99,8 +142,8 @@ int main() {
               ok ? 1 : 0, badOk ? 1 : 0, ok ? sc.cells() : -1, ok ? sc.stacks.size() : 0,
               badOk ? 1 : 0, 0, pans[0], pans[1], pans[2], pans[3], pans[4], pans[5], pans[6], pans[7],
               pans[8], pans[9]);
-  std::printf("hero=%d/%d unit=%d/%d big=%d/%d png=%d:%s gif=%d:%s ev=%zu:%s place=%d\n", hn, hd, un, ud,
-              bn, bd, pngOk ? 1 : 0, psha.substr(0, 16).c_str(), gifOk ? 1 : 0, gsha.substr(0, 16).c_str(),
-              ev.size(), evs.c_str(), placeOk ? 1 : 0);
+  std::printf("hero=%d/%d unit=%d/%d big=%d/%d png=%d:%s gif=%d:%s ev=%zu:%s place=%d truth=%d\n",
+              hn, hd, un, ud, bn, bd, pngOk ? 1 : 0, psha.substr(0, 16).c_str(), gifOk ? 1 : 0,
+              gsha.substr(0, 16).c_str(), ev.size(), evs.c_str(), placeOk ? 1 : 0, truthCheck ? 1 : 0);
   return 0;
 }

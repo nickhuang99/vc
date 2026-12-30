@@ -87,6 +87,8 @@ std::string jstr(const vcqb::Json* j, const std::string& dflt) {
 
 }  // namespace
 
+static const VpBigTruth* gBigTruth = nullptr;
+
 bool vpSceneParse(const std::string& jsonText, VpScene& out, std::string* err) {
   try {
     vcqb::Json root = vcqb::parseJson(jsonText);
@@ -208,6 +210,13 @@ bool vpSceneParse(const std::string& jsonText, VpScene& out, std::string* err) {
       if (err) *err = "scene: more than 15 strategic cells";
       return false;
     }
+    if (gBigTruth != nullptr) {
+      std::string berr;
+      if (!vpSceneCheckBig(s, *gBigTruth, &berr)) {
+        if (err) *err = berr;
+        return false;
+      }
+    }
     out = s;
     return true;
   } catch (const std::exception& ex) {
@@ -224,6 +233,96 @@ bool vpSceneLoad(const std::string& path, VpScene& out, std::string* err) {
   }
   std::string s(reinterpret_cast<const char*>(b.data()), b.size());
   return vpSceneParse(s, out, err);
+}
+
+// ------------------------------------------------------------- big truth
+
+namespace {
+
+// normalizeCreatureKey lowercases and strips spaces/underscores so "Mage",
+// "mage" and "M_AGE" all match the same row (mirrors Go ByNameOrID).
+std::string normalizeCreatureKey(const std::string& s) {
+  std::string out;
+  for (char c : s) {
+    if (c == ' ' || c == '_') continue;
+    out.push_back(char(std::tolower(static_cast<unsigned char>(c))));
+  }
+  return out;
+}
+
+}  // namespace
+
+void vpSetBigTruth(const VpBigTruth* truth) { gBigTruth = truth; }
+
+bool VpBigTruth::has(const std::string& creature, bool* out) const {
+  std::string n = normalizeCreatureKey(creature);
+  for (const auto& r : rows) {
+    if (r.first == n) {
+      if (out) *out = r.second;
+      return true;
+    }
+  }
+  return false;
+}
+
+bool vpBigTruthParse(const std::string& jsonText, VpBigTruth& out, std::string* err) {
+  try {
+    vcqb::Json root = vcqb::parseJson(jsonText);
+    if (!root.isObject()) {
+      if (err) *err = "creatures: root is not an object";
+      return false;
+    }
+    VpBigTruth t;
+    for (const auto& kv : root.obj) {
+      if (!kv.second.isObject()) continue;
+      const vcqb::Json* key = kv.second.find("key");
+      const vcqb::Json* name = kv.second.find("name");
+      const vcqb::Json* dw = kv.second.find("double_wide");
+      bool val = dw && dw->type == vcqb::Json::Bool && dw->b;
+      if (key && key->type == vcqb::Json::String && !key->text.empty()) {
+        t.rows.push_back(std::make_pair(normalizeCreatureKey(key->text), val));
+      }
+      if (name && name->type == vcqb::Json::String && !name->text.empty()) {
+        t.rows.push_back(std::make_pair(normalizeCreatureKey(name->text), val));
+      }
+    }
+    out = t;
+    return true;
+  } catch (const std::exception& ex) {
+    if (err) *err = std::string("creatures: ") + ex.what();
+    return false;
+  }
+}
+
+bool vpBigTruthLoad(const std::string& path, VpBigTruth& out, std::string* err) {
+  std::vector<uint8_t> b;
+  if (!readFileBytes(path, b)) {
+    if (err) *err = "creatures: cannot read " + path;
+    return false;
+  }
+  std::string s(reinterpret_cast<const char*>(b.data()), b.size());
+  return vpBigTruthParse(s, out, err);
+}
+
+bool vpSceneCheckBig(const VpScene& sc, const VpBigTruth& truth, std::string* err) {
+  for (size_t i = 0; i < sc.stacks.size(); i++) {
+    const VpStack& st = sc.stacks[i];
+    if (st.creature.empty()) continue;
+    bool dw = false;
+    if (!truth.has(st.creature, &dw)) {
+      if (err) *err = "scene: stack " + std::to_string(i) + " (" + st.name + "): unknown creature: " + st.creature;
+      return false;
+    }
+    if (st.big != dw) {
+      if (err) {
+        *err = "scene: stack " + std::to_string(i) + " (" + st.name + "): big=" +
+               (st.big ? "true" : "false") + " but truth doubleWide(" + st.creature + ")=" +
+               (dw ? "true" : "false");
+      }
+      return false;
+    }
+  }
+  return true;
 }
 
 // ------------------------------------------------------------------- image
@@ -563,7 +662,11 @@ int groupForRole(const DefFile& d, const VpStack& st, const std::string& kind) {
   return 0;
 }
 
-void drawRect(RgbImage& img, int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, uint8_t b) {
+// drawBracket draws a 1-px four-corner highlight bracket (arm = 6 px or
+// 1/4 of the rect side, whichever is smaller) instead of a full 2-px frame,
+// so the outline never masks sprite pixels. Drawn UNDER the sprites (after
+// terrain, before hero/stacks).
+void drawBracket(RgbImage& img, int x0, int y0, int x1, int y1, uint8_t r, uint8_t g, uint8_t b) {
   auto put = [&](int x, int y) {
     if (x < 0 || y < 0 || x >= img.w || y >= img.h) return;
     uint8_t* p = &img.pix[(size_t(y) * size_t(img.w) + size_t(x)) * 3];
@@ -571,13 +674,25 @@ void drawRect(RgbImage& img, int x0, int y0, int x1, int y1, uint8_t r, uint8_t 
     p[1] = g;
     p[2] = b;
   };
-  for (int x = x0; x < x1; x++) {
-    put(x, y0);
-    put(x, y1 - 1);
+  int w = x1 - x0, h = y1 - y0;
+  if (w < 4 || h < 4) return;
+  int armX = w / 4;
+  if (armX < 2) armX = 2;
+  if (armX > 8) armX = 8;
+  int armY = h / 4;
+  if (armY < 2) armY = 2;
+  if (armY > 8) armY = 8;
+  for (int i = 0; i < armX; i++) {
+    put(x0 + i, y0);
+    put(x1 - 1 - i, y0);
+    put(x0 + i, y1 - 1);
+    put(x1 - 1 - i, y1 - 1);
   }
-  for (int y = y0; y < y1; y++) {
-    put(x0, y);
-    put(x1 - 1, y);
+  for (int j = 0; j < armY; j++) {
+    put(x0, y0 + j);
+    put(x1 - 1, y0 + j);
+    put(x0, y1 - 1 - j);
+    put(x1 - 1, y1 - 1 - j);
   }
 }
 
@@ -649,6 +764,24 @@ bool vpRender(const VpAssets& assets, const VpScene& sc, VpViewport vp, int vx, 
 
   // --- hero: native aspect, effective height >= 0.8 cell (>= 26 px @32px),
   // frame-rect centre anchored on the hero cell's centre.
+  // --- overlay: 1-px corner brackets UNDER the sprites (hero yellow, stacks
+  // cyan) so the highlighted cell stays readable without masking sprite
+  // pixels. (C4: was a 2-px frame drawn ON TOP of the sprites.)
+  if (opt.overlay) {
+    int hx0 = sc.hero.x * vp.tile - vx;
+    int hy0 = sc.hero.y * vp.tile - vy;
+    drawBracket(f.img, hx0, hy0, hx0 + vp.tile, hy0 + vp.tile, 255, 230, 0);
+    for (const auto& st : sc.stacks) {
+      int cX0 = st.x * vp.tile - vx;
+      int cY0 = st.y * vp.tile - vy;
+      if (st.big) {
+        drawBracket(f.img, cX0, cY0, cX0 + 2 * vp.tile, cY0 + vp.tile, 0, 230, 255);
+      } else {
+        drawBracket(f.img, cX0, cY0, cX0 + vp.tile, cY0 + vp.tile, 0, 230, 255);
+      }
+    }
+  }
+
   auto drawHero = [&]() -> bool {
     if (sc.hero.def.empty()) return true;
     std::string e;
@@ -797,18 +930,6 @@ bool vpRender(const VpAssets& assets, const VpScene& sc, VpViewport vp, int vx, 
     f.placements.push_back(p);
   }
 
-  // --- overlay: 2-px cell outlines (hero yellow, stacks cyan), drawn on top
-  // so the highlighted cell is readable in the frame.
-  if (opt.overlay) {
-    for (const auto& p : f.placements) {
-      if (p.cellX1 - p.cellX0 < 4 || p.cellY1 - p.cellY0 < 4) continue;
-      uint8_t r = p.hero ? 255 : 0;
-      uint8_t g = 230;
-      uint8_t b = p.hero ? 0 : 255;
-      drawRect(f.img, p.cellX0, p.cellY0, p.cellX1, p.cellY1, r, g, b);
-      drawRect(f.img, p.cellX0 + 1, p.cellY0 + 1, p.cellX1 - 1, p.cellY1 - 1, r, g, b);
-    }
-  }
   out = f;
   return true;
 }

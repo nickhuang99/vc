@@ -159,11 +159,12 @@ viewport_demo() {
   mkdir -p "$VC_DEMO_OUT"
   log "C++ unified-viewport demo (C3): scene $(basename "$VC_DEMO_SCENE"), $VC_DEMO_FRAMES frames"
   "$OUT/vcres_viewport" --lod "$VC_DATA_DIR" --scene "$VC_DEMO_SCENE" --out "$VC_DEMO_OUT" \
-    --frames "$VC_DEMO_FRAMES" --gif "$VC_DEMO_OUT/demo.gif" --assert-report "$VC_DEMO_OUT/assert.txt"
+    --frames "$VC_DEMO_FRAMES" --creatures "$CREATURES" --gif "$VC_DEMO_OUT/demo.gif" \
+    --assert-report "$VC_DEMO_OUT/assert.txt"
   local out2="$OUT/viewport-run2"
   rm -rf "$out2"; mkdir -p "$out2"
   "$OUT/vcres_viewport" --lod "$VC_DATA_DIR" --scene "$VC_DEMO_SCENE" --out "$out2" \
-    --frames "$VC_DEMO_FRAMES" --assert-report "$out2/assert.txt" >/dev/null
+    --frames "$VC_DEMO_FRAMES" --creatures "$CREATURES" --assert-report "$out2/assert.txt" >/dev/null
   if ! cmp -s "$VC_DEMO_OUT/manifest.json" "$out2/manifest.json"; then
     log "viewport demo: manifest differs between two runs"
     exit 1

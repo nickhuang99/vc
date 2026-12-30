@@ -39,7 +39,7 @@
 
 - 实际档案：`cmd/vcdemo`（decode / demo / hashes）、`internal/h3res/{lod,def,pcx,pal}`、`internal/scene`、`internal/battle`、`internal/render`、`scenes/unified-viewport-424242.json`、`demo/`（4 关键帧 + manifest + GIF）、`devdoc/T4-decoders.md`。
 - 实测：DEF 2565 个 / 34324 帧（fmt0=665 fmt1=22459 fmt2=187 fmt3=11013）解码 0 失败；PCX 4809（8bpp 4651 / 24bpp 158）解码 0 失败。
-- 复现：`go run ./cmd/vcdemo demo --lod "<原版 Data 目录>" --scene scenes/unified-viewport-424242.json --out demo --frames 45` → manifest 总 sha256 `ae2482573a264ac385427da0db4cef37223667e3f82d0d31c4b875dade9bc03c`（两次重跑逐字节一致）。
+- 复现：`go run ./cmd/vcdemo demo --lod "<原版 Data 目录>" --scene scenes/unified-viewport-424242.json --out demo --frames 45` → manifest 总 sha256 `bfa468c0aa9c206e65ebb1cfbd687d207d4ad8b2b6a711ff89dded419116686d`（两次重跑逐字节一致）。
 - 统一视窗 20×12 格（32px/格 = 640×384 px）；英雄 1 格 + 7 兵（4 大 2 格 + 3 小 1 格 = 12 格，上限 15）；镜头 smoothstep 平滑滑窗，窗口尺寸恒定即战术大小。
 
 ## nick 2026-12-30 路线修订 · 主语言改为 C++（clean-room）
@@ -55,4 +55,4 @@
 - 现状：**completed**（01a2c6a5-32fe-76bb-8b2e-d269168ca07f，commit bd1df12；manifest 43245 行逐样本哈希一致、makeBFS 1500/1500 与 VCMI 1.8.0 逐字节相同、selftest 84/0、ledger 39 行 36 MATCH/3 DIFF_RUN、go test 8 包 ok）；验收=与 Go 解码逐样本哈希一致（DEF 2565/34324、PCX 4809）+ makeBFS 同输入 distances/predecessors 对照 0 差异 + dual-compile 台账追加 + go test 全绿 + 一个 commit + devdoc/C2-h3res-cpp.md；完成后给 C3 前一帧 C++ 真画面预览。
 
 ## C3 — C++ 统一视窗可视化 Demo（2026-12-30 立项）
-- 现状：**completed**（`01a2c6c6-dba1-7a18-94de-554c6f8b29ed`）；C++ 统一视窗渲染器 `cpp/src/vcres_viewport.cpp` + CLI `cpp/src/vcres_viewport_main.cpp` + driver `cpp/dual/vcres_viewport_main.cpp`；`./cpp/run.sh viewport` 一条命令 45 帧 + manifest 两次重跑逐字节一致（总 digest `9df05e4cfea935cdd352769c610bf84b81da257b3cf411a08047c1ed31745e7c`）+ 落格断言 360/360 centre_in（8/8 每帧）+ 英雄有效高 26px（格高 32 → 81.25%）+ GIF 45 帧 + dual-compile 6 新行全 MATCH（3 已知 DIFF_RUN 保留）+ go test 9 包绿；交付 `devdoc/C3-demo-cpp.md`、`demo-cpp/`（4 关键帧 + GIF + manifest + assert）、`scenes/unified-viewport-cpp-c3-424242.json`。
+- 现状：**completed**（`01a2c6c6-dba1-7a18-94de-554c6f8b29ed`）；C++ 统一视窗渲染器 `cpp/src/vcres_viewport.cpp` + CLI `cpp/src/vcres_viewport_main.cpp` + driver `cpp/dual/vcres_viewport_main.cpp`；`./cpp/run.sh viewport` 一条命令 45 帧 + manifest 两次重跑逐字节一致（总 digest `37c85d74ce99bb4900ad6b1ad87f49a8ad8ccc180b4f4095b1a375f9a96dfbfb`）+ 落格断言 360/360 centre_in（8/8 每帧）+ 英雄有效高 26px（格高 32 → 81.25%）+ GIF 45 帧 + dual-compile 6 新行全 MATCH（3 已知 DIFF_RUN 保留）+ go test 9 包绿；交付 `devdoc/C3-demo-cpp.md`、`demo-cpp/`（4 关键帧 + GIF + manifest + assert）、`scenes/unified-viewport-cpp-c3-424242.json`。

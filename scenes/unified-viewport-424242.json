@@ -1301,7 +1301,7 @@
    "creature": "crusader",
    "def": "CBKNIG.def",
    "groups": [],
-   "big": true,
+   "big": false,
    "x": 17,
    "y": 10,
    "count": 1
@@ -1341,8 +1341,8 @@
    "creature": "pegasus",
    "def": "CPEGAS.def",
    "groups": [],
-   "big": false,
-   "x": 18,
+   "big": true,
+   "x": 19,
    "y": 12,
    "count": 60
   },
@@ -1351,7 +1351,7 @@
    "creature": "mage",
    "def": "CAMAGE.def",
    "groups": [],
-   "big": true,
+   "big": false,
    "x": 13,
    "y": 8,
    "count": 30

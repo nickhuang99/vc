@@ -15,6 +15,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+
+	"vc/internal/qb"
 )
 
 // Tile codes of the strategic terrain layer.
@@ -213,6 +215,46 @@ func (s *Scene) Validate() error {
 	}
 	if s.Cells() > 15 {
 		return fmt.Errorf("scene: %d strategic cells exceeds the 15-cell (hero + 7 big) limit", s.Cells())
+	}
+	if err := s.ValidateBigAgainstCreatures(); err != nil {
+		return err
+	}
+	return nil
+}
+
+// ValidateBigAgainstCreatures enforces that every stack that names a creature
+// carries the SAME big flag as the VCMI doubleWide truth source: the embedded
+// creature table internal/qb/creatures.json (field double_wide, keyed by
+// creature key/name). Stacks with an empty Creature are skipped. This is the
+// C4 guard: a scene that says Crusaders are big while the truth says
+// double_wide=false is refused before any rendering happens.
+func (s *Scene) ValidateBigAgainstCreatures() error {
+	tbl, err := qb.LoadTable()
+	if err != nil {
+		return fmt.Errorf("scene: truth table: %w", err)
+	}
+	return s.ValidateBigAgainstTable(tbl)
+}
+
+// ValidateBigAgainstTable is the same check with an explicit creature table
+// (tests inject a table instead of the embedded one).
+func (s *Scene) ValidateBigAgainstTable(tbl *qb.Table) error {
+	if tbl == nil {
+		return fmt.Errorf("scene: truth table is nil")
+	}
+	for i := range s.Stacks {
+		st := &s.Stacks[i]
+		if st.Creature == "" {
+			continue
+		}
+		c, err := tbl.ByNameOrID(st.Creature)
+		if err != nil {
+			return fmt.Errorf("scene: stack %d (%s): %w", i, st.Name, err)
+		}
+		if st.Big != c.DoubleWide {
+			return fmt.Errorf("scene: stack %d (%s): big=%v but truth double_wide(%s)=%v",
+				i, st.Name, st.Big, c.Key, c.DoubleWide)
+		}
 	}
 	return nil
 }

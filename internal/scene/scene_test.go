@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+
+	"vc/internal/qb"
 )
 
 func baseScene() *Scene {
@@ -129,5 +131,74 @@ func TestJSONRoundTrip(t *testing.T) {
 	}
 	if s2.Seed != 424242 || len(s2.Stacks) != 7 || s2.Hero.X != 1 {
 		t.Fatalf("roundtrip mismatch: %+v", s2)
+	}
+}
+
+// --- C4: every scene must carry the same big flag as the VCMI doubleWide
+// truth source (internal/qb/creatures.json double_wide). ---
+
+func TestCrusaderIsSmallPegasusIsBigMageIsSmall(t *testing.T) {
+	tbl, err := qb.LoadTable()
+	if err != nil {
+		t.Fatalf("LoadTable: %v", err)
+	}
+	for key, want := range map[string]bool{"crusader": false, "pegasus": true, "mage": false} {
+		c, err := tbl.ByNameOrID(key)
+		if err != nil {
+			t.Fatalf("ByNameOrID(%s): %v", key, err)
+		}
+		if c.DoubleWide != want {
+			t.Fatalf("truth double_wide(%s) = %v, want %v", key, c.DoubleWide, want)
+		}
+	}
+}
+
+func TestRejectsBigMismatchAgainstTruth(t *testing.T) {
+	s := baseScene()
+	s.Stacks = []Stack{
+		{Name: "Crusaders", Creature: "crusader", Def: "CBKNIG.def", Big: true, X: 2, Y: 1},
+	}
+	if err := s.Validate(); err == nil || !strings.Contains(err.Error(), "double_wide") {
+		t.Fatalf("expected double_wide mismatch error (Crusaders big=true), got %v", err)
+	}
+	s.Stacks[0].Big = false
+	if err := s.Validate(); err != nil {
+		t.Fatalf("Crusaders big=false should validate: %v", err)
+	}
+	s = baseScene()
+	s.Stacks = []Stack{{Name: "Pegasi", Creature: "pegasus", Def: "CPEGAS.def", Big: false, X: 2, Y: 1}}
+	if err := s.Validate(); err == nil || !strings.Contains(err.Error(), "double_wide") {
+		t.Fatalf("expected double_wide mismatch error (Pegasi big=false), got %v", err)
+	}
+	s.Stacks[0].Big = true
+	if err := s.Validate(); err != nil {
+		t.Fatalf("Pegasi big=true should validate: %v", err)
+	}
+	s = baseScene()
+	s.Stacks = []Stack{{Name: "Mages", Creature: "mage", Def: "CAMAGE.def", Big: true, X: 2, Y: 1}}
+	if err := s.Validate(); err == nil || !strings.Contains(err.Error(), "double_wide") {
+		t.Fatalf("expected double_wide mismatch error (Mages big=true), got %v", err)
+	}
+}
+
+func TestRejectsUnknownCreature(t *testing.T) {
+	s := baseScene()
+	s.Stacks = []Stack{{Name: "x", Creature: "nosuchcreature", Def: "D.def", Big: false, X: 2, Y: 1}}
+	if err := s.Validate(); err == nil || !strings.Contains(err.Error(), "unknown creature") {
+		t.Fatalf("expected unknown creature error, got %v", err)
+	}
+}
+
+func TestCommittedScenesMatchTruth(t *testing.T) {
+	for _, p := range []string{"../../scenes/unified-viewport-cpp-c3-424242.json", "../../scenes/unified-viewport-424242.json"} {
+		s, err := Load(p)
+		if err != nil {
+			t.Fatalf("Load(%s): %v", p, err)
+		}
+		for i, st := range s.Stacks {
+			if st.Creature == "" {
+				t.Fatalf("%s stack %d (%s) has no creature", p, i, st.Name)
+			}
+		}
 	}
 }

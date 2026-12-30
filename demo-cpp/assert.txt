@@ -4,9 +4,9 @@ frame0_placements:
 <hero hero=1 big=0 cell=[320,192..351,223] eff=[331,195..339,220] effH=26 srcEff=23x58 scale=26/58 centre2=(671,416) centreIn=1>
 <Cavaliers hero=0 big=1 cell=[352,128..415,159] eff=[361,120..405,167] effH=48 srcEff=98x103 scale=48/103 centre2=(767,288) centreIn=1>
 <Pikemen hero=0 big=0 cell=[320,160..351,191] eff=[320,163..350,188] effH=26 srcEff=88x73 scale=26/73 centre2=(671,352) centreIn=1>
-<Pegasi hero=0 big=0 cell=[384,160..415,191] eff=[384,160..414,191] effH=32 srcEff=88x90 scale=32/90 centre2=(799,352) centreIn=1>
-<Crusaders hero=0 big=1 cell=[352,192..415,223] eff=[360,184..404,231] effH=48 srcEff=92x93 scale=48/93 centre2=(765,416) centreIn=1>
-<Mages hero=0 big=1 cell=[256,192..319,223] eff=[277,184..297,231] effH=48 srcEff=44x103 scale=48/103 centre2=(575,416) centreIn=1>
+<Pegasi hero=0 big=1 cell=[384,160..447,191] eff=[392,152..438,199] effH=48 srcEff=88x90 scale=48/90 centre2=(831,352) centreIn=1>
+<Crusaders hero=0 big=0 cell=[352,192..383,223] eff=[352,192..383,223] effH=32 srcEff=92x93 scale=32/93 centre2=(736,416) centreIn=1>
+<Mages hero=0 big=0 cell=[256,192..287,223] eff=[265,192..278,223] effH=32 srcEff=44x103 scale=32/103 centre2=(544,416) centreIn=1>
 <Archers hero=0 big=0 cell=[320,224..351,255] eff=[327,224..342,255] effH=32 srcEff=40x78 scale=32/78 centre2=(670,480) centreIn=1>
 <Griffins hero=0 big=1 cell=[352,224..415,255] eff=[363,216..403,263] effH=48 srcEff=78x91 scale=48/91 centre2=(767,480) centreIn=1>
 frame-0000.png beat=0 kind=attack actor=0 view=(5.0000,4.0000) centre_in=8/8
