@@ -219,6 +219,6 @@ placement assert: 360/360 centre_in, frames=45, per-frame expected=8, frame_fail
   - `<Cavaliers hero=0 big=1 cell=[352,128..415,159] eff=[361,120..405,167] effH=48 srcEff=98x103 scale=48/103 centre2=(767,288) centreIn=1>`
   - `<Griffins hero=0 big=1 cell=[352,224..415,255] eff=[363,216..403,263] effH=48 srcEff=78x91 scale=48/91 centre2=(767,480) centreIn=1>`
   - hero 不变：`<hero hero=1 big=0 cell=[320,192..351,223] eff=[331,195..339,220] effH=26 srcEff=23x58 scale=26/58 centre2=(671,416) centreIn=1>`
-- Go 侧 `go run ./cmd/vcdemo demo --scene scenes/unified-viewport-424242.json` 同步重出：strategic cells=11，manifest 总 digest `bfa468c0aa9c206e65ebb1cfbd687d207d4ad8b2b6a711ff89dded419116686d`（旧 ae248257…）。
+- Go 侧 `go run ./cmd/vcdemo demo --scene scenes/unified-viewport-424242.json` 同步重出：strategic cells=11，manifest 总 digest `94ccb7fa9b7ddc79ca95b936ad357d497dcc43da787e133ea6d4659317e79861`（C5 修复后；此前的 `bfa468c0aa9c206e65ebb1cfbd687d207d4ad8b2b6a711ff89dded419116686d` 是旧 Go 全画布缩放实现）。
 - dual-compile ledger 新增 C4 行（`cpp/dual/vcres_viewport_main.cpp`、`cpp/src/vcres_viewport_main.cpp` × c++17/20/23）全部 MATCH，见 `devdoc/dual-compile-ledger.tsv`。
 - 交付重传：`demo-cpp/`（4 关键帧 + demo.gif + manifest.json + assert.txt）、`demo/`（Go 侧 4 帧 + unified-viewport.gif + manifest.json）已更新；云端 `https://www.staroceans.com/host/2026-12-30/vc-c3-cpp/`（C++ 帧/GIF）与 `vc-demo/`（Go 帧/GIF）重传。

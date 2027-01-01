@@ -86,11 +86,221 @@ type Options struct {
 	// FrameFor maps stack index -> frame index inside its group.
 	FrameFor map[int]int
 	// Overlay draws a faithful cell outline for the hero (yellow) and each
-	// stack footprint (cyan; big unit = both cells) — thin 1-px border only,
-	// nothing painted over the sprites.
+	// stack footprint (cyan; big unit = both cells) — C4: 1-px corner brackets
+	// drawn UNDER the sprites so the outline never masks sprite pixels.
 	Overlay bool
-	// SpriteScale scales battle sprites (1.0 = native 450x400).
+	// SpriteScale multiplies the cell-fit scale of battle sprites
+	// (1.0 = fit each sprite's effective pixel box to its cell footprint).
 	SpriteScale float64
+	// Placements, when non-nil, receives one record per drawn sprite: its
+	// footprint cell rect, drawn effective box, scale and centre_in verdict.
+	Placements *[]Placement
+}
+
+// effBox is the tight bounding box of the opaque (index != 0) pixels of a
+// decoded frame, in frame pixels. x1/y1 are exclusive.
+type effBox struct{ x0, y0, x1, y1 int }
+
+func (b effBox) w() int        { return b.x1 - b.x0 }
+func (b effBox) h() int        { return b.y1 - b.y0 }
+func (b effBox) centreX2() int { return b.x0 + b.x1 } // 2*centre
+func (b effBox) centreY2() int { return b.y0 + b.y1 }
+
+// opaqueBox returns the tight box of the frame's non-transparent pixels.
+func opaqueBox(fr *def.Frame) (effBox, bool) {
+	minX, minY := fr.W, fr.H
+	maxX, maxY := -1, -1
+	for y := 0; y < fr.H; y++ {
+		for x := 0; x < fr.W; x++ {
+			if fr.Pixels[y*fr.W+x] == 0 {
+				continue
+			}
+			if x < minX {
+				minX = x
+			}
+			if y < minY {
+				minY = y
+			}
+			if x > maxX {
+				maxX = x
+			}
+			if y > maxY {
+				maxY = y
+			}
+		}
+	}
+	if maxX < 0 {
+		return effBox{}, false
+	}
+	return effBox{x0: minX, y0: minY, x1: maxX + 1, y1: maxY + 1}, true
+}
+
+// unitFit returns the UNIFORM scale (num/den) that fits a battle sprite's
+// effective pixel box inside its strategic footprint: the effective height is
+// one cell for a small unit and 1.5 cells for a big (2-wide) unit, clamped so
+// the width stays inside the footprint span (1 cell / 2 cells), with a floor
+// of 60% of the cell height. Aspect is never distorted.
+func unitFit(cellPx int, big bool, effW, effH int) (num, den int) {
+	target := cellPx
+	span := cellPx
+	if big {
+		target = (cellPx * 3) / 2
+		span = cellPx * 2
+	}
+	if target < 1 {
+		target = 1
+	}
+	d := effH
+	if d <= 0 {
+		d = 1
+	}
+	n := target
+	if effW > 0 {
+		maxN := d * span / effW
+		if maxN < 1 {
+			maxN = 1
+		}
+		if n > maxN {
+			n = maxN
+		}
+	}
+	minH := (cellPx*3 + 4) / 5
+	if minH < 1 {
+		minH = 1
+	}
+	minN := d * minH / effH
+	if minN < 1 {
+		minN = 1
+	}
+	if n < minN {
+		n = minN
+	}
+	if n < 1 {
+		n = 1
+	}
+	return n, d
+}
+
+// heroFit returns the UNIFORM scale (num/den) for the map-hero sprite: its
+// effective height is at least 80% of one cell (>= 26 px when the cell is
+// <= 32 px), and its width is capped at 1.5 cells so it never dwarfs its
+// neighbours. Aspect is never distorted.
+func heroFit(cellPx, effW, effH int) (num, den int) {
+	minH := (cellPx*4 + 4) / 5
+	if cellPx <= 32 && minH < 26 {
+		minH = 26
+	}
+	d := effH
+	if d <= 0 {
+		d = 1
+	}
+	n := minH
+	if effW > 0 {
+		maxN := d * (cellPx * 3 / 2) / effW
+		if maxN < 1 {
+			maxN = 1
+		}
+		if n > maxN {
+			n = maxN
+		}
+	}
+	if n < 1 {
+		n = 1
+	}
+	return n, d
+}
+
+// Placement records where one sprite landed: its footprint cell rect (2x
+// centre cx2/cy2), the drawn effective pixel box, the scale used and whether
+// the effective box's centre falls inside the footprint.
+type Placement struct {
+	Name     string `json:"name"`
+	Hero     bool   `json:"hero"`
+	Big      bool   `json:"big,omitempty"`
+	Cell     [4]int `json:"cell"` // x0,y0,x1,y1 (x1/y1 exclusive)
+	Eff      [4]int `json:"eff"`  // drawn effective bbox x0,y0,x1,y1
+	SrcEffW  int    `json:"src_eff_w"`
+	SrcEffH  int    `json:"src_eff_h"`
+	ScaleNum int    `json:"scale_num"`
+	ScaleDen int    `json:"scale_den"`
+	CentreIn bool   `json:"centre_in"`
+}
+
+// blitFrameCentred blits the FRAME rect of fr (not the full canvas) scaled by
+// num/den (uniform, nearest neighbour) so that the frame's effective-pixel
+// centre lands on the 2x target centre (cx2, cy2). Full-canvas margins never
+// shift the anchor. It returns the drawn opaque box in dst pixels.
+func blitFrameCentred(dst *image.NRGBA, fr *def.Frame, eb effBox, pal def.Palette, cx2, cy2, num, den int) (effBox, bool) {
+	if fr.W <= 0 || fr.H <= 0 || num <= 0 || den <= 0 {
+		return effBox{}, false
+	}
+	dx := (cx2*den - eb.centreX2()*num) / (2 * den)
+	dy := (cy2*den - eb.centreY2()*num) / (2 * den)
+	dw := (fr.W*num + den/2) / den
+	dh := (fr.H*num + den/2) / den
+	if dw < 1 {
+		dw = 1
+	}
+	if dh < 1 {
+		dh = 1
+	}
+	b := dst.Bounds()
+	minX, minY := b.Max.X, b.Max.Y
+	maxX, maxY := -1, -1
+	for y := 0; y < dh; y++ {
+		sy := ((2*y + 1) * fr.H) / (2 * dh)
+		if sy >= fr.H {
+			sy = fr.H - 1
+		}
+		py := dy + y
+		if py < b.Min.Y || py >= b.Max.Y {
+			continue
+		}
+		for x := 0; x < dw; x++ {
+			sx := ((2*x + 1) * fr.W) / (2 * dw)
+			if sx >= fr.W {
+				sx = fr.W - 1
+			}
+			px := dx + x
+			if px < b.Min.X || px >= b.Max.X {
+				continue
+			}
+			idx := fr.Pixels[sy*fr.W+sx]
+			a := defAlpha(idx)
+			if a == 0 {
+				continue
+			}
+			c := pal[idx]
+			if a == 255 {
+				dst.SetNRGBA(px, py, color.NRGBA{R: c[0], G: c[1], B: c[2], A: 255})
+			} else {
+				d := dst.NRGBAAt(px, py)
+				blend := float64(a) / 255.0
+				dst.SetNRGBA(px, py, color.NRGBA{
+					R: uint8(float64(d.R) * (1 - blend)),
+					G: uint8(float64(d.G) * (1 - blend)),
+					B: uint8(float64(d.B) * (1 - blend)),
+					A: 255,
+				})
+			}
+			if px < minX {
+				minX = px
+			}
+			if py < minY {
+				minY = py
+			}
+			if px > maxX {
+				maxX = px
+			}
+			if py > maxY {
+				maxY = py
+			}
+		}
+	}
+	if maxX < 0 {
+		return effBox{}, false
+	}
+	return effBox{x0: minX, y0: minY, x1: maxX + 1, y1: maxY + 1}, true
 }
 
 // Renderer renders frames from a scene and its assets.
@@ -304,57 +514,66 @@ func parseGroup(s string, d *def.File) (int, bool) {
 	return 0, false
 }
 
-// drawStackSprite draws a stack's battle sprite frame with its margins so the
-// sprite's full canvas bottom-centre sits on the stack's strategic anchor.
-func (r *Renderer) drawStackSprite(dst *image.NRGBA, v Viewport, st *scene.Stack, kind string, frameIdx int, scale float64) error {
+// drawStackSprite draws a stack's battle sprite frame scaled to FIT its
+// strategic footprint: the frame's effective pixel box is uniformly scaled
+// (small unit: 1 cell, big unit: 1.5 cells, aspect preserved) and its centre
+// is anchored on the footprint's centre. The full-canvas margins never move
+// the anchor. It returns the placement record for the assertion report.
+func (r *Renderer) drawStackSprite(dst *image.NRGBA, v Viewport, st *scene.Stack, kind string, frameIdx int, mult float64) (Placement, bool, error) {
 	d, err := r.Assets.Def(st.Def)
 	if err != nil {
-		return err
+		return Placement{}, false, err
 	}
 	gid, ok := groupID(d, st, kind)
 	if !ok {
-		return nil
+		return Placement{}, false, nil
 	}
 	n := d.GroupFrames(gid)
 	if n == 0 {
-		return nil
+		return Placement{}, false, nil
 	}
 	if frameIdx < 0 {
 		frameIdx = 0
 	}
 	fr, err := d.DecodeFrame(gid, frameIdx%n)
 	if err != nil {
-		return err
+		return Placement{}, false, err
 	}
-	// Scale full canvas to tile-proportional size: a 450x400 battle sprite
-	// spans ~2.5 tiles wide when scale=1 and Tile=32 -> use SpriteScale.
-	fullW := float64(fr.FullW)
-	if fullW <= 0 {
-		fullW = float64(d.Width)
+	eb, any := opaqueBox(fr)
+	if !any {
+		return Placement{}, false, nil
 	}
-	w := int(math.Round(fullW * scale))
-	h := int(math.Round(float64(fr.FullH) * scale))
-	if h <= 0 {
-		h = int(math.Round(float64(d.Height) * scale))
+	num, den := unitFit(v.Tile, st.Big, eb.w(), eb.h())
+	if mult > 0 && mult != 1.0 {
+		num = int(math.Round(float64(num) * mult))
+		if num < 1 {
+			num = 1
+		}
 	}
-	// Anchor: bottom-centre of the full sprite canvas on the stack's cell
-	// (big unit: between the two cells).
-	tx := st.X*v.Tile + v.Tile/2
+	// Footprint rect in viewport pixels.
+	cx0, cy0 := st.X*v.Tile-int(math.Round(v.X)), st.Y*v.Tile-int(math.Round(v.Y))
+	w0 := v.Tile
 	if st.Big {
-		tx += v.Tile / 2
+		w0 = 2 * v.Tile
 	}
-	ty := st.Y*v.Tile + v.Tile
-	dx := tx - w/2 - int(math.Round(v.X))
-	dy := ty - h - int(math.Round(v.Y))
-	// DEF transparency (clean-room behavioural rule, measured from the
-	// original resources): palette index 0 is the transparent key; index 1 is
-	// the 75% shadow border and index 4 the 50% shadow body, drawn as partial
-	// black. All other indices are opaque.
-	drawFrameScaled(dst, fr, d.Palette, dx, dy, w, h, defAlpha)
-	return nil
+	rcx2, rcy2 := 2*cx0+w0, 2*cy0+v.Tile
+	got, any2 := blitFrameCentred(dst, fr, eb, d.Palette, rcx2, rcy2, num, den)
+	pl := Placement{
+		Name: st.Name, Hero: false, Big: st.Big,
+		Cell:    [4]int{cx0, cy0, cx0 + w0, cy0 + v.Tile},
+		SrcEffW: eb.w(), SrcEffH: eb.h(),
+		ScaleNum: num, ScaleDen: den,
+	}
+	if any2 {
+		pl.Eff = [4]int{got.x0, got.y0, got.x1, got.y1}
+		ex2, ey2 := got.x0+got.x1, got.y0+got.y1
+		pl.CentreIn = ex2 >= 2*cx0 && ex2 <= 2*(cx0+w0-1) && ey2 >= 2*cy0 && ey2 <= 2*(cy0+v.Tile-1)
+	}
+	return pl, true, nil
 }
 
-// Render produces one viewport frame as NRGBA.
+// Render produces one viewport frame as NRGBA. Placements (the per-sprite
+// cell-fit assertion records) are returned in o.Placements when non-nil.
 func (r *Renderer) Render(v Viewport, o Options) (*image.NRGBA, error) {
 	if v.Tile <= 0 {
 		v.Tile = r.Scene.Tile
@@ -383,29 +602,48 @@ func (r *Renderer) Render(v Viewport, o Options) (*image.NRGBA, error) {
 	if scale <= 0 {
 		scale = 1.0
 	}
-	// Hero sprite (map hero DEF) anchored on the hero's single cell.
+	// Overlay (C4): 1-px four-corner brackets UNDER the sprites (hero yellow,
+	// stacks cyan) so the highlighted footprint stays readable without
+	// masking sprite pixels.
+	if o.Overlay {
+		drawOverlay(img, v, r.Scene)
+	}
+	var places []Placement
+	// Hero sprite anchored on its single cell (uniform fit, effH >= 80% cell).
 	if hd := r.Scene.Hero.Def; hd != "" {
 		if d, err := r.Assets.Def(hd); err == nil && len(d.Groups) > 0 {
 			g := d.Groups[0]
 			if len(g.Offsets) > 0 {
 				if fr, err := d.DecodeFrame(g.ID, 0); err == nil {
-					fw, fh := fr.FullW, fr.FullH
-					if fw <= 0 || fh <= 0 {
-						fw, fh = fr.W, fr.H
+					if eb, any := opaqueBox(fr); any {
+						num, den := heroFit(v.Tile, eb.w(), eb.h())
+						if scale != 1.0 {
+							num = int(math.Round(float64(num) * scale))
+							if num < 1 {
+								num = 1
+							}
+						}
+						cx0, cy0 := r.Scene.Hero.X*v.Tile-int(math.Round(v.X)), r.Scene.Hero.Y*v.Tile-int(math.Round(v.Y))
+						rcx2, rcy2 := 2*cx0+v.Tile, 2*cy0+v.Tile
+						got, any2 := blitFrameCentred(img, fr, eb, d.Palette, rcx2, rcy2, num, den)
+						pl := Placement{
+							Name: "hero", Hero: true,
+							Cell:    [4]int{cx0, cy0, cx0 + v.Tile, cy0 + v.Tile},
+							SrcEffW: eb.w(), SrcEffH: eb.h(),
+							ScaleNum: num, ScaleDen: den,
+						}
+						if any2 {
+							pl.Eff = [4]int{got.x0, got.y0, got.x1, got.y1}
+							ex2, ey2 := got.x0+got.x1, got.y0+got.y1
+							pl.CentreIn = ex2 >= 2*cx0 && ex2 <= 2*(cx0+v.Tile-1) && ey2 >= 2*cy0 && ey2 <= 2*(cy0+v.Tile-1)
+						}
+						places = append(places, pl)
 					}
-					if scale > 0 && scale != 1.0 {
-						fw = int(math.Round(float64(fw) * scale))
-						fh = int(math.Round(float64(fh) * scale))
-					}
-					// Hero sprite anchored bottom-centre on its single cell.
-					cx := r.Scene.Hero.X*v.Tile + v.Tile/2 - int(math.Round(v.X))
-					by := r.Scene.Hero.Y*v.Tile + v.Tile - int(math.Round(v.Y))
-					drawFrameScaled(img, fr, d.Palette, cx-fw/2, by-fh, fw, fh, defAlpha)
 				}
 			}
 		}
 	}
-	// Stacks: draw sprites (back-to-front by y), then overlay.
+	// Stacks: draw sprites back-to-front by y.
 	order := make([]int, len(r.Scene.Stacks))
 	for i := range order {
 		order[i] = i
@@ -428,12 +666,16 @@ func (r *Renderer) Render(v Viewport, o Options) (*image.NRGBA, error) {
 		if f, ok := o.FrameFor[idx]; ok {
 			frame = f
 		}
-		if err := r.drawStackSprite(img, v, st, kind, frame, scale); err != nil {
+		pl, drew, err := r.drawStackSprite(img, v, st, kind, frame, scale)
+		if err != nil {
 			return nil, err
 		}
+		if drew {
+			places = append(places, pl)
+		}
 	}
-	if o.Overlay {
-		drawOverlay(img, v, r.Scene)
+	if o.Placements != nil {
+		*o.Placements = places
 	}
 	return img, nil
 }
@@ -455,28 +697,59 @@ func roleForEvent(kind string) string {
 }
 
 func drawOverlay(img *image.NRGBA, v Viewport, s *scene.Scene) {
-	ox, oy := int(math.Round(v.X)), int(math.Round(v.Y))
-	rect := func(x, y, w, h int, c color.NRGBA) {
-		x0, y0 := x-ox, y-oy
-		for i := 0; i < w; i++ {
-			img.SetNRGBA(x0+i, y0, c)
-			img.SetNRGBA(x0+i, y0+h-1, c)
+	// 1-px four-corner bracket (arm = 1/4 of the side, clamp 2..8), drawn
+	// UNDER the sprites; mirrors cpp/src/vcres_viewport.cpp drawBracket.
+	bracket := func(x0, y0, x1, y1 int, c color.NRGBA) {
+		w, h := x1-x0, y1-y0
+		if w < 4 || h < 4 {
+			return
 		}
-		for j := 0; j < h; j++ {
-			img.SetNRGBA(x0, y0+j, c)
-			img.SetNRGBA(x0+w-1, y0+j, c)
+		put := func(x, y int) {
+			if x < 0 || y < 0 || x >= img.Bounds().Dx() || y >= img.Bounds().Dy() {
+				return
+			}
+			img.SetNRGBA(x, y, c)
+		}
+		armX := w / 4
+		if armX < 2 {
+			armX = 2
+		}
+		if armX > 8 {
+			armX = 8
+		}
+		armY := h / 4
+		if armY < 2 {
+			armY = 2
+		}
+		if armY > 8 {
+			armY = 8
+		}
+		for i := 0; i < armX; i++ {
+			put(x0+i, y0)
+			put(x1-1-i, y0)
+			put(x0+i, y1-1)
+			put(x1-1-i, y1-1)
+		}
+		for j := 0; j < armY; j++ {
+			put(x0, y0+j)
+			put(x1-1, y0+j)
+			put(x0, y1-1-j)
+			put(x1-1, y1-1-j)
 		}
 	}
-	// Hero cell: yellow.
+	ox, oy := int(math.Round(v.X)), int(math.Round(v.Y))
 	hc := color.NRGBA{255, 230, 0, 255}
-	rect(s.Hero.X*v.Tile, s.Hero.Y*v.Tile, v.Tile, v.Tile, hc)
-	// Stack footprints: cyan; big = 2 cells.
+	hx0, hy0 := s.Hero.X*v.Tile-ox, s.Hero.Y*v.Tile-oy
+	bracket(hx0, hy0, hx0+v.Tile, hy0+v.Tile, hc)
 	sc := color.NRGBA{0, 230, 255, 255}
 	for i := range s.Stacks {
 		st := &s.Stacks[i]
-		for _, c := range st.Footprint() {
-			rect(c[0]*v.Tile, c[1]*v.Tile, v.Tile, v.Tile, sc)
+		w := v.Tile
+		if st.Big {
+			w = 2 * v.Tile
 		}
+		sx0, sy0 := st.X*v.Tile-ox, st.Y*v.Tile-oy
+		bracket(sx0, sy0, sx0+w, sy0+v.Tile, sc)
 	}
 }
 

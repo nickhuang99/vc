@@ -175,7 +175,7 @@ func cmdDemo(args []string) error {
 	frames := fs.Int("frames", 45, "number of animation frames to render")
 	pan := fs.Bool("pan", true, "apply the smooth camera pan")
 	overlay := fs.Bool("overlay", true, "draw strategic cell outlines for hero/stacks")
-	scale := fs.Float64("scale", 0.25, "sprite pixel scale (1.0 = native 1:1 pixels)")
+	scale := fs.Float64("scale", 1.0, "multiplier on the cell-fit sprite scale (1.0 = fit each sprite to its cell footprint)")
 	gifOut := fs.String("gif", "", "also write an animated GIF of the frames to this path")
 	decimate := fs.Int("gif-every", 1, "keep every Nth beat in the GIF (PNG frames are always all kept)")
 	if err := fs.Parse(args); err != nil {
@@ -261,16 +261,22 @@ func cmdDemo(args []string) error {
 		beats = len(script)
 	}
 	type frameRec struct {
-		File   string `json:"file"`
-		Beat   int    `json:"beat"`
-		Kind   string `json:"kind"`
-		Actor  int    `json:"actor"`
-		Frame  int    `json:"frame"`
-		ViewX  string `json:"view_x_tiles"`
-		ViewY  string `json:"view_y_tiles"`
-		SHA256 string `json:"sha256"`
+		File       string             `json:"file"`
+		Beat       int                `json:"beat"`
+		Kind       string             `json:"kind"`
+		Actor      int                `json:"actor"`
+		Frame      int                `json:"frame"`
+		ViewX      string             `json:"view_x_tiles"`
+		ViewY      string             `json:"view_y_tiles"`
+		SHA256     string             `json:"sha256"`
+		Placements int                `json:"placements"`
+		CentreIn   int                `json:"centre_in"`
+		Sprites    []render.Placement `json:"sprites,omitempty"`
 	}
 	var recs []frameRec
+	frameFail := 0
+	totalPlace := 0
+	totalCentreIn := 0
 	var anim *gif.GIF
 	if *gifOut != "" {
 		anim = &gif.GIF{}
@@ -280,6 +286,7 @@ func cmdDemo(args []string) error {
 		vp.X = tx * float64(vp.Tile)
 		vp.Y = ty * float64(vp.Tile)
 		b := script[i]
+		var places []render.Placement
 		opts := render.Options{
 			Beat:        i,
 			Active:      b.actor,
@@ -287,6 +294,7 @@ func cmdDemo(args []string) error {
 			FrameFor:    map[int]int{},
 			Overlay:     *overlay,
 			SpriteScale: *scale,
+			Placements:  &places,
 		}
 		if b.actor >= 0 && b.actor < len(sc.Stacks) {
 			opts.Roles[b.actor] = b.kind
@@ -308,9 +316,55 @@ func cmdDemo(args []string) error {
 		if err != nil {
 			return err
 		}
+		// Per-frame cell-fit assertion: every sprite's effective-pixel centre
+		// must fall inside its own footprint, and the hero must be >= 80% of
+		// the cell height (>= 26 px when the cell is <= 32 px).
+		// Sprites whose footprint rect is not FULLY inside the viewport are
+		// clipped by the camera window (the pan ends at tile 0,0, which cuts
+		// the last row) — reported but not asserted: the assertion is about
+		// cell-fit anchoring, not about viewport cropping.
+		off := 0
+		nIn := 0
+		want := 0
+		for _, pl := range places {
+			if pl.Cell[0] < 0 || pl.Cell[1] < 0 || pl.Cell[2] > vp.Width() || pl.Cell[3] > vp.Height() {
+				off++
+				continue
+			}
+			want++
+			if pl.CentreIn {
+				nIn++
+			}
+		}
+		bad := 0
+		for _, pl := range places {
+			if pl.Cell[0] < 0 || pl.Cell[1] < 0 || pl.Cell[2] > vp.Width() || pl.Cell[3] > vp.Height() {
+				continue
+			}
+			if !pl.CentreIn {
+				bad++
+			}
+			if pl.Hero {
+				minH := (vp.Tile*4 + 4) / 5
+				if vp.Tile <= 32 && minH < 26 {
+					minH = 26
+				}
+				if pl.Eff[3]-pl.Eff[1] < minH {
+					bad++
+				}
+			}
+		}
+		if len(places)-off != want || nIn != want || bad != 0 {
+			frameFail++
+			fmt.Fprintf(os.Stderr, "vcdemo: placement assertion failed at frame %d: placements=%d visible=%d want=%d centre_in=%d bad=%d\n",
+				i, len(places), len(places)-off, want, nIn, bad)
+		}
+		totalPlace += want
+		totalCentreIn += nIn
 		recs = append(recs, frameRec{
 			File: name, Beat: i, Kind: b.kind, Actor: b.actor, Frame: b.frame,
 			ViewX: fmt.Sprintf("%.4f", tx), ViewY: fmt.Sprintf("%.4f", ty), SHA256: sum,
+			Placements: len(places), CentreIn: nIn, Sprites: places,
 		})
 	}
 	// Manifest with per-frame hashes + the overall deterministic digest.
@@ -322,7 +376,15 @@ func cmdDemo(args []string) error {
 		"tile_px":      vp.Tile,
 		"cells":        sc.Cells(),
 		"stacks":       len(sc.Stacks),
+		"sprite_scale": *scale,
 		"frames":       recs,
+		"placement_assert": map[string]any{
+			"frames":             len(recs),
+			"placements":         totalPlace,
+			"centre_in":          totalCentreIn,
+			"frame_failures":     frameFail,
+			"expected_per_frame": 1 + len(sc.Stacks),
+		},
 	}
 	b, _ := json.MarshalIndent(man, "", "  ")
 	if err := os.WriteFile(filepath.Join(*outDir, "manifest.json"), b, 0o644); err != nil {
@@ -349,6 +411,11 @@ func cmdDemo(args []string) error {
 	fmt.Printf("manifest sha256: %s\n", hex.EncodeToString(overall.Sum(nil)))
 	fmt.Printf("viewport: %dx%d px (%dx%d tiles of %d px), strategic cells=%d (hero 1 + stacks %d)\n",
 		vp.Width(), vp.Height(), vp.Cols, vp.Rows, vp.Tile, sc.Cells(), len(sc.Stacks))
+	fmt.Printf("placement assert: %d/%d centre_in (visible sprites), frames=%d, frame_failures=%d\n",
+		totalCentreIn, totalPlace, len(recs), frameFail)
+	if frameFail > 0 {
+		return fmt.Errorf("placement assertion failed in %d frame(s)", frameFail)
+	}
 	return nil
 }
 

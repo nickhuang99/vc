@@ -40,12 +40,18 @@ go test ./...
 ```
 
 `demo` 目录里提交了 4 张关键帧（frame-0000 / 0012 / 0024 / 0044）、`manifest.json`
-（每帧 sha256 与镜头位置）与 `unified-viewport.gif`（15 帧）。完整重跑同一命令得到
+（每帧 sha256、镜头位置、逐精灵落格记录）与 `unified-viewport.gif`（15 帧）。完整重跑同一命令得到
 逐字节相同的 PNG（`manifest.json` 完全一致），manifest 总哈希：
 
 ```
-bfa468c0aa9c206e65ebb1cfbd687d207d4ad8b2b6a711ff89dded419116686d
+94ccb7fa9b7ddc79ca95b936ad357d497dcc43da787e133ea6d4659317e79861
 ```
+
+**精灵比例（C5 修复）**：`--scale` 现在是「按格适配比例的乘数」，默认 1.0 — 每个兵的有效像素框
+等比适配到自己的占地（小兵 1 格、大兵 1.5 格，宽度不超过占地宽），英雄有效高 ≥ 80% 格高
+（≥26px），按「有效像素中心对齐格心」锚定；每帧断言 `centre_in`。旧的 `--scale 1`（整张 450×400
+画布 1:1 bottom-centre）就是「生物比英雄大数倍」那张 640×384 图的成因，见
+`devdoc/C5-sprite-scale-fix.md`。
 
 ### 统一视窗与编队（nick 2026-12-30 裁定）
 

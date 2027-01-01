@@ -9,7 +9,182 @@
       "frame": 0,
       "view_x_tiles": "5.0000",
       "view_y_tiles": "4.0000",
-      "sha256": "a0e47603040166d30a4d88a036e227a476913060426034396c6d682b3a71aa2f"
+      "sha256": "01b4624c0d38f35c51060e4293184ff35a4d3e25055427227b14474932727ed6",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            320,
+            192,
+            352,
+            224
+          ],
+          "eff": [
+            331,
+            195,
+            340,
+            221
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            320,
+            128,
+            352,
+            160
+          ],
+          "eff": [
+            320,
+            131,
+            351,
+            157
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            416,
+            128,
+            480,
+            160
+          ],
+          "eff": [
+            425,
+            120,
+            470,
+            168
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            256,
+            128,
+            288,
+            160
+          ],
+          "eff": [
+            265,
+            128,
+            279,
+            160
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            384,
+            192,
+            416,
+            224
+          ],
+          "eff": [
+            384,
+            192,
+            416,
+            224
+          ],
+          "src_eff_w": 92,
+          "src_eff_h": 93,
+          "scale_num": 32,
+          "scale_den": 93,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            320,
+            256,
+            352,
+            288
+          ],
+          "eff": [
+            327,
+            256,
+            343,
+            288
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            448,
+            256,
+            512,
+            288
+          ],
+          "eff": [
+            456,
+            248,
+            503,
+            296
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            256,
+            256,
+            320,
+            288
+          ],
+          "eff": [
+            267,
+            248,
+            308,
+            296
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0001.png",
@@ -19,7 +194,182 @@
       "frame": 1,
       "view_x_tiles": "4.9920",
       "view_y_tiles": "3.9936",
-      "sha256": "525186936c6917cb1dbd5219eaaf544d06eeb6472fa00d38bc4f6983848c98ad"
+      "sha256": "9dc56774bead5b70c90f531dbb850fe33e641ce6a102f674a21ad67caf2485a2",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            320,
+            192,
+            352,
+            224
+          ],
+          "eff": [
+            331,
+            195,
+            340,
+            221
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            320,
+            128,
+            352,
+            160
+          ],
+          "eff": [
+            320,
+            131,
+            351,
+            157
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            416,
+            128,
+            480,
+            160
+          ],
+          "eff": [
+            425,
+            120,
+            470,
+            168
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            256,
+            128,
+            288,
+            160
+          ],
+          "eff": [
+            265,
+            128,
+            279,
+            160
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            384,
+            192,
+            416,
+            224
+          ],
+          "eff": [
+            388,
+            192,
+            413,
+            224
+          ],
+          "src_eff_w": 93,
+          "src_eff_h": 110,
+          "scale_num": 32,
+          "scale_den": 110,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            320,
+            256,
+            352,
+            288
+          ],
+          "eff": [
+            327,
+            256,
+            343,
+            288
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            448,
+            256,
+            512,
+            288
+          ],
+          "eff": [
+            456,
+            248,
+            503,
+            296
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            256,
+            256,
+            320,
+            288
+          ],
+          "eff": [
+            267,
+            248,
+            308,
+            296
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0002.png",
@@ -29,7 +379,182 @@
       "frame": 2,
       "view_x_tiles": "4.9686",
       "view_y_tiles": "3.9748",
-      "sha256": "143be1e8616a7de07438b227f2cae20cefb4539c07395bc115ac7f9368d52e52"
+      "sha256": "1d0a47a70f9cc2aa52b7040cdf62abcb8ad90d6595d0f448226961bb7b1ca582",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            321,
+            193,
+            353,
+            225
+          ],
+          "eff": [
+            332,
+            196,
+            341,
+            222
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            321,
+            129,
+            353,
+            161
+          ],
+          "eff": [
+            321,
+            132,
+            352,
+            158
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            417,
+            129,
+            481,
+            161
+          ],
+          "eff": [
+            426,
+            121,
+            471,
+            169
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            257,
+            129,
+            289,
+            161
+          ],
+          "eff": [
+            266,
+            129,
+            280,
+            161
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            385,
+            193,
+            417,
+            225
+          ],
+          "eff": [
+            385,
+            196,
+            415,
+            222
+          ],
+          "src_eff_w": 118,
+          "src_eff_h": 99,
+          "scale_num": 26,
+          "scale_den": 99,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            321,
+            257,
+            353,
+            289
+          ],
+          "eff": [
+            328,
+            257,
+            344,
+            289
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            449,
+            257,
+            513,
+            289
+          ],
+          "eff": [
+            457,
+            249,
+            504,
+            297
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            257,
+            257,
+            321,
+            289
+          ],
+          "eff": [
+            268,
+            249,
+            309,
+            297
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0003.png",
@@ -39,7 +564,182 @@
       "frame": 3,
       "view_x_tiles": "4.9304",
       "view_y_tiles": "3.9443",
-      "sha256": "3c8977cbe6b71af0f0dfe44aa27f2b8dc718de9f9f48ec3811cec948d88d26f8"
+      "sha256": "af3077df3de8cad8058d7a7d88d3b20240b18266fcab08225c82c73bf6067313",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            322,
+            194,
+            354,
+            226
+          ],
+          "eff": [
+            333,
+            197,
+            342,
+            223
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            322,
+            130,
+            354,
+            162
+          ],
+          "eff": [
+            322,
+            133,
+            353,
+            159
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            418,
+            130,
+            482,
+            162
+          ],
+          "eff": [
+            427,
+            122,
+            472,
+            170
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            258,
+            130,
+            290,
+            162
+          ],
+          "eff": [
+            267,
+            130,
+            281,
+            162
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            386,
+            194,
+            418,
+            226
+          ],
+          "eff": [
+            388,
+            194,
+            415,
+            226
+          ],
+          "src_eff_w": 92,
+          "src_eff_h": 110,
+          "scale_num": 32,
+          "scale_den": 110,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            322,
+            258,
+            354,
+            290
+          ],
+          "eff": [
+            329,
+            258,
+            345,
+            290
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            450,
+            258,
+            514,
+            290
+          ],
+          "eff": [
+            458,
+            250,
+            505,
+            298
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            258,
+            258,
+            322,
+            290
+          ],
+          "eff": [
+            269,
+            250,
+            310,
+            298
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0004.png",
@@ -49,7 +749,182 @@
       "frame": 4,
       "view_x_tiles": "4.8782",
       "view_y_tiles": "3.9026",
-      "sha256": "35dfc24eaf425506254c4ffd2e08f984f4bdb98bafe74fddf7fc11ac486406b5"
+      "sha256": "73c1bb6b83e6f587d865717bd71d934926df815677e3a707a4f902dd1d001a90",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            324,
+            195,
+            356,
+            227
+          ],
+          "eff": [
+            335,
+            198,
+            344,
+            224
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            324,
+            131,
+            356,
+            163
+          ],
+          "eff": [
+            324,
+            134,
+            355,
+            160
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            420,
+            131,
+            484,
+            163
+          ],
+          "eff": [
+            429,
+            123,
+            474,
+            171
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            260,
+            131,
+            292,
+            163
+          ],
+          "eff": [
+            269,
+            131,
+            283,
+            163
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            388,
+            195,
+            420,
+            227
+          ],
+          "eff": [
+            388,
+            202,
+            417,
+            221
+          ],
+          "src_eff_w": 129,
+          "src_eff_h": 83,
+          "scale_num": 20,
+          "scale_den": 83,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            324,
+            259,
+            356,
+            291
+          ],
+          "eff": [
+            331,
+            259,
+            347,
+            291
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            452,
+            259,
+            516,
+            291
+          ],
+          "eff": [
+            460,
+            251,
+            507,
+            299
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            260,
+            259,
+            324,
+            291
+          ],
+          "eff": [
+            271,
+            251,
+            312,
+            299
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0005.png",
@@ -59,7 +934,182 @@
       "frame": 5,
       "view_x_tiles": "4.8129",
       "view_y_tiles": "3.8503",
-      "sha256": "da0f3a0ff1c3a659b95a94f4d5f5846f99415010b89fb08679fb3fddd92a4637"
+      "sha256": "b024425db9a13e7ab859841584ad4887055acc30b94759db7c61211c3b3ba6b1",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            326,
+            197,
+            358,
+            229
+          ],
+          "eff": [
+            337,
+            200,
+            346,
+            226
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            326,
+            133,
+            358,
+            165
+          ],
+          "eff": [
+            326,
+            136,
+            357,
+            162
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            422,
+            133,
+            486,
+            165
+          ],
+          "eff": [
+            431,
+            125,
+            476,
+            173
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            262,
+            133,
+            294,
+            165
+          ],
+          "eff": [
+            271,
+            133,
+            285,
+            165
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            390,
+            197,
+            422,
+            229
+          ],
+          "eff": [
+            390,
+            198,
+            421,
+            227
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 81,
+          "scale_num": 29,
+          "scale_den": 81,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            326,
+            261,
+            358,
+            293
+          ],
+          "eff": [
+            333,
+            261,
+            349,
+            293
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            454,
+            261,
+            518,
+            293
+          ],
+          "eff": [
+            462,
+            253,
+            509,
+            301
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            262,
+            261,
+            326,
+            293
+          ],
+          "eff": [
+            273,
+            253,
+            314,
+            301
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0006.png",
@@ -69,7 +1119,182 @@
       "frame": 0,
       "view_x_tiles": "4.7351",
       "view_y_tiles": "3.7881",
-      "sha256": "9c278b689b0099de1b57b50df98a229ac5b28cf52026dd0c4c44617a5557d42b"
+      "sha256": "cc0742a2bc65e3ffd76b88018a9f0f2776f6a2e0a2fdba46a9652a09dfbe114f",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            328,
+            199,
+            360,
+            231
+          ],
+          "eff": [
+            339,
+            202,
+            348,
+            228
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            328,
+            135,
+            360,
+            167
+          ],
+          "eff": [
+            328,
+            138,
+            359,
+            164
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            424,
+            135,
+            488,
+            167
+          ],
+          "eff": [
+            433,
+            127,
+            478,
+            175
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            264,
+            135,
+            296,
+            167
+          ],
+          "eff": [
+            273,
+            135,
+            287,
+            167
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            392,
+            199,
+            424,
+            231
+          ],
+          "eff": [
+            394,
+            199,
+            420,
+            231
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            328,
+            263,
+            360,
+            295
+          ],
+          "eff": [
+            335,
+            263,
+            351,
+            295
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            456,
+            263,
+            520,
+            295
+          ],
+          "eff": [
+            464,
+            255,
+            511,
+            303
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            264,
+            263,
+            328,
+            295
+          ],
+          "eff": [
+            275,
+            255,
+            316,
+            303
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0007.png",
@@ -79,7 +1304,182 @@
       "frame": 0,
       "view_x_tiles": "4.6456",
       "view_y_tiles": "3.7165",
-      "sha256": "cc7e8b3443d92afa7d704aa4b8f1c5467bdd93e4b1b3724f72e88cabb9d404dd"
+      "sha256": "b406ad9f06b085a845cd27e09ef274b34db52dc57fae4b8499aec12033372688",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            331,
+            201,
+            363,
+            233
+          ],
+          "eff": [
+            342,
+            204,
+            351,
+            230
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            331,
+            137,
+            363,
+            169
+          ],
+          "eff": [
+            326,
+            143,
+            368,
+            163
+          ],
+          "src_eff_w": 126,
+          "src_eff_h": 60,
+          "scale_num": 20,
+          "scale_den": 60,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            427,
+            137,
+            491,
+            169
+          ],
+          "eff": [
+            436,
+            129,
+            481,
+            177
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            267,
+            137,
+            299,
+            169
+          ],
+          "eff": [
+            276,
+            137,
+            290,
+            169
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            395,
+            201,
+            427,
+            233
+          ],
+          "eff": [
+            397,
+            201,
+            423,
+            233
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            331,
+            265,
+            363,
+            297
+          ],
+          "eff": [
+            338,
+            265,
+            354,
+            297
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            459,
+            265,
+            523,
+            297
+          ],
+          "eff": [
+            467,
+            257,
+            514,
+            305
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            267,
+            265,
+            331,
+            297
+          ],
+          "eff": [
+            278,
+            257,
+            319,
+            305
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0008.png",
@@ -89,7 +1489,182 @@
       "frame": 1,
       "view_x_tiles": "4.5452",
       "view_y_tiles": "3.6362",
-      "sha256": "3ade9261dfe7d9b7b95d51acd9020b216607ea9970463acf2634db83f0d83f08"
+      "sha256": "0167eec95c707a3dce1a726de34fe19ab15557f890ab1f2e7a657a6e542b54be",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            335,
+            204,
+            367,
+            236
+          ],
+          "eff": [
+            346,
+            207,
+            355,
+            233
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            335,
+            140,
+            367,
+            172
+          ],
+          "eff": [
+            334,
+            146,
+            368,
+            166
+          ],
+          "src_eff_w": 101,
+          "src_eff_h": 60,
+          "scale_num": 20,
+          "scale_den": 60,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            431,
+            140,
+            495,
+            172
+          ],
+          "eff": [
+            440,
+            132,
+            485,
+            180
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            271,
+            140,
+            303,
+            172
+          ],
+          "eff": [
+            280,
+            140,
+            294,
+            172
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            399,
+            204,
+            431,
+            236
+          ],
+          "eff": [
+            401,
+            204,
+            427,
+            236
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            335,
+            268,
+            367,
+            300
+          ],
+          "eff": [
+            342,
+            268,
+            358,
+            300
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            463,
+            268,
+            527,
+            300
+          ],
+          "eff": [
+            471,
+            260,
+            518,
+            308
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            271,
+            268,
+            335,
+            300
+          ],
+          "eff": [
+            282,
+            260,
+            323,
+            308
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0009.png",
@@ -99,7 +1674,182 @@
       "frame": 2,
       "view_x_tiles": "4.4346",
       "view_y_tiles": "3.5477",
-      "sha256": "424d1288d98832a5418cf192edad5a607070a833fdea33f2f33dd79653fd14db"
+      "sha256": "169cff2e38b1bdcb788479c98e870596879ca222925222927d122da641fafe10",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            338,
+            206,
+            370,
+            238
+          ],
+          "eff": [
+            349,
+            209,
+            358,
+            235
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            338,
+            142,
+            370,
+            174
+          ],
+          "eff": [
+            334,
+            148,
+            373,
+            168
+          ],
+          "src_eff_w": 118,
+          "src_eff_h": 61,
+          "scale_num": 20,
+          "scale_den": 61,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            434,
+            142,
+            498,
+            174
+          ],
+          "eff": [
+            443,
+            134,
+            488,
+            182
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            274,
+            142,
+            306,
+            174
+          ],
+          "eff": [
+            283,
+            142,
+            297,
+            174
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            402,
+            206,
+            434,
+            238
+          ],
+          "eff": [
+            404,
+            206,
+            430,
+            238
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            338,
+            270,
+            370,
+            302
+          ],
+          "eff": [
+            345,
+            270,
+            361,
+            302
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            466,
+            270,
+            530,
+            302
+          ],
+          "eff": [
+            474,
+            262,
+            521,
+            310
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            274,
+            270,
+            338,
+            302
+          ],
+          "eff": [
+            285,
+            262,
+            326,
+            310
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0010.png",
@@ -109,7 +1859,182 @@
       "frame": 3,
       "view_x_tiles": "4.3145",
       "view_y_tiles": "3.4516",
-      "sha256": "b07309b4a28b5c90ddf0dacdd580fbd8d63c05ac0a7f598632071bdf99c8c7de"
+      "sha256": "4c0264b33d4fa68467d69a66ac7d494c8ef346c3df426209f4c1e21e4c501aa5",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            342,
+            210,
+            374,
+            242
+          ],
+          "eff": [
+            353,
+            213,
+            362,
+            239
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            342,
+            146,
+            374,
+            178
+          ],
+          "eff": [
+            342,
+            150,
+            373,
+            174
+          ],
+          "src_eff_w": 77,
+          "src_eff_h": 59,
+          "scale_num": 24,
+          "scale_den": 59,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            438,
+            146,
+            502,
+            178
+          ],
+          "eff": [
+            447,
+            138,
+            492,
+            186
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            278,
+            146,
+            310,
+            178
+          ],
+          "eff": [
+            287,
+            146,
+            301,
+            178
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            406,
+            210,
+            438,
+            242
+          ],
+          "eff": [
+            408,
+            210,
+            434,
+            242
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            342,
+            274,
+            374,
+            306
+          ],
+          "eff": [
+            349,
+            274,
+            365,
+            306
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            470,
+            274,
+            534,
+            306
+          ],
+          "eff": [
+            478,
+            266,
+            525,
+            314
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            278,
+            274,
+            342,
+            306
+          ],
+          "eff": [
+            289,
+            266,
+            330,
+            314
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0011.png",
@@ -119,7 +2044,182 @@
       "frame": 0,
       "view_x_tiles": "4.1858",
       "view_y_tiles": "3.3486",
-      "sha256": "cdb4583b2b93dc05da9149d9c34cd2d31a9d16133c6d7fbfd2bf499098480311"
+      "sha256": "7a0bc86feb9d55f4a79b537d8862dad02a46d8522f3b010b2e93bec64edf8a3e",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            346,
+            213,
+            378,
+            245
+          ],
+          "eff": [
+            357,
+            216,
+            366,
+            242
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            346,
+            149,
+            378,
+            181
+          ],
+          "eff": [
+            346,
+            152,
+            377,
+            178
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            442,
+            149,
+            506,
+            181
+          ],
+          "eff": [
+            451,
+            141,
+            496,
+            189
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            282,
+            149,
+            314,
+            181
+          ],
+          "eff": [
+            291,
+            149,
+            305,
+            181
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            410,
+            213,
+            442,
+            245
+          ],
+          "eff": [
+            412,
+            213,
+            438,
+            245
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            346,
+            277,
+            378,
+            309
+          ],
+          "eff": [
+            353,
+            277,
+            369,
+            309
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            474,
+            277,
+            538,
+            309
+          ],
+          "eff": [
+            482,
+            269,
+            529,
+            317
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            282,
+            277,
+            346,
+            309
+          ],
+          "eff": [
+            293,
+            269,
+            334,
+            317
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0012.png",
@@ -129,7 +2229,182 @@
       "frame": 0,
       "view_x_tiles": "4.0491",
       "view_y_tiles": "3.2393",
-      "sha256": "80bdf5640174a6dd12f1349f074665397d962a170138d759594d5180283c5c77"
+      "sha256": "7099521ced70e5c581d02672ea7490ba972dccba9dabf791cd4b1fc540bf4ca1",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            350,
+            216,
+            382,
+            248
+          ],
+          "eff": [
+            361,
+            219,
+            370,
+            245
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            350,
+            152,
+            382,
+            184
+          ],
+          "eff": [
+            350,
+            155,
+            382,
+            180
+          ],
+          "src_eff_w": 104,
+          "src_eff_h": 82,
+          "scale_num": 25,
+          "scale_den": 82,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            446,
+            152,
+            510,
+            184
+          ],
+          "eff": [
+            455,
+            144,
+            500,
+            192
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            286,
+            152,
+            318,
+            184
+          ],
+          "eff": [
+            295,
+            152,
+            309,
+            184
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            414,
+            216,
+            446,
+            248
+          ],
+          "eff": [
+            416,
+            216,
+            442,
+            248
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            350,
+            280,
+            382,
+            312
+          ],
+          "eff": [
+            357,
+            280,
+            373,
+            312
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            478,
+            280,
+            542,
+            312
+          ],
+          "eff": [
+            486,
+            272,
+            533,
+            320
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            286,
+            280,
+            350,
+            312
+          ],
+          "eff": [
+            297,
+            272,
+            338,
+            320
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0013.png",
@@ -139,7 +2414,182 @@
       "frame": 1,
       "view_x_tiles": "3.9053",
       "view_y_tiles": "3.1243",
-      "sha256": "9391fdacd044ea8b7cb0715fa8e8e3075bf712f7a1d4290c43a5a31a1bf975de"
+      "sha256": "4b20db294b6d11033b2790239aac1e46d09e170604119ff4888da5f2e80628d5",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            355,
+            220,
+            387,
+            252
+          ],
+          "eff": [
+            366,
+            223,
+            375,
+            249
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            355,
+            156,
+            387,
+            188
+          ],
+          "eff": [
+            355,
+            161,
+            385,
+            182
+          ],
+          "src_eff_w": 131,
+          "src_eff_h": 88,
+          "scale_num": 21,
+          "scale_den": 88,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            451,
+            156,
+            515,
+            188
+          ],
+          "eff": [
+            460,
+            148,
+            505,
+            196
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            291,
+            156,
+            323,
+            188
+          ],
+          "eff": [
+            300,
+            156,
+            314,
+            188
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            419,
+            220,
+            451,
+            252
+          ],
+          "eff": [
+            421,
+            220,
+            447,
+            252
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            355,
+            284,
+            387,
+            316
+          ],
+          "eff": [
+            362,
+            284,
+            378,
+            316
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            483,
+            284,
+            547,
+            316
+          ],
+          "eff": [
+            491,
+            276,
+            538,
+            324
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            291,
+            284,
+            355,
+            316
+          ],
+          "eff": [
+            302,
+            276,
+            343,
+            324
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0014.png",
@@ -149,7 +2599,182 @@
       "frame": 2,
       "view_x_tiles": "3.7551",
       "view_y_tiles": "3.0041",
-      "sha256": "8e53b9f407330d5b1fa4b020750e389d5dc8e29b66fb6c7b7fd36a549d915f68"
+      "sha256": "d92351bd1561660565563d7e3750a76fcec94f80ba88a624ed12e9849b1ee593",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            360,
+            224,
+            392,
+            256
+          ],
+          "eff": [
+            371,
+            227,
+            380,
+            253
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            360,
+            160,
+            392,
+            192
+          ],
+          "eff": [
+            361,
+            164,
+            391,
+            187
+          ],
+          "src_eff_w": 126,
+          "src_eff_h": 91,
+          "scale_num": 23,
+          "scale_den": 91,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            456,
+            160,
+            520,
+            192
+          ],
+          "eff": [
+            465,
+            152,
+            510,
+            200
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            296,
+            160,
+            328,
+            192
+          ],
+          "eff": [
+            305,
+            160,
+            319,
+            192
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            424,
+            224,
+            456,
+            256
+          ],
+          "eff": [
+            426,
+            224,
+            452,
+            256
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            360,
+            288,
+            392,
+            320
+          ],
+          "eff": [
+            367,
+            288,
+            383,
+            320
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            488,
+            288,
+            552,
+            320
+          ],
+          "eff": [
+            496,
+            280,
+            543,
+            328
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            296,
+            288,
+            360,
+            320
+          ],
+          "eff": [
+            307,
+            280,
+            348,
+            328
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0015.png",
@@ -159,7 +2784,182 @@
       "frame": 3,
       "view_x_tiles": "3.5992",
       "view_y_tiles": "2.8793",
-      "sha256": "62b8bd668e6d114cb49cf63b574c395e79af20d4ed2a49d8dc6b50f087e801ea"
+      "sha256": "4a4d3ecdba1c26dfd7d8a801e023f742fdd6b1a46301c642965d78bcdba14b9e",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            365,
+            228,
+            397,
+            260
+          ],
+          "eff": [
+            376,
+            231,
+            385,
+            257
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            365,
+            164,
+            397,
+            196
+          ],
+          "eff": [
+            359,
+            171,
+            400,
+            190
+          ],
+          "src_eff_w": 142,
+          "src_eff_h": 67,
+          "scale_num": 20,
+          "scale_den": 67,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            461,
+            164,
+            525,
+            196
+          ],
+          "eff": [
+            470,
+            156,
+            515,
+            204
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            301,
+            164,
+            333,
+            196
+          ],
+          "eff": [
+            310,
+            164,
+            324,
+            196
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            429,
+            228,
+            461,
+            260
+          ],
+          "eff": [
+            431,
+            228,
+            457,
+            260
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            365,
+            292,
+            397,
+            324
+          ],
+          "eff": [
+            372,
+            292,
+            388,
+            324
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            493,
+            292,
+            557,
+            324
+          ],
+          "eff": [
+            501,
+            284,
+            548,
+            332
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            301,
+            292,
+            365,
+            324
+          ],
+          "eff": [
+            312,
+            284,
+            353,
+            332
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0016.png",
@@ -169,7 +2969,182 @@
       "frame": 4,
       "view_x_tiles": "3.4384",
       "view_y_tiles": "2.7507",
-      "sha256": "4d3bedb2f27425d9057d5b7d721e85496fbea97a758ee20ac4616d849d40c03c"
+      "sha256": "0ff8e474ed23f1897bc726654a8c06476b7ae89a16bbe5f2dc6fa49cef276c62",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            370,
+            232,
+            402,
+            264
+          ],
+          "eff": [
+            381,
+            235,
+            390,
+            261
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            370,
+            168,
+            402,
+            200
+          ],
+          "eff": [
+            366,
+            175,
+            406,
+            194
+          ],
+          "src_eff_w": 136,
+          "src_eff_h": 68,
+          "scale_num": 20,
+          "scale_den": 68,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            466,
+            168,
+            530,
+            200
+          ],
+          "eff": [
+            475,
+            160,
+            520,
+            208
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            306,
+            168,
+            338,
+            200
+          ],
+          "eff": [
+            315,
+            168,
+            329,
+            200
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            434,
+            232,
+            466,
+            264
+          ],
+          "eff": [
+            436,
+            232,
+            462,
+            264
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            370,
+            296,
+            402,
+            328
+          ],
+          "eff": [
+            377,
+            296,
+            393,
+            328
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            498,
+            296,
+            562,
+            328
+          ],
+          "eff": [
+            506,
+            288,
+            553,
+            336
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            306,
+            296,
+            370,
+            328
+          ],
+          "eff": [
+            317,
+            288,
+            358,
+            336
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0017.png",
@@ -179,7 +3154,182 @@
       "frame": 5,
       "view_x_tiles": "3.2734",
       "view_y_tiles": "2.6187",
-      "sha256": "b8ce207bf50bc433a1cfd36cb335bab818e2c946fd3e6ef2ea4dcaf358b85eeb"
+      "sha256": "c3028183e543d3f71f8a2511e46eda4cbbae73368d5b7b2d714cfce3f663dfe9",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            375,
+            236,
+            407,
+            268
+          ],
+          "eff": [
+            386,
+            239,
+            395,
+            265
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            375,
+            172,
+            407,
+            204
+          ],
+          "eff": [
+            373,
+            178,
+            407,
+            198
+          ],
+          "src_eff_w": 127,
+          "src_eff_h": 72,
+          "scale_num": 20,
+          "scale_den": 72,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            471,
+            172,
+            535,
+            204
+          ],
+          "eff": [
+            480,
+            164,
+            525,
+            212
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            311,
+            172,
+            343,
+            204
+          ],
+          "eff": [
+            320,
+            172,
+            334,
+            204
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            439,
+            236,
+            471,
+            268
+          ],
+          "eff": [
+            441,
+            236,
+            467,
+            268
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            375,
+            300,
+            407,
+            332
+          ],
+          "eff": [
+            382,
+            300,
+            398,
+            332
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            503,
+            300,
+            567,
+            332
+          ],
+          "eff": [
+            511,
+            292,
+            558,
+            340
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            311,
+            300,
+            375,
+            332
+          ],
+          "eff": [
+            322,
+            292,
+            363,
+            340
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0018.png",
@@ -189,7 +3339,182 @@
       "frame": 0,
       "view_x_tiles": "3.1051",
       "view_y_tiles": "2.4841",
-      "sha256": "04abb2880d250d0a0cd2cb088025e5b7c0fafd50454fcc09a4cd85f7193034ec"
+      "sha256": "d2088aeee63b0d962179d4bb47b69b508439666bd4111800487267269e284640",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            381,
+            241,
+            413,
+            273
+          ],
+          "eff": [
+            392,
+            244,
+            401,
+            270
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            381,
+            177,
+            413,
+            209
+          ],
+          "eff": [
+            381,
+            180,
+            412,
+            206
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            477,
+            177,
+            541,
+            209
+          ],
+          "eff": [
+            486,
+            169,
+            531,
+            217
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            317,
+            177,
+            349,
+            209
+          ],
+          "eff": [
+            326,
+            177,
+            340,
+            209
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            445,
+            241,
+            477,
+            273
+          ],
+          "eff": [
+            447,
+            241,
+            473,
+            273
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            381,
+            305,
+            413,
+            337
+          ],
+          "eff": [
+            388,
+            305,
+            404,
+            337
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            509,
+            305,
+            573,
+            337
+          ],
+          "eff": [
+            517,
+            297,
+            564,
+            345
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            317,
+            305,
+            381,
+            337
+          ],
+          "eff": [
+            328,
+            297,
+            369,
+            345
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0019.png",
@@ -199,7 +3524,182 @@
       "frame": 0,
       "view_x_tiles": "2.9341",
       "view_y_tiles": "2.3473",
-      "sha256": "de68ec824863e361825b1b0045566ac994bd19ac3dc323b8e1614d8fed3bdeaf"
+      "sha256": "0ca39c615a835defa869cd979d65d4651881dcfa591ca7e616e2241ee14a09db",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            386,
+            245,
+            418,
+            277
+          ],
+          "eff": [
+            397,
+            248,
+            406,
+            274
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            386,
+            181,
+            418,
+            213
+          ],
+          "eff": [
+            386,
+            184,
+            417,
+            210
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            482,
+            181,
+            546,
+            213
+          ],
+          "eff": [
+            491,
+            173,
+            536,
+            221
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            322,
+            181,
+            354,
+            213
+          ],
+          "eff": [
+            331,
+            181,
+            345,
+            213
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            450,
+            245,
+            482,
+            277
+          ],
+          "eff": [
+            452,
+            245,
+            478,
+            277
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            386,
+            309,
+            418,
+            341
+          ],
+          "eff": [
+            386,
+            311,
+            417,
+            339
+          ],
+          "src_eff_w": 85,
+          "src_eff_h": 76,
+          "scale_num": 28,
+          "scale_den": 76,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            514,
+            309,
+            578,
+            341
+          ],
+          "eff": [
+            522,
+            301,
+            569,
+            349
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            322,
+            309,
+            386,
+            341
+          ],
+          "eff": [
+            333,
+            301,
+            374,
+            349
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0020.png",
@@ -209,7 +3709,182 @@
       "frame": 1,
       "view_x_tiles": "2.7612",
       "view_y_tiles": "2.2090",
-      "sha256": "ae11f7fa2eca9bb4f0cd6b453607baf43c8f636067864080b90a3eabe1d87c0d"
+      "sha256": "e1f6ca3cdf1c89537da05230d34d0a54e6b4ef375b9e1ae5031df559d5df385c",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            392,
+            249,
+            424,
+            281
+          ],
+          "eff": [
+            403,
+            252,
+            412,
+            278
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            392,
+            185,
+            424,
+            217
+          ],
+          "eff": [
+            392,
+            188,
+            423,
+            214
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            488,
+            185,
+            552,
+            217
+          ],
+          "eff": [
+            497,
+            177,
+            542,
+            225
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            328,
+            185,
+            360,
+            217
+          ],
+          "eff": [
+            337,
+            185,
+            351,
+            217
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            456,
+            249,
+            488,
+            281
+          ],
+          "eff": [
+            458,
+            249,
+            484,
+            281
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            392,
+            313,
+            424,
+            345
+          ],
+          "eff": [
+            392,
+            317,
+            424,
+            341
+          ],
+          "src_eff_w": 91,
+          "src_eff_h": 69,
+          "scale_num": 24,
+          "scale_den": 69,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            520,
+            313,
+            584,
+            345
+          ],
+          "eff": [
+            528,
+            305,
+            575,
+            353
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            328,
+            313,
+            392,
+            345
+          ],
+          "eff": [
+            339,
+            305,
+            380,
+            353
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0021.png",
@@ -219,7 +3894,182 @@
       "frame": 2,
       "view_x_tiles": "2.5872",
       "view_y_tiles": "2.0698",
-      "sha256": "a389fa122a7bd12ce9b1893b4343429cd5287565c93b2253ec3c42085b40b116"
+      "sha256": "cf8e9ad21341e37a27fceffe489438bb012a1dff65972d7d666d96ef7418f95e",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            397,
+            254,
+            429,
+            286
+          ],
+          "eff": [
+            408,
+            257,
+            417,
+            283
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            397,
+            190,
+            429,
+            222
+          ],
+          "eff": [
+            397,
+            193,
+            428,
+            219
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            493,
+            190,
+            557,
+            222
+          ],
+          "eff": [
+            502,
+            182,
+            547,
+            230
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            333,
+            190,
+            365,
+            222
+          ],
+          "eff": [
+            342,
+            190,
+            356,
+            222
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            461,
+            254,
+            493,
+            286
+          ],
+          "eff": [
+            463,
+            254,
+            489,
+            286
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            397,
+            318,
+            429,
+            350
+          ],
+          "eff": [
+            397,
+            320,
+            429,
+            347
+          ],
+          "src_eff_w": 86,
+          "src_eff_h": 73,
+          "scale_num": 27,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            525,
+            318,
+            589,
+            350
+          ],
+          "eff": [
+            533,
+            310,
+            580,
+            358
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            333,
+            318,
+            397,
+            350
+          ],
+          "eff": [
+            344,
+            310,
+            385,
+            358
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0022.png",
@@ -229,7 +4079,182 @@
       "frame": 3,
       "view_x_tiles": "2.4128",
       "view_y_tiles": "1.9302",
-      "sha256": "e09c96701773c96a9f794d2b6d82e1badf227dbda7c5ac28c5b8c5636f555d6a"
+      "sha256": "31f3bada397ca2c297ae2c6bed833cbd74ba2abc934bc0fc4459a3b922dddbd5",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            403,
+            258,
+            435,
+            290
+          ],
+          "eff": [
+            414,
+            261,
+            423,
+            287
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            403,
+            194,
+            435,
+            226
+          ],
+          "eff": [
+            403,
+            197,
+            434,
+            223
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            499,
+            194,
+            563,
+            226
+          ],
+          "eff": [
+            508,
+            186,
+            553,
+            234
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            339,
+            194,
+            371,
+            226
+          ],
+          "eff": [
+            348,
+            194,
+            362,
+            226
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            467,
+            258,
+            499,
+            290
+          ],
+          "eff": [
+            469,
+            258,
+            495,
+            290
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            403,
+            322,
+            435,
+            354
+          ],
+          "eff": [
+            404,
+            322,
+            433,
+            354
+          ],
+          "src_eff_w": 68,
+          "src_eff_h": 76,
+          "scale_num": 32,
+          "scale_den": 76,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            531,
+            322,
+            595,
+            354
+          ],
+          "eff": [
+            539,
+            314,
+            586,
+            362
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            339,
+            322,
+            403,
+            354
+          ],
+          "eff": [
+            350,
+            314,
+            391,
+            362
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0023.png",
@@ -239,7 +4264,182 @@
       "frame": 0,
       "view_x_tiles": "2.2388",
       "view_y_tiles": "1.7910",
-      "sha256": "ff29a2ec283c92c86dccc51284d04a4b71b99c2c6a592ae4c790380de957a12e"
+      "sha256": "a0d93712fdc76fe063b1bf3d0d64e378e4204ba6d03c6b40adbfa196f5d78359",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            408,
+            263,
+            440,
+            295
+          ],
+          "eff": [
+            419,
+            266,
+            428,
+            292
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            408,
+            199,
+            440,
+            231
+          ],
+          "eff": [
+            408,
+            202,
+            439,
+            228
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            504,
+            199,
+            568,
+            231
+          ],
+          "eff": [
+            513,
+            191,
+            558,
+            239
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            344,
+            199,
+            376,
+            231
+          ],
+          "eff": [
+            353,
+            199,
+            367,
+            231
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            472,
+            263,
+            504,
+            295
+          ],
+          "eff": [
+            474,
+            263,
+            500,
+            295
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            408,
+            327,
+            440,
+            359
+          ],
+          "eff": [
+            415,
+            327,
+            431,
+            359
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            536,
+            327,
+            600,
+            359
+          ],
+          "eff": [
+            544,
+            319,
+            591,
+            367
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            344,
+            327,
+            408,
+            359
+          ],
+          "eff": [
+            355,
+            319,
+            396,
+            367
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0024.png",
@@ -249,7 +4449,182 @@
       "frame": 0,
       "view_x_tiles": "2.0659",
       "view_y_tiles": "1.6527",
-      "sha256": "a791e9f3ef4c1314703eddedbb3d8f61a9527fb7e000b4c24831c50678fb3417"
+      "sha256": "151472c59eb68363d0f39e350b54df0ca78e4f91d9d679251d243bd6a2fec659",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            414,
+            267,
+            446,
+            299
+          ],
+          "eff": [
+            425,
+            270,
+            434,
+            296
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            414,
+            203,
+            446,
+            235
+          ],
+          "eff": [
+            414,
+            206,
+            445,
+            232
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            510,
+            203,
+            574,
+            235
+          ],
+          "eff": [
+            519,
+            195,
+            564,
+            243
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            350,
+            203,
+            382,
+            235
+          ],
+          "eff": [
+            359,
+            203,
+            373,
+            235
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            478,
+            267,
+            510,
+            299
+          ],
+          "eff": [
+            480,
+            267,
+            506,
+            299
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            414,
+            331,
+            446,
+            363
+          ],
+          "eff": [
+            418,
+            331,
+            441,
+            363
+          ],
+          "src_eff_w": 55,
+          "src_eff_h": 76,
+          "scale_num": 32,
+          "scale_den": 76,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            542,
+            331,
+            606,
+            363
+          ],
+          "eff": [
+            550,
+            323,
+            597,
+            371
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            350,
+            331,
+            414,
+            363
+          ],
+          "eff": [
+            361,
+            323,
+            402,
+            371
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0025.png",
@@ -259,7 +4634,182 @@
       "frame": 1,
       "view_x_tiles": "1.8949",
       "view_y_tiles": "1.5159",
-      "sha256": "20f69df0dd0d70153a3e29433aa3e0bcba48b65c1757718e242e78f6c9a7baaa"
+      "sha256": "5495688a39dd9feaf993cacf3e46502012b3bfcd32986068d3ca2239f0692e20",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            419,
+            271,
+            451,
+            303
+          ],
+          "eff": [
+            430,
+            274,
+            439,
+            300
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            419,
+            207,
+            451,
+            239
+          ],
+          "eff": [
+            419,
+            210,
+            450,
+            236
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            515,
+            207,
+            579,
+            239
+          ],
+          "eff": [
+            524,
+            199,
+            569,
+            247
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            355,
+            207,
+            387,
+            239
+          ],
+          "eff": [
+            364,
+            207,
+            378,
+            239
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            483,
+            271,
+            515,
+            303
+          ],
+          "eff": [
+            485,
+            271,
+            511,
+            303
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            419,
+            335,
+            451,
+            367
+          ],
+          "eff": [
+            419,
+            336,
+            451,
+            366
+          ],
+          "src_eff_w": 87,
+          "src_eff_h": 85,
+          "scale_num": 31,
+          "scale_den": 85,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            547,
+            335,
+            611,
+            367
+          ],
+          "eff": [
+            555,
+            327,
+            602,
+            375
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            355,
+            335,
+            419,
+            367
+          ],
+          "eff": [
+            366,
+            327,
+            407,
+            375
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0026.png",
@@ -269,7 +4819,182 @@
       "frame": 2,
       "view_x_tiles": "1.7266",
       "view_y_tiles": "1.3813",
-      "sha256": "254cfb46de9f4ca88efc9a16608d6e67fb4166c2447bd207735e23c786bf841b"
+      "sha256": "e6b7b31a9496fbaa0c4e96720bfe6b1461f09b737132ab1e4072fc1fa0d936b3",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            425,
+            276,
+            457,
+            308
+          ],
+          "eff": [
+            436,
+            279,
+            445,
+            305
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            425,
+            212,
+            457,
+            244
+          ],
+          "eff": [
+            425,
+            215,
+            456,
+            241
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            521,
+            212,
+            585,
+            244
+          ],
+          "eff": [
+            530,
+            204,
+            575,
+            252
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            361,
+            212,
+            393,
+            244
+          ],
+          "eff": [
+            370,
+            212,
+            384,
+            244
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            489,
+            276,
+            521,
+            308
+          ],
+          "eff": [
+            491,
+            276,
+            517,
+            308
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            425,
+            340,
+            457,
+            372
+          ],
+          "eff": [
+            432,
+            340,
+            449,
+            372
+          ],
+          "src_eff_w": 41,
+          "src_eff_h": 76,
+          "scale_num": 32,
+          "scale_den": 76,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            553,
+            340,
+            617,
+            372
+          ],
+          "eff": [
+            561,
+            332,
+            608,
+            380
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            361,
+            340,
+            425,
+            372
+          ],
+          "eff": [
+            372,
+            332,
+            413,
+            380
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0027.png",
@@ -279,7 +5004,182 @@
       "frame": 3,
       "view_x_tiles": "1.5616",
       "view_y_tiles": "1.2493",
-      "sha256": "72242ecd81d7fe0c327c670a66cc53db5b7cf1297b8fa90e774443808da835db"
+      "sha256": "4dd1e022d1727eb7cb225b0c970ec7829b1efc21f1a240675ec42040e0235e25",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            430,
+            280,
+            462,
+            312
+          ],
+          "eff": [
+            441,
+            283,
+            450,
+            309
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            430,
+            216,
+            462,
+            248
+          ],
+          "eff": [
+            430,
+            219,
+            461,
+            245
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            526,
+            216,
+            590,
+            248
+          ],
+          "eff": [
+            535,
+            208,
+            580,
+            256
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            366,
+            216,
+            398,
+            248
+          ],
+          "eff": [
+            375,
+            216,
+            389,
+            248
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            494,
+            280,
+            526,
+            312
+          ],
+          "eff": [
+            496,
+            280,
+            522,
+            312
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            430,
+            344,
+            462,
+            376
+          ],
+          "eff": [
+            430,
+            344,
+            461,
+            376
+          ],
+          "src_eff_w": 73,
+          "src_eff_h": 74,
+          "scale_num": 32,
+          "scale_den": 74,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            558,
+            344,
+            622,
+            376
+          ],
+          "eff": [
+            566,
+            336,
+            613,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            366,
+            344,
+            430,
+            376
+          ],
+          "eff": [
+            377,
+            336,
+            418,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0028.png",
@@ -289,7 +5189,182 @@
       "frame": 4,
       "view_x_tiles": "1.4008",
       "view_y_tiles": "1.1207",
-      "sha256": "d450e4737081bcac26681b9ea41f475d98de6ae1bb027d3f03081ade1454bf2a"
+      "sha256": "d98e025633922f2fd17a5b38459bbabb40ded4d6f0fd7bf3aed0caac4364756f",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            435,
+            284,
+            467,
+            316
+          ],
+          "eff": [
+            446,
+            287,
+            455,
+            313
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            435,
+            220,
+            467,
+            252
+          ],
+          "eff": [
+            435,
+            223,
+            466,
+            249
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            531,
+            220,
+            595,
+            252
+          ],
+          "eff": [
+            540,
+            212,
+            585,
+            260
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            371,
+            220,
+            403,
+            252
+          ],
+          "eff": [
+            380,
+            220,
+            394,
+            252
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            499,
+            284,
+            531,
+            316
+          ],
+          "eff": [
+            501,
+            284,
+            527,
+            316
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            435,
+            348,
+            467,
+            380
+          ],
+          "eff": [
+            441,
+            348,
+            460,
+            380
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 76,
+          "scale_num": 32,
+          "scale_den": 76,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            563,
+            348,
+            627,
+            380
+          ],
+          "eff": [
+            571,
+            340,
+            618,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            371,
+            348,
+            435,
+            380
+          ],
+          "eff": [
+            382,
+            340,
+            423,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0029.png",
@@ -299,7 +5374,182 @@
       "frame": 5,
       "view_x_tiles": "1.2449",
       "view_y_tiles": "0.9959",
-      "sha256": "3e29b279bab79790557613775cbbd0e41297ca0658d17e7ef46afc88d43cb129"
+      "sha256": "02eac0e0fb9eea1f9823e388dff2bdfbb94981b98876b7a21033881e2ddc4ce5",
+      "placements": 8,
+      "centre_in": 8,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            440,
+            288,
+            472,
+            320
+          ],
+          "eff": [
+            451,
+            291,
+            460,
+            317
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            440,
+            224,
+            472,
+            256
+          ],
+          "eff": [
+            440,
+            227,
+            471,
+            253
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            536,
+            224,
+            600,
+            256
+          ],
+          "eff": [
+            545,
+            216,
+            590,
+            264
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            376,
+            224,
+            408,
+            256
+          ],
+          "eff": [
+            385,
+            224,
+            399,
+            256
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            504,
+            288,
+            536,
+            320
+          ],
+          "eff": [
+            506,
+            288,
+            532,
+            320
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            440,
+            352,
+            472,
+            384
+          ],
+          "eff": [
+            448,
+            352,
+            463,
+            384
+          ],
+          "src_eff_w": 37,
+          "src_eff_h": 77,
+          "scale_num": 32,
+          "scale_den": 77,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            568,
+            352,
+            632,
+            384
+          ],
+          "eff": [
+            576,
+            344,
+            623,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            376,
+            352,
+            440,
+            384
+          ],
+          "eff": [
+            387,
+            344,
+            428,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0030.png",
@@ -309,7 +5559,182 @@
       "frame": 0,
       "view_x_tiles": "1.0947",
       "view_y_tiles": "0.8757",
-      "sha256": "9f0cfea646f38e3283ff86a7f1a9d4abc6e769adc655d53ee4014dd7e787338f"
+      "sha256": "7527ee63a4fa8baf2a516554503e022bc0d85704309e3a9c29072ef719bd0ed2",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            445,
+            292,
+            477,
+            324
+          ],
+          "eff": [
+            456,
+            295,
+            465,
+            321
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            445,
+            228,
+            477,
+            260
+          ],
+          "eff": [
+            445,
+            231,
+            476,
+            257
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            541,
+            228,
+            605,
+            260
+          ],
+          "eff": [
+            550,
+            220,
+            595,
+            268
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            381,
+            228,
+            413,
+            260
+          ],
+          "eff": [
+            390,
+            228,
+            404,
+            260
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            509,
+            292,
+            541,
+            324
+          ],
+          "eff": [
+            511,
+            292,
+            537,
+            324
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            445,
+            356,
+            477,
+            388
+          ],
+          "eff": [
+            452,
+            356,
+            468,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            573,
+            356,
+            637,
+            388
+          ],
+          "eff": [
+            581,
+            348,
+            627,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            381,
+            356,
+            445,
+            388
+          ],
+          "eff": [
+            393,
+            348,
+            433,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0031.png",
@@ -319,7 +5744,182 @@
       "frame": 0,
       "view_x_tiles": "0.9509",
       "view_y_tiles": "0.7607",
-      "sha256": "707d2dfd1566a62843c8258e6187f381fa840d460e3988f23f5a763d922b39ff"
+      "sha256": "c612b431a18df55bf75aa0892da259d25cd631e1bb931e9f87b2f1d422771ad1",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            450,
+            296,
+            482,
+            328
+          ],
+          "eff": [
+            461,
+            299,
+            470,
+            325
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            450,
+            232,
+            482,
+            264
+          ],
+          "eff": [
+            450,
+            235,
+            481,
+            261
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            546,
+            232,
+            610,
+            264
+          ],
+          "eff": [
+            553,
+            224,
+            600,
+            272
+          ],
+          "src_eff_w": 102,
+          "src_eff_h": 99,
+          "scale_num": 48,
+          "scale_den": 99,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            386,
+            232,
+            418,
+            264
+          ],
+          "eff": [
+            395,
+            232,
+            409,
+            264
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            514,
+            296,
+            546,
+            328
+          ],
+          "eff": [
+            516,
+            296,
+            542,
+            328
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            450,
+            360,
+            482,
+            392
+          ],
+          "eff": [
+            457,
+            360,
+            473,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            578,
+            360,
+            642,
+            392
+          ],
+          "eff": [
+            586,
+            352,
+            632,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            386,
+            360,
+            450,
+            392
+          ],
+          "eff": [
+            399,
+            352,
+            438,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0032.png",
@@ -329,7 +5929,182 @@
       "frame": 1,
       "view_x_tiles": "0.8142",
       "view_y_tiles": "0.6514",
-      "sha256": "ca4a0992bfbe746bddcaac863b33daeaf5708624f036d7b0dfafe121b8f64eef"
+      "sha256": "28ebf9061718c5f7b2db4cace7a5cd1f5aab43456d72fa1ca8fe97cd74fa885d",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            454,
+            299,
+            486,
+            331
+          ],
+          "eff": [
+            465,
+            302,
+            474,
+            328
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            454,
+            235,
+            486,
+            267
+          ],
+          "eff": [
+            454,
+            238,
+            485,
+            264
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            550,
+            235,
+            614,
+            267
+          ],
+          "eff": [
+            555,
+            227,
+            607,
+            275
+          ],
+          "src_eff_w": 97,
+          "src_eff_h": 88,
+          "scale_num": 48,
+          "scale_den": 88,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            390,
+            235,
+            422,
+            267
+          ],
+          "eff": [
+            399,
+            235,
+            413,
+            267
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            518,
+            299,
+            550,
+            331
+          ],
+          "eff": [
+            520,
+            299,
+            546,
+            331
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            454,
+            363,
+            486,
+            395
+          ],
+          "eff": [
+            461,
+            363,
+            477,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            582,
+            363,
+            646,
+            395
+          ],
+          "eff": [
+            591,
+            355,
+            636,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            390,
+            363,
+            454,
+            395
+          ],
+          "eff": [
+            403,
+            355,
+            442,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0033.png",
@@ -339,7 +6114,182 @@
       "frame": 2,
       "view_x_tiles": "0.6855",
       "view_y_tiles": "0.5484",
-      "sha256": "d1331963714939bdb401a95138407379bc83d378b079a432351e0e14ec9d8cb7"
+      "sha256": "d25d2e3e0982f340441d3e4eb393f56418aa281f7d14bf9b48c25474dabe1707",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            458,
+            302,
+            490,
+            334
+          ],
+          "eff": [
+            469,
+            305,
+            478,
+            331
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            458,
+            238,
+            490,
+            270
+          ],
+          "eff": [
+            458,
+            241,
+            489,
+            267
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            554,
+            238,
+            618,
+            270
+          ],
+          "eff": [
+            559,
+            230,
+            611,
+            278
+          ],
+          "src_eff_w": 97,
+          "src_eff_h": 89,
+          "scale_num": 48,
+          "scale_den": 89,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            394,
+            238,
+            426,
+            270
+          ],
+          "eff": [
+            403,
+            238,
+            417,
+            270
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            522,
+            302,
+            554,
+            334
+          ],
+          "eff": [
+            524,
+            302,
+            550,
+            334
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            458,
+            366,
+            490,
+            398
+          ],
+          "eff": [
+            465,
+            366,
+            477,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            586,
+            366,
+            650,
+            398
+          ],
+          "eff": [
+            596,
+            358,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            394,
+            366,
+            458,
+            398
+          ],
+          "eff": [
+            407,
+            358,
+            446,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0034.png",
@@ -349,7 +6299,182 @@
       "frame": 3,
       "view_x_tiles": "0.5654",
       "view_y_tiles": "0.4523",
-      "sha256": "b2308ad034d416959fc9509b69c32f8407f5368337332dfad84b5376a25b1ae9"
+      "sha256": "56b58a290a7aa124f23b6aab6531962d6f09e69f437bd42fa8f2088833834e3c",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            462,
+            306,
+            494,
+            338
+          ],
+          "eff": [
+            473,
+            309,
+            482,
+            335
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            462,
+            242,
+            494,
+            274
+          ],
+          "eff": [
+            462,
+            245,
+            493,
+            271
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            558,
+            242,
+            622,
+            274
+          ],
+          "eff": [
+            563,
+            234,
+            615,
+            282
+          ],
+          "src_eff_w": 99,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            398,
+            242,
+            430,
+            274
+          ],
+          "eff": [
+            407,
+            242,
+            421,
+            274
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            526,
+            306,
+            558,
+            338
+          ],
+          "eff": [
+            528,
+            306,
+            554,
+            338
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            462,
+            370,
+            494,
+            402
+          ],
+          "eff": [
+            469,
+            370,
+            480,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            590,
+            370,
+            654,
+            402
+          ],
+          "eff": [
+            600,
+            362,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            398,
+            370,
+            462,
+            402
+          ],
+          "eff": [
+            411,
+            362,
+            450,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0035.png",
@@ -359,7 +6484,182 @@
       "frame": 0,
       "view_x_tiles": "0.4548",
       "view_y_tiles": "0.3638",
-      "sha256": "da2f40b016547f6fc9a4f86110de9f0aae64a8c36919c6e4f8bf5766973afd34"
+      "sha256": "d8dbb7507bc7786852e5d016140a3c65141eadc226fa6039fc1fa9204836d2fb",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            465,
+            308,
+            497,
+            340
+          ],
+          "eff": [
+            476,
+            311,
+            485,
+            337
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            465,
+            244,
+            497,
+            276
+          ],
+          "eff": [
+            465,
+            247,
+            496,
+            273
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            561,
+            244,
+            625,
+            276
+          ],
+          "eff": [
+            570,
+            236,
+            615,
+            284
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            401,
+            244,
+            433,
+            276
+          ],
+          "eff": [
+            410,
+            244,
+            424,
+            276
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            529,
+            308,
+            561,
+            340
+          ],
+          "eff": [
+            531,
+            308,
+            557,
+            340
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            465,
+            372,
+            497,
+            404
+          ],
+          "eff": [
+            472,
+            372,
+            483,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            593,
+            372,
+            657,
+            404
+          ],
+          "eff": [
+            604,
+            364,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            401,
+            372,
+            465,
+            404
+          ],
+          "eff": [
+            414,
+            364,
+            453,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0036.png",
@@ -369,7 +6669,182 @@
       "frame": 0,
       "view_x_tiles": "0.3544",
       "view_y_tiles": "0.2835",
-      "sha256": "9d6f14e50444b42b878263429bc241f1eda57a981fbc58108689671828c5a9ab"
+      "sha256": "40cef44dddb90a23f3b75f081f0cc7367972f20916b0368acd9c810ddde242c6",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            469,
+            311,
+            501,
+            343
+          ],
+          "eff": [
+            480,
+            314,
+            489,
+            340
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            469,
+            247,
+            501,
+            279
+          ],
+          "eff": [
+            469,
+            250,
+            500,
+            276
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            565,
+            247,
+            629,
+            279
+          ],
+          "eff": [
+            572,
+            239,
+            622,
+            287
+          ],
+          "src_eff_w": 100,
+          "src_eff_h": 96,
+          "scale_num": 48,
+          "scale_den": 96,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            405,
+            247,
+            437,
+            279
+          ],
+          "eff": [
+            414,
+            247,
+            428,
+            279
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            533,
+            311,
+            565,
+            343
+          ],
+          "eff": [
+            535,
+            311,
+            561,
+            343
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            469,
+            375,
+            501,
+            407
+          ],
+          "eff": [
+            478,
+            375,
+            487,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            597,
+            375,
+            661,
+            407
+          ],
+          "eff": [
+            613,
+            367,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": true
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            405,
+            375,
+            469,
+            407
+          ],
+          "eff": [
+            418,
+            367,
+            457,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": true
+        }
+      ]
     },
     {
       "file": "frame-0037.png",
@@ -379,7 +6854,182 @@
       "frame": 1,
       "view_x_tiles": "0.2649",
       "view_y_tiles": "0.2119",
-      "sha256": "e93963fda74cd19f4707658dfc8c52772350840c77389e22bc15e2403035c940"
+      "sha256": "3c2f0c605f9062f0b51b0876c7a0fbe25ff1b550e3e535673297918b9c540e26",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            472,
+            313,
+            504,
+            345
+          ],
+          "eff": [
+            483,
+            316,
+            492,
+            342
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            472,
+            249,
+            504,
+            281
+          ],
+          "eff": [
+            472,
+            252,
+            503,
+            278
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            568,
+            249,
+            632,
+            281
+          ],
+          "eff": [
+            578,
+            241,
+            621,
+            289
+          ],
+          "src_eff_w": 94,
+          "src_eff_h": 106,
+          "scale_num": 48,
+          "scale_den": 106,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            408,
+            249,
+            440,
+            281
+          ],
+          "eff": [
+            417,
+            249,
+            431,
+            281
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            536,
+            313,
+            568,
+            345
+          ],
+          "eff": [
+            538,
+            313,
+            564,
+            345
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            472,
+            377,
+            504,
+            409
+          ],
+          "eff": [
+            482,
+            377,
+            489,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            600,
+            377,
+            664,
+            409
+          ],
+          "eff": [
+            617,
+            369,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            408,
+            377,
+            472,
+            409
+          ],
+          "eff": [
+            422,
+            369,
+            460,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0038.png",
@@ -389,7 +7039,182 @@
       "frame": 2,
       "view_x_tiles": "0.1871",
       "view_y_tiles": "0.1497",
-      "sha256": "e8fa6dd28639389e838e6154e629b9d8cbc0cf146389408ca9389a9e7928323e"
+      "sha256": "fb67921791556f21f7119441ab2a77f9f445ce47ff4752e977037538e82d9a61",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            474,
+            315,
+            506,
+            347
+          ],
+          "eff": [
+            485,
+            318,
+            494,
+            344
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            474,
+            251,
+            506,
+            283
+          ],
+          "eff": [
+            474,
+            254,
+            505,
+            280
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            570,
+            251,
+            634,
+            283
+          ],
+          "eff": [
+            585,
+            243,
+            617,
+            291
+          ],
+          "src_eff_w": 77,
+          "src_eff_h": 111,
+          "scale_num": 48,
+          "scale_den": 111,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            410,
+            251,
+            442,
+            283
+          ],
+          "eff": [
+            419,
+            251,
+            433,
+            283
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            538,
+            315,
+            570,
+            347
+          ],
+          "eff": [
+            540,
+            315,
+            566,
+            347
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            474,
+            379,
+            506,
+            411
+          ],
+          "eff": [
+            485,
+            379,
+            491,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            602,
+            379,
+            666,
+            411
+          ],
+          "eff": [
+            621,
+            371,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            410,
+            379,
+            474,
+            411
+          ],
+          "eff": [
+            424,
+            371,
+            455,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0039.png",
@@ -399,7 +7224,182 @@
       "frame": 3,
       "view_x_tiles": "0.1218",
       "view_y_tiles": "0.0974",
-      "sha256": "417c341c4f428bf9a3caf57054f55c8a97fbc7fb4eab02dcb06462d1512ab133"
+      "sha256": "fd7492a7912cfad5d47d6523a997163b75383edb7a8ad87b341abb6aae8aa902",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            476,
+            317,
+            508,
+            349
+          ],
+          "eff": [
+            487,
+            320,
+            496,
+            346
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            476,
+            253,
+            508,
+            285
+          ],
+          "eff": [
+            476,
+            256,
+            507,
+            282
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            572,
+            253,
+            636,
+            285
+          ],
+          "eff": [
+            584,
+            245,
+            622,
+            293
+          ],
+          "src_eff_w": 82,
+          "src_eff_h": 100,
+          "scale_num": 48,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            412,
+            253,
+            444,
+            285
+          ],
+          "eff": [
+            421,
+            253,
+            435,
+            285
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            540,
+            317,
+            572,
+            349
+          ],
+          "eff": [
+            542,
+            317,
+            568,
+            349
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            476,
+            381,
+            508,
+            413
+          ],
+          "eff": [
+            487,
+            381,
+            493,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            604,
+            381,
+            668,
+            413
+          ],
+          "eff": [
+            625,
+            373,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            412,
+            381,
+            476,
+            413
+          ],
+          "eff": [
+            426,
+            373,
+            457,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0040.png",
@@ -409,7 +7409,182 @@
       "frame": 4,
       "view_x_tiles": "0.0696",
       "view_y_tiles": "0.0557",
-      "sha256": "b9aace16130581d946147ba1f1c469423f373f39f93e0f265a81f8c286d89382"
+      "sha256": "5b6ccad160b28ff14fb3a9a6bd662ad4eca16afc6a12abf677fda26f7a3fb601",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            478,
+            318,
+            510,
+            350
+          ],
+          "eff": [
+            489,
+            321,
+            498,
+            347
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            478,
+            254,
+            510,
+            286
+          ],
+          "eff": [
+            478,
+            257,
+            509,
+            283
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            574,
+            254,
+            638,
+            286
+          ],
+          "eff": [
+            582,
+            246,
+            628,
+            294
+          ],
+          "src_eff_w": 93,
+          "src_eff_h": 97,
+          "scale_num": 48,
+          "scale_den": 97,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            414,
+            254,
+            446,
+            286
+          ],
+          "eff": [
+            423,
+            254,
+            437,
+            286
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            542,
+            318,
+            574,
+            350
+          ],
+          "eff": [
+            544,
+            318,
+            570,
+            350
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            478,
+            382,
+            510,
+            414
+          ],
+          "eff": [
+            489,
+            382,
+            494,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            606,
+            382,
+            670,
+            414
+          ],
+          "eff": [
+            631,
+            374,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            414,
+            382,
+            478,
+            414
+          ],
+          "eff": [
+            428,
+            374,
+            459,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0041.png",
@@ -419,7 +7594,182 @@
       "frame": 5,
       "view_x_tiles": "0.0314",
       "view_y_tiles": "0.0252",
-      "sha256": "ffadad2cf58290ae546fc56a71a7f1a058d30cae069d8564b894671b3af01ffb"
+      "sha256": "8f40883f2adfa97d27ea79086736c8f2b3b9e14175ccdb7036a9d663e95592ea",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            479,
+            319,
+            511,
+            351
+          ],
+          "eff": [
+            490,
+            322,
+            499,
+            348
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            479,
+            255,
+            511,
+            287
+          ],
+          "eff": [
+            479,
+            258,
+            510,
+            284
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            575,
+            255,
+            639,
+            287
+          ],
+          "eff": [
+            575,
+            253,
+            638,
+            289
+          ],
+          "src_eff_w": 146,
+          "src_eff_h": 83,
+          "scale_num": 36,
+          "scale_den": 83,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            415,
+            255,
+            447,
+            287
+          ],
+          "eff": [
+            424,
+            255,
+            438,
+            287
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            543,
+            319,
+            575,
+            351
+          ],
+          "eff": [
+            545,
+            319,
+            571,
+            351
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            479,
+            383,
+            511,
+            415
+          ],
+          "eff": [
+            491,
+            383,
+            494,
+            384
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": true
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            607,
+            383,
+            671,
+            415
+          ],
+          "eff": [
+            633,
+            376,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            415,
+            383,
+            479,
+            415
+          ],
+          "eff": [
+            429,
+            375,
+            460,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0042.png",
@@ -429,7 +7779,182 @@
       "frame": 0,
       "view_x_tiles": "0.0080",
       "view_y_tiles": "0.0064",
-      "sha256": "7126525be04710296fa24655d8075c9f43830bbff5cddcdf1d5d5d01e18f6289"
+      "sha256": "7b23da1ed543704040c1e854b11afe43cb8eccddfac4a43b81752fe6802b188b",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            480,
+            320,
+            512,
+            352
+          ],
+          "eff": [
+            491,
+            323,
+            500,
+            349
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            480,
+            256,
+            512,
+            288
+          ],
+          "eff": [
+            480,
+            259,
+            511,
+            285
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            576,
+            256,
+            640,
+            288
+          ],
+          "eff": [
+            585,
+            248,
+            630,
+            296
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            416,
+            256,
+            448,
+            288
+          ],
+          "eff": [
+            425,
+            256,
+            439,
+            288
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            544,
+            320,
+            576,
+            352
+          ],
+          "eff": [
+            546,
+            320,
+            572,
+            352
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            480,
+            384,
+            512,
+            416
+          ],
+          "eff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": false
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            608,
+            384,
+            672,
+            416
+          ],
+          "eff": [
+            634,
+            377,
+            640,
+            384
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 90,
+          "scale_num": 48,
+          "scale_den": 90,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            416,
+            384,
+            480,
+            416
+          ],
+          "eff": [
+            430,
+            376,
+            460,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0043.png",
@@ -439,7 +7964,182 @@
       "frame": 0,
       "view_x_tiles": "0.0000",
       "view_y_tiles": "0.0000",
-      "sha256": "88a6300c0c4ddf7cf90e023ca54abc76fedfd416b062f905c1696521a83d6517"
+      "sha256": "9e71ce107cadf7effb8bca04941b415a9a14ecf6d64258a834de00abd07cb1cb",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            480,
+            320,
+            512,
+            352
+          ],
+          "eff": [
+            491,
+            323,
+            500,
+            349
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            480,
+            256,
+            512,
+            288
+          ],
+          "eff": [
+            480,
+            259,
+            511,
+            285
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            576,
+            256,
+            640,
+            288
+          ],
+          "eff": [
+            585,
+            248,
+            630,
+            296
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            416,
+            256,
+            448,
+            288
+          ],
+          "eff": [
+            425,
+            256,
+            439,
+            288
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            544,
+            320,
+            576,
+            352
+          ],
+          "eff": [
+            546,
+            320,
+            572,
+            352
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            480,
+            384,
+            512,
+            416
+          ],
+          "eff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": false
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            608,
+            384,
+            672,
+            416
+          ],
+          "eff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "src_eff_w": 114,
+          "src_eff_h": 85,
+          "scale_num": 47,
+          "scale_den": 85,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            416,
+            384,
+            480,
+            416
+          ],
+          "eff": [
+            430,
+            376,
+            460,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     },
     {
       "file": "frame-0044.png",
@@ -449,11 +8149,194 @@
       "frame": 1,
       "view_x_tiles": "0.0082",
       "view_y_tiles": "0.0066",
-      "sha256": "457292fa413aeb413106cccafa351ca2138fc0dcb1c4aac5cfb39b19415d8efd"
+      "sha256": "8ee1c9a9cc9a40434046bee5842e7bb10c8d907b5414312b1fcfbe8e0189f419",
+      "placements": 8,
+      "centre_in": 5,
+      "sprites": [
+        {
+          "name": "hero",
+          "hero": true,
+          "cell": [
+            480,
+            320,
+            512,
+            352
+          ],
+          "eff": [
+            491,
+            323,
+            500,
+            349
+          ],
+          "src_eff_w": 23,
+          "src_eff_h": 58,
+          "scale_num": 26,
+          "scale_den": 58,
+          "centre_in": true
+        },
+        {
+          "name": "Pikemen",
+          "hero": false,
+          "cell": [
+            480,
+            256,
+            512,
+            288
+          ],
+          "eff": [
+            480,
+            259,
+            511,
+            285
+          ],
+          "src_eff_w": 88,
+          "src_eff_h": 73,
+          "scale_num": 26,
+          "scale_den": 73,
+          "centre_in": true
+        },
+        {
+          "name": "Cavaliers",
+          "hero": false,
+          "big": true,
+          "cell": [
+            576,
+            256,
+            640,
+            288
+          ],
+          "eff": [
+            585,
+            248,
+            630,
+            296
+          ],
+          "src_eff_w": 98,
+          "src_eff_h": 103,
+          "scale_num": 48,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Mages",
+          "hero": false,
+          "cell": [
+            416,
+            256,
+            448,
+            288
+          ],
+          "eff": [
+            425,
+            256,
+            439,
+            288
+          ],
+          "src_eff_w": 44,
+          "src_eff_h": 103,
+          "scale_num": 32,
+          "scale_den": 103,
+          "centre_in": true
+        },
+        {
+          "name": "Crusaders",
+          "hero": false,
+          "cell": [
+            544,
+            320,
+            576,
+            352
+          ],
+          "eff": [
+            546,
+            320,
+            572,
+            352
+          ],
+          "src_eff_w": 84,
+          "src_eff_h": 100,
+          "scale_num": 32,
+          "scale_den": 100,
+          "centre_in": true
+        },
+        {
+          "name": "Archers",
+          "hero": false,
+          "cell": [
+            480,
+            384,
+            512,
+            416
+          ],
+          "eff": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "src_eff_w": 40,
+          "src_eff_h": 78,
+          "scale_num": 32,
+          "scale_den": 78,
+          "centre_in": false
+        },
+        {
+          "name": "Pegasi",
+          "hero": false,
+          "big": true,
+          "cell": [
+            608,
+            384,
+            672,
+            416
+          ],
+          "eff": [
+            626,
+            378,
+            632,
+            384
+          ],
+          "src_eff_w": 119,
+          "src_eff_h": 82,
+          "scale_num": 44,
+          "scale_den": 82,
+          "centre_in": false
+        },
+        {
+          "name": "Griffins",
+          "hero": false,
+          "big": true,
+          "cell": [
+            416,
+            384,
+            480,
+            416
+          ],
+          "eff": [
+            430,
+            376,
+            460,
+            384
+          ],
+          "src_eff_w": 78,
+          "src_eff_h": 91,
+          "scale_num": 48,
+          "scale_den": 91,
+          "centre_in": false
+        }
+      ]
     }
   ],
+  "placement_assert": {
+    "centre_in": 315,
+    "expected_per_frame": 8,
+    "frame_failures": 0,
+    "frames": 45,
+    "placements": 315
+  },
   "scene": "unified-viewport-demo-seed-424242",
   "seed": 424242,
+  "sprite_scale": 1,
   "stacks": 7,
   "tile_px": 32,
   "viewport_til": "20x12",

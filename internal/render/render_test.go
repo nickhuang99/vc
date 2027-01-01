@@ -101,3 +101,94 @@ func TestTileAtAndBlockedAt(t *testing.T) {
 		t.Fatal("BlockedAt wrong")
 	}
 }
+
+// TestOpaqueBoxAndFits pins the cell-fit maths that fixed the 640x384
+// "creatures dwarf the hero" regression: a battle sprite is scaled UNIFORMLY
+// so its effective pixel box fits its strategic footprint (small: 1 cell,
+// big: 1.5 cells, width <= footprint span), the hero is >= 80% of the cell
+// height, and aspect is never distorted.
+func TestOpaqueBoxAndFits(t *testing.T) {
+	fr := &def.Frame{
+		FrameInfo: def.FrameInfo{FullW: 450, FullH: 400, W: 4, H: 4},
+		Pixels: []byte{
+			0, 0, 0, 0,
+			0, 9, 9, 0,
+			0, 9, 9, 0,
+			0, 0, 0, 0,
+		},
+	}
+	eb, ok := opaqueBox(fr)
+	if !ok || eb.x0 != 1 || eb.y0 != 1 || eb.x1 != 3 || eb.y1 != 3 || eb.w() != 2 || eb.h() != 2 {
+		t.Fatalf("opaqueBox = %+v ok=%v", eb, ok)
+	}
+
+	// Small unit, wide sprite (88x73): the width binds (<= 1 cell = 32 px),
+	// so the uniform fit gives effW <= 32 and effH = 32*73/88 = 26.
+	num, den := unitFit(32, false, 88, 73)
+	if w := num * 88 / den; w > 32 || w < 30 {
+		t.Fatalf("small fit effW = %d, want ~32 (scale %d/%d)", w, num, den)
+	}
+	if got := num * 73 / den; got != 26 {
+		t.Fatalf("small fit effH = %d, want 26 (scale %d/%d)", got, num, den)
+	}
+	// Small unit, tall sprite (40x78): the height binds (<= 1 cell = 32 px).
+	num, den = unitFit(32, false, 40, 78)
+	if got := num * 78 / den; got != 32 {
+		t.Fatalf("tall small fit effH = %d, want 32 (scale %d/%d)", got, num, den)
+	}
+	if w := num * 40 / den; w > 32 {
+		t.Fatalf("tall small fit effW = %d > 32", w)
+	}
+	// Big unit: effective height 1.5 cells = 48, width <= 64.
+	num, den = unitFit(32, true, 98, 103)
+	if got := num * 103 / den; got != 48 {
+		t.Fatalf("big fit effH = %d, want 48 (scale %d/%d)", got, num, den)
+	}
+	if w := num * 98 / den; w > 64 {
+		t.Fatalf("big fit effW = %d > 64", w)
+	}
+	// Hero: >= 26 px at cell 32, width <= 48 (1.5 cells), uniform.
+	num, den = heroFit(32, 23, 58)
+	if num != 26 || den != 58 {
+		t.Fatalf("hero fit = %d/%d, want 26/58", num, den)
+	}
+	// A tall narrow sprite must not be stretched horizontally.
+	num, den = heroFit(32, 10, 100)
+	if num*10/den > 48 {
+		t.Fatalf("hero fit width exceeds 1.5 cells: %d/%d", num, den)
+	}
+}
+
+// TestBlitScaledFrameCentred proves the frame's effective pixel centre lands
+// on the 2x target centre and the drawn box is box-scaled uniformly.
+func TestBlitScaledFrameCentred(t *testing.T) {
+	dst := image.NewNRGBA(image.Rect(0, 0, 64, 64))
+	fr := &def.Frame{
+		FrameInfo: def.FrameInfo{FullW: 10, FullH: 10, W: 10, H: 10, Left: 0, Top: 0},
+	}
+	fr.Pixels = make([]byte, 100)
+	for y := 3; y < 8; y++ {
+		for x := 4; x < 7; x++ {
+			fr.Pixels[y*10+x] = 9
+		}
+	}
+	eb, _ := opaqueBox(fr)
+	var pal def.Palette
+	pal[9] = [3]byte{255, 0, 0}
+	got, ok := blitFrameCentred(dst, fr, eb, pal, 2*32, 2*32, 4, 3) // scale 4/3, centre (32,32)
+	if !ok {
+		t.Fatal("no pixels drawn")
+	}
+	if cx2 := got.x0 + got.x1; cx2 < 62 || cx2 > 65 {
+		t.Fatalf("eff centre x2 = %d, want ~64", cx2)
+	}
+	if cy2 := got.y0 + got.y1; cy2 < 62 || cy2 > 65 {
+		t.Fatalf("eff centre y2 = %d, want ~64", cy2)
+	}
+	// Uniform: the drawn 3x5 box at 4/3 is ~4x6-7; width never exceeds the
+	// scaled height ratio by more than rounding.
+	w, h := got.w(), got.h()
+	if w < 3 || h < 5 || w > 6 || h > 8 {
+		t.Fatalf("drawn eff box %dx%d", w, h)
+	}
+}
